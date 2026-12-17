@@ -67,6 +67,10 @@ for (const [language, { path, ogLocale }] of Object.entries(languages)) {
     Object.assign(data, { description, url, image, inLanguage: language });
     return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
   });
+  // Japanese visitors get the Japanese feedback form; everyone else gets the English one.
+  if (language === "ja") html = replaceOnce(html, /id="feedback-link" href="[^"]*"/, 'id="feedback-link" href="https://forms.gle/wm5Wn9DQ79EznDEQ6"');
+  // The X account posts in Japanese only, so only the Japanese page links to it.
+  html = replaceOnce(html, /<!-- x-link -->/, language === "ja" ? '<a href="https://x.com/tsuzuki_app">X (@tsuzuki_app)</a>' : "");
   html = replaceOnce(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${image}">`);
   html = replaceOnce(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${escapeAttribute(alt)}">`);
   html = html.replace(/<option value="([^"]+)" lang="([^"]+)"( selected)?>/g, (_, value, lang) =>
