@@ -121,7 +121,7 @@ const copy = {
     localBody: "Ollamaなど、OpenAI互換のローカル接続先も設定できます。ローカルモデルでの動作は未確認です。",
     noDeveloperData: "文章補完に使うデータは、選んだAIサービスに送られます。Tsuzukiの開発元には送られません。",
     windowsRequirements: "Windows 10以降(64ビット)で動作します。",
-    macRequirements: "Apple シリコン搭載のMac(macOS 13以降)で動作します。",
+    macRequirements: "Apple シリコン搭載のMac(macOS 14以降)で動作します。管理者権限が必要です。",
     cancel: "戻る",
   },
   en: {
@@ -139,7 +139,7 @@ const copy = {
     localBody: "You can connect to a local service with an OpenAI-compatible API, such as Ollama. Local models haven’t been tested.",
     noDeveloperData: "Tsuzuki sends the data it uses for autocomplete to the AI service you choose. It doesn’t send that data to Tsuzuki’s developers.",
     windowsRequirements: "Runs on Windows 10 or later, 64-bit.",
-    macRequirements: "Runs on Macs with Apple silicon and macOS 13 or later.",
+    macRequirements: "Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.",
     cancel: "Go back",
   },
   "zh-Hans": {
@@ -159,7 +159,7 @@ const copy = {
     localBody: "也可以连接 Ollama 等支持 OpenAI 兼容 API 的本地服务。我们尚未测试本地模型。",
     noDeveloperData: "用于文本补全的数据会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。",
     windowsRequirements: "适用于 Windows 10 及更高版本（64 位）。",
-    macRequirements: "适用于搭载 Apple 芯片的 Mac（macOS 13 及更高版本）。",
+    macRequirements: "适用于搭载 Apple 芯片的 Mac（macOS 14 及更高版本）。需要管理员权限。",
     cancel: "返回",
   },
   "zh-Hant": {
@@ -179,7 +179,7 @@ const copy = {
     localBody: "也可以連接 Ollama 等支援 OpenAI 相容 API 的本機服務。我們尚未測試本機模型。",
     noDeveloperData: "用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。",
     windowsRequirements: "適用於 Windows 10 以上版本（64 位元）。",
-    macRequirements: "適用於搭載 Apple 晶片的 Mac（macOS 13 以上版本）。",
+    macRequirements: "適用於搭載 Apple 晶片的 Mac（macOS 14 以上版本）。需要管理員權限。",
     cancel: "返回",
   },
   ko: {
@@ -199,7 +199,7 @@ const copy = {
     localBody: "Ollama처럼 OpenAI 호환 API를 제공하는 로컬 서비스에도 연결할 수 있습니다. 로컬 모델에서의 동작은 아직 확인하지 않았습니다.",
     noDeveloperData: "자동 완성에 사용하는 데이터는 선택한 AI 서비스로 전송되며, Tsuzuki 개발자에게는 전송되지 않습니다.",
     windowsRequirements: "Windows 10 이상(64비트)에서 실행됩니다.",
-    macRequirements: "Apple Silicon이 탑재된 Mac(macOS 13 이상)에서 실행됩니다.",
+    macRequirements: "Apple Silicon이 탑재된 Mac(macOS 14 이상)에서 실행됩니다. 관리자 권한이 필요합니다.",
     cancel: "뒤로",
   },
   es: {
@@ -219,7 +219,7 @@ const copy = {
     localBody: "Puedes conectar un servicio local con una API compatible con OpenAI, como Ollama. Aún no hemos probado los modelos locales.",
     noDeveloperData: "Los datos que Tsuzuki usa para el autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki.",
     windowsRequirements: "Funciona en Windows 10 o posterior de 64 bits.",
-    macRequirements: "Funciona en equipos Mac con chip de Apple y macOS 13 o posterior.",
+    macRequirements: "Funciona en equipos Mac con chip de Apple y macOS 14 o posterior. Requiere permisos de administrador.",
     cancel: "Volver",
   },
   fr: {
@@ -239,7 +239,7 @@ const copy = {
     localBody: "Vous pouvez vous connecter à un service local doté d’une API compatible avec OpenAI, comme Ollama. Nous n’avons pas encore testé les modèles locaux.",
     noDeveloperData: "Les données utilisées par Tsuzuki pour compléter vos textes sont envoyées au service d’IA de votre choix, pas aux développeurs de Tsuzuki.",
     windowsRequirements: "Fonctionne sous Windows 10 ou version ultérieure, 64 bits.",
-    macRequirements: "Fonctionne sur les Mac avec puce Apple et macOS 13 ou version ultérieure.",
+    macRequirements: "Fonctionne sur les Mac avec puce Apple et macOS 14 ou version ultérieure. Nécessite des droits d’administrateur.",
     cancel: "Retour",
   },
   de: {
@@ -259,7 +259,7 @@ const copy = {
     localBody: "Sie können auch einen lokalen Dienst mit OpenAI-kompatibler API verbinden, etwa Ollama. Lokale Modelle haben wir noch nicht getestet.",
     noDeveloperData: "Tsuzuki sendet die Daten für die Textvervollständigung an den gewählten KI-Dienst, nicht an die Entwickler von Tsuzuki.",
     windowsRequirements: "Läuft unter Windows 10 oder neuer (64 Bit).",
-    macRequirements: "Läuft auf Macs mit Apple Chip und macOS 13 oder neuer.",
+    macRequirements: "Läuft auf Macs mit Apple Chip und macOS 14 oder neuer. Erfordert Administratorrechte.",
     cancel: "Zurück",
   },
 };
@@ -409,9 +409,18 @@ function detectOs() {
   return /Mac/i.test(platform) ? "mac" : "windows";
 }
 const detectedOs = detectOs();
+function supportedOs() {
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod|Android/i.test(ua)) return null;
+  if (/Mac/i.test(platform)) return navigator.maxTouchPoints > 1 ? null : "mac";
+  if (/Win/i.test(platform)) return "windows";
+  return null;
+}
+const emphasizedOs = supportedOs();
 const heroButtons = document.querySelectorAll(".hero-downloads .download-trigger");
 for (const button of heroButtons) {
-  const isDetected = button.dataset.os === detectedOs;
+  const isDetected = button.dataset.os === emphasizedOs;
   button.classList.toggle("secondary", !isDetected);
   button.style.order = isDetected ? "0" : "1";
 }
