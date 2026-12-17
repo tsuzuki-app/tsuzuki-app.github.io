@@ -27,6 +27,19 @@ function replaceOnce(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
+// Words for the social preview image's alt text; the image itself is social-preview-<path>.png
+// (English keeps social-preview.png).
+const imageAlt = {
+  en: title => `The three-dot Tsuzuki logo and the words “${title}”`,
+  ja: title => `Tsuzukiの3つの点のロゴと「${title}」の文字`,
+  "zh-Hans": title => `Tsuzuki 的三点标志和文字“${title}”`,
+  "zh-Hant": title => `Tsuzuki 的三點標誌和文字「${title}」`,
+  ko: title => `Tsuzuki의 점 세 개 로고와 “${title}” 문구`,
+  es: title => `El logotipo de tres puntos de Tsuzuki y las palabras «${title}»`,
+  fr: title => `Le logo à trois points de Tsuzuki et les mots « ${title} »`,
+  de: title => `Das Tsuzuki-Logo mit drei Punkten und die Worte „${title}“`
+};
+
 const alternates = [
   ...Object.values(languages).map(({ path, hreflang }) => `<link rel="alternate" hreflang="${hreflang}" href="${site}${path}">`),
   `<link rel="alternate" hreflang="x-default" href="${site}">`
@@ -38,6 +51,8 @@ for (const [language, { path, ogLocale }] of Object.entries(languages)) {
   const root = path ? "../" : "";
   const title = "Tsuzuki — " + text.title.replace("\n", " ");
   const description = text.lead;
+  const image = site + (path ? `social-preview-${path.slice(0, -1)}.png` : "social-preview.png");
+  const alt = imageAlt[language](text.title.replace("\n", " "));
   let html = template;
   html = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${language}" data-root="${root}">`);
   html = replaceOnce(html, /href="favicon\.ico"/, `href="${root}favicon.ico"`);
@@ -49,9 +64,11 @@ for (const [language, { path, ogLocale }] of Object.entries(languages)) {
   html = replaceOnce(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">\n<meta property="og:locale" content="${ogLocale}">`);
   html = replaceOnce(html, /<script type="application\/ld\+json">(.*?)<\/script>/, (_, json) => {
     const data = JSON.parse(json);
-    Object.assign(data, { description, url, inLanguage: language });
+    Object.assign(data, { description, url, image, inLanguage: language });
     return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
   });
+  html = replaceOnce(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${image}">`);
+  html = replaceOnce(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${escapeAttribute(alt)}">`);
   html = html.replace(/<option value="([^"]+)" lang="([^"]+)"( selected)?>/g, (_, value, lang) =>
     `<option value="${value}" lang="${lang}"${value === language ? " selected" : ""}>`);
   html = html.replace(/(<(\w+)[^>]*?data-copy="(\w+)"[^>]*>)[^<]*(<\/\2>)/g, (all, open, tag, key, close) => {
