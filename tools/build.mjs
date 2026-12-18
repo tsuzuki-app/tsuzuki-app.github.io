@@ -40,6 +40,18 @@ const imageAlt = {
   de: title => `Das Tsuzuki-Logo mit drei Punkten und die Worte „${title}“`
 };
 
+// Social previews name the desktop platforms without changing the on-page copy.
+const socialPrefix = {
+  en: "AI autocomplete for Windows and Mac. ",
+  ja: "Windows・Mac向けのAI文章補完。",
+  "zh-Hans": "适用于 Windows 和 Mac 的 AI 文本补全。",
+  "zh-Hant": "適用於 Windows 和 Mac 的 AI 文字補全。",
+  ko: "Windows 및 Mac용 AI 문장 자동 완성. ",
+  es: "Autocompletado con IA para Windows y Mac. ",
+  fr: "Complétion de texte par IA pour Windows et Mac. ",
+  de: "KI-Textvervollständigung für Windows und Mac. "
+};
+
 const alternates = [
   ...Object.values(languages).map(({ path, hreflang }) => `<link rel="alternate" hreflang="${hreflang}" href="${site}${path}">`),
   `<link rel="alternate" hreflang="x-default" href="${site}">`
@@ -51,16 +63,18 @@ for (const [language, { path, ogLocale }] of Object.entries(languages)) {
   const root = path ? "../" : "";
   const title = "Tsuzuki — " + text.title.replace("\n", " ");
   const description = text.lead;
+  if (!text.seoTitle || !text.seoDescription) throw new Error(`Missing search metadata for ${language}`);
+  const seoTitle = "Tsuzuki — " + text.seoTitle;
   const image = site + (path ? `social-preview-${path.slice(0, -1)}.png` : "social-preview.png");
   const alt = imageAlt[language](text.title.replace("\n", " "));
   let html = template;
   html = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${language}" data-root="${root}">`);
   html = replaceOnce(html, /href="favicon\.ico"/, `href="${root}favicon.ico"`);
-  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(title)}</title>`);
-  html = replaceOnce(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(description)}">`);
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeText(seoTitle)}</title>`);
+  html = replaceOnce(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(text.seoDescription)}">`);
   html = replaceOnce(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${alternates}`);
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${escapeAttribute(title)}">`);
-  html = replaceOnce(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttribute(description)}">`);
+  html = replaceOnce(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${escapeAttribute(socialPrefix[language] + description)}">`);
   html = replaceOnce(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">\n<meta property="og:locale" content="${ogLocale}">`);
   html = replaceOnce(html, /<script type="application\/ld\+json">(.*?)<\/script>/, (_, json) => {
     const data = JSON.parse(json);

@@ -3,8 +3,8 @@
 <meta charset="utf-8">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tsuzuki — 文字自動補全，再進一步。</title>
-<meta name="description" content="不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。">
+<title>Tsuzuki — 適用於 Windows 和 Mac 的 AI 文字補全</title>
+<meta name="description" content="在常用的應用程式中寫作時，AI 會依照上下文建議接下來寫什麼。Tsuzuki 是適用於 Windows 和 Mac 的免費開放原始碼軟體，可自行選擇 AI 服務。">
 <link rel="canonical" href="https://tsuzuki-app.github.io/zh-hant/">
 <link rel="alternate" hreflang="en" href="https://tsuzuki-app.github.io/">
 <link rel="alternate" hreflang="ja" href="https://tsuzuki-app.github.io/ja/">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tsuzuki">
 <meta property="og:title" content="Tsuzuki — 文字自動補全，再進一步。">
-<meta property="og:description" content="不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。">
+<meta property="og:description" content="適用於 Windows 和 Mac 的 AI 文字補全。不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。">
 <meta property="og:url" content="https://tsuzuki-app.github.io/zh-hant/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://tsuzuki-app.github.io/social-preview-zh-hant.png">
@@ -45,6 +45,7 @@ h1{font-size:clamp(2.7rem,5.6vw,5rem);line-height:1.08;letter-spacing:-.065em;ma
 @media(max-width:760px){.hero{padding-block:46px}h1{letter-spacing:-.045em}}
 footer{border-top:1px solid #d9dde3;margin-top:clamp(32px,5vw,56px);padding:20px 0 32px;font-size:.88rem;color:#5d6673}footer .wrap{display:grid;gap:12px}footer .footer-links{display:flex;flex-wrap:wrap;gap:6px 20px}
 .release{margin:10px 0 0;font-size:.88rem;color:#5d6673}.release a{color:inherit}
+.mobile-download-notice{margin:0 0 8px;color:#48566b;font-size:.86rem;line-height:1.5}
 .hero-downloads{text-align:center;margin-top:14px}.hero-price-note{margin:7px auto 0;color:#48566b;font-size:.86rem;line-height:1.5;text-align:center}.primary:disabled{background:#e5eaf2;color:#556273;cursor:default}
 .primary.secondary{background:#e3edfc;color:#234e87}
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.9rem;color:#5d6673}.share a{display:inline-flex;padding:4px;border-radius:6px;color:#5d6673}.share a:hover,.share a:focus-visible{color:#245fc4;background:#e3edfc}.share svg{width:22px;height:22px;fill:currentColor}
@@ -65,7 +66,7 @@ html[lang="zh-Hans"] body{font-family:system-ui,"Microsoft YaHei","PingFang SC",
 html[lang="zh-Hant"] body{font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif}
 html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 @media(min-width:1200px){
-  .hero{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;column-gap:42px}
+  .hero{grid-template-columns:minmax(0,460px) minmax(0,1fr);align-items:center;column-gap:42px}
   .hero-copy{text-align:left}
   html[lang] .hero h1{margin:0 0 8px;font-size:3.25rem;white-space:normal}
   .hero .lead{margin:0;max-width:none;font-size:1rem}
@@ -73,7 +74,7 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 }
 
 .autodemo{width:min(100%,760px);min-width:0;justify-self:center}
-.ad-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.ad-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}
 .ad-controls button{font:inherit;font-size:.875rem;min-height:40px;padding:5px 13px;border:1px solid #cdd9e8;border-radius:24px;background:#fff;color:#34445c;cursor:pointer}
 .ad-controls button[aria-pressed=true]{background:#e8f1ff;color:#173c7a;border-color:#9dbce9}
 .ad-controls [data-pause]{margin-inline-start:auto}
@@ -94,9 +95,13 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .ad-dots i:nth-child(3){background:#209875;animation-delay:.28s}
 @keyframes ad-pulse{0%,35%{opacity:.42}100%{opacity:1}}
 .autodemo[data-paused=true] .ad-dots i{animation-play-state:paused}
-.ad-status{display:block;margin-top:12px;min-height:1.6em;font-size:.875rem;color:#485977}
-.ad-label{margin:.7em 0 0;color:#52617b;font-size:.875rem}
-.ad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ad-feedback{display:flex;align-items:center;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;margin-top:12px;min-height:1.6em}
+.ad-status{display:block;font-size:.875rem;color:#485977}
+.autodemo[data-phase=inserted] .ad-status{visibility:hidden;max-width:1px;overflow:hidden;white-space:nowrap}
+.ad-tab-hint{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;color:#485977;font-size:.75rem;white-space:nowrap}
+.ad-tab-hint kbd{font:inherit;font-weight:650;line-height:1.3;background:#f4f6fa;border:1px solid #cbd6e6;border-bottom-width:2px;border-radius:4px;padding:1px 5px}
+.ad-case-caption{margin:.7em 0 0;color:#354760;font-size:.875rem;line-height:1.45}
+.ad-sr,.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:420px){.ad-controls{gap:4px}.ad-controls button{padding-inline:9px}.ad-paper{min-height:185px}}
 @media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
 
@@ -108,7 +113,6 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .ad-context{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid #d9d2ee;background:#f6f3fc;color:#39334a;font-size:.91rem;line-height:1.5}
 .ad-context-title{display:block;margin-bottom:3px;color:#514274;font-size:.8rem}
 .ad-context-text{margin:0;overflow-wrap:anywhere}
-.ad-context-help{margin:6px 0 0;color:#59516d;font-size:.82rem;line-height:1.5}
 .ad-subject{margin-bottom:6px}
 .ad-bar{display:flex;align-items:center;gap:9px}
 .ad-app-icon{display:none;width:18px;height:18px;flex:none}
@@ -146,7 +150,7 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .autodemo[data-app=prompt] .ad-prompt-tools{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
 .ad-prompt-tools span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:#3d423e;border:1px solid #e0e2e0;font-size:1rem;line-height:1}
 .ad-prompt-tools span:last-child{background:#232723;color:#fff;border-color:#232723}
-.autodemo[data-app=prompt] .ad-status{margin-top:7px}
+.autodemo[data-app=prompt] .ad-feedback{margin-top:7px}
 @media(max-width:420px){.ad-controls [data-pause]{margin-inline-start:0}.ad-message{column-gap:8px}}
 
 .setup-guide{scroll-margin-top:18px;width:min(100%,760px);margin:clamp(8px,3vw,30px) auto 0}
@@ -154,58 +158,82 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .setup-guide h2{font-size:clamp(1.35rem,3.8vw,1.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;text-align:start;margin:0 0 12px}
 .setup-intro,.privacy-copy p{color:#48566b}
 .setup-intro{margin:0 0 14px}
-.setup-guide .connection-options{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
-.setup-guide .connection-option{background:#fff;border:1px solid #d9e2ef;padding:13px 16px}
+.setup-guide .connection-options{grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:760px){.setup-guide .connection-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.setup-guide .connection-option{overflow-wrap:anywhere;background:#fff;border:1px solid #d9e2ef;padding:13px 16px}
 .setup-guide .connection-option dt{color:#203853}
+.icon-definitions{position:absolute;overflow:hidden;pointer-events:none}
+.service-icons{display:flex;align-items:center;gap:9px;margin:1px 0 8px}
+.service-icon{display:block;width:20px;height:20px;flex:none;color:#27384a}
+.service-icon.icon-gemini{color:#3167dd}
+.service-icon.icon-claude{color:#b9573b}
+.download-icon{display:block;width:1em;height:1em;flex:none}
+.download-file span{min-width:0}
 .privacy-copy p{margin:0;line-height:1.6}
 .privacy-copy p+p{margin-top:6px}
-[data-download-placement]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,14px);width:min(100%,460px);margin-inline:auto;align-items:start}
-.download-option{min-width:0;text-align:center;display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:7px}
-.hero-buttons{align-items:stretch}
-.hero-buttons .download-option{grid-template-rows:auto;grid-row:auto}
-.download-file.primary{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:9px clamp(6px,1.5vw,16px);line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+[data-download-placement]{display:flex;flex-wrap:wrap;gap:clamp(8px,2vw,14px);width:min(100%,460px);margin-inline:auto;align-items:flex-start}
+.download-option{flex:1 1 0;min-inline-size:max-content;text-align:center;display:flex;flex-direction:column;gap:7px}
+/* The button label sets the minimum column width; requirements can wrap below it. */
+.download-requirements{inline-size:0;min-inline-size:100%;overflow-wrap:anywhere}
+.download-file.primary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin:0;padding:9px clamp(6px,1.5vw,16px);line-height:1.3;white-space:nowrap}
 .download-option.alternate .download-file{background:#e3edfc;color:#234e87}
 .download-option.alternate .download-file:hover,.download-file.primary.secondary:hover{background:#d8e6fa}
+@media(min-width:471px){.hero-buttons .download-file{font-size:.9375rem;padding-inline:8px}html[lang="de"] .hero-buttons .download-file{font-size:.875rem}}
 @media(max-width:470px){.download-file.primary{font-size:.875rem}}
 .download-requirements{margin:0;color:#48566b;font-size:.86rem;line-height:1.5}
 .privacy-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .privacy-card{min-width:0;background:#fff;border:1px solid #d9e2ef;border-radius:12px;padding:13px 16px;overflow-wrap:anywhere}
 .privacy-card h3{margin:0 0 4px;color:#203853;font-size:1rem;font-weight:700;line-height:1.5}
-.privacy-card p{font-size:.9rem}
+.privacy-card p{font-size:.96rem}
+.privacy-card{padding:16px 18px}
+.privacy-card h3{margin-bottom:8px;font-size:1.06rem}
 .privacy-source a{font-weight:650;text-underline-offset:.2em}
+.privacy-icon{display:block;width:23px;height:23px;margin-bottom:12px;color:#245fc4}
 .end-download .release{text-align:center}
 @media(min-width:1200px){
   .setup-guide{width:100%}
-  .setup-guide .connection-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .setup-guide .connection-options{gap:14px}
   .privacy-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .end-buttons{width:min(100%,600px)}
 }
 </style>
+<!-- Platform icons: Simple Icons v12. AI service icons: Lobe Icons. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<symbol id="tsz-icon-apple" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+<symbol id="tsz-icon-windows" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></symbol>
+<symbol id="tsz-icon-openai" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></symbol>
+<symbol id="tsz-icon-gemini" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></symbol>
+<symbol id="tsz-icon-claude" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></symbol>
+<symbol id="tsz-icon-openrouter" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M18.654 3.87a5.087 5.087 0 110 10.174L23.7 19.09c.64.641.187 1.737-.72 1.737H8.48a8.479 8.479 0 010-16.958h10.175zM8.479 7.26a5.087 5.087 0 100 10.176 5.087 5.087 0 000-10.175z"/></symbol>
+<symbol id="tsz-icon-ollama" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M7.905 1.09c.216.085.411.225.588.41.295.306.544.744.734 1.263.191.522.315 1.1.362 1.68a5.054 5.054 0 012.049-.636l.051-.004c.87-.07 1.73.087 2.48.474.101.053.2.11.297.17.05-.569.172-1.134.36-1.644.19-.52.439-.957.733-1.264a1.67 1.67 0 01.589-.41c.257-.1.53-.118.796-.042.401.114.745.368 1.016.737.248.337.434.769.561 1.287.23.934.27 2.163.115 3.645l.053.04.026.019c.757.576 1.284 1.397 1.563 2.35.435 1.487.216 3.155-.534 4.088l-.018.021.002.003c.417.762.67 1.567.724 2.4l.002.03c.064 1.065-.2 2.137-.814 3.19l-.007.01.01.024c.472 1.157.62 2.322.438 3.486l-.006.039a.651.651 0 01-.747.536.648.648 0 01-.54-.742c.167-1.033.01-2.069-.48-3.123a.643.643 0 01.04-.617l.004-.006c.604-.924.854-1.83.8-2.72-.046-.779-.325-1.544-.8-2.273a.644.644 0 01.18-.886l.009-.006c.243-.159.467-.565.58-1.12a4.229 4.229 0 00-.095-1.974c-.205-.7-.58-1.284-1.105-1.683-.595-.454-1.383-.673-2.38-.61a.653.653 0 01-.632-.371c-.314-.665-.772-1.141-1.343-1.436a3.288 3.288 0 00-1.772-.332c-1.245.099-2.343.801-2.67 1.686a.652.652 0 01-.61.425c-1.067.002-1.893.252-2.497.703-.522.39-.878.935-1.066 1.588a4.07 4.07 0 00-.068 1.886c.112.558.331 1.02.582 1.269l.008.007c.212.207.257.53.109.785-.36.622-.629 1.549-.673 2.44-.05 1.018.186 1.902.719 2.536l.016.019a.643.643 0 01.095.69c-.576 1.236-.753 2.252-.562 3.052a.652.652 0 01-1.269.298c-.243-1.018-.078-2.184.473-3.498l.014-.035-.008-.012a4.339 4.339 0 01-.598-1.309l-.005-.019a5.764 5.764 0 01-.177-1.785c.044-.91.278-1.842.622-2.59l.012-.026-.002-.002c-.293-.418-.51-.953-.63-1.545l-.005-.024a5.352 5.352 0 01.093-2.49c.262-.915.777-1.701 1.536-2.269.06-.045.123-.09.186-.132-.159-1.493-.119-2.73.112-3.67.127-.518.314-.95.562-1.287.27-.368.614-.622 1.015-.737.266-.076.54-.059.797.042zm4.116 9.09c.936 0 1.8.313 2.446.855.63.527 1.005 1.235 1.005 1.94 0 .888-.406 1.58-1.133 2.022-.62.375-1.451.557-2.403.557-1.009 0-1.871-.259-2.493-.734-.617-.47-.963-1.13-.963-1.845 0-.707.398-1.417 1.056-1.946.668-.537 1.55-.849 2.485-.849zm0 .896a3.07 3.07 0 00-1.916.65c-.461.37-.722.835-.722 1.25 0 .428.21.829.61 1.134.455.347 1.124.548 1.943.548.799 0 1.473-.147 1.932-.426.463-.28.7-.686.7-1.257 0-.423-.246-.89-.683-1.256-.484-.405-1.14-.643-1.864-.643zm.662 1.21l.004.004c.12.151.095.37-.056.49l-.292.23v.446a.375.375 0 01-.376.373.375.375 0 01-.376-.373v-.46l-.271-.218a.347.347 0 01-.052-.49.353.353 0 01.494-.051l.215.172.22-.174a.353.353 0 01.49.051zm-5.04-1.919c.478 0 .867.39.867.871a.87.87 0 01-.868.871.87.87 0 01-.867-.87.87.87 0 01.867-.872zm8.706 0c.48 0 .868.39.868.871a.87.87 0 01-.868.871.87.87 0 01-.867-.87.87.87 0 01.867-.872zM7.44 2.3l-.003.002a.659.659 0 00-.285.238l-.005.006c-.138.189-.258.467-.348.832-.17.692-.216 1.631-.124 2.782.43-.128.899-.208 1.404-.237l.01-.001.019-.034c.046-.082.095-.161.148-.239.123-.771.022-1.692-.253-2.444-.134-.364-.297-.65-.453-.813a.628.628 0 00-.107-.09L7.44 2.3zm9.174.04l-.002.001a.628.628 0 00-.107.09c-.156.163-.32.45-.453.814-.29.794-.387 1.776-.23 2.572l.058.097.008.014h.03a5.184 5.184 0 011.466.212c.086-1.124.038-2.043-.128-2.722-.09-.365-.21-.643-.349-.832l-.004-.006a.659.659 0 00-.285-.239h-.004z"/></symbol>
+</defs></svg>
 <header><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Tsuzuki</span><div class="header-actions"><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant" selected>繁體中文</option><option value="ko" lang="ko">한국어</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option></select><a class="source-link" href="https://github.com/tsuzuki-app/tsuzuki">GitHub</a></div></div></header>
 <main class="wrap">
 <section class="hero">
 <div class="hero-copy">
 <h1 data-copy="title">文字自動補全，再進一步。</h1><p class="lead" data-copy="lead">不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。</p>
 <div class="hero-downloads">
+<p class="mobile-download-notice" id="mobile-download-notice" data-copy="mobileDownloadNotice" hidden>Tsuzuki 適用於 Windows 和 Mac，無法在手機上使用。</p>
 <div class="hero-buttons" data-download-placement="hero">
-<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe" data-copy="download">下載 Windows 版</a></div>
-<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg" data-copy="macDownload">下載 Mac 版</a></div>
+<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe"><svg class="download-icon icon-windows" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><use href="#tsz-icon-windows"></use></svg><span data-copy="download">下載 Windows 版</span></a></div>
+<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg"><svg class="download-icon icon-apple" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><use href="#tsz-icon-apple"></use></svg><span data-copy="macDownload">下載 Mac 版</span></a></div>
 </div>
 <p class="hero-price-note" id="hero-price-note" data-copy="aiPriceNote">Tsuzuki 應用程式本身免費。AI 使用費用因您選擇的服務而異。</p>
 </div>
 </div>
-<section class="autodemo" id="autodemo" aria-label="Tsuzuki demo" data-phase="typing">
-<div class="ad-context" hidden><strong class="ad-context-title"></strong><p class="ad-context-text"></p><p class="ad-context-help" data-copy="memoryDemoHelp">將您的寫作風格、偏好和背景加入 AI 記憶，建議就能更貼近您的表達方式。</p></div>
+<section class="autodemo" id="autodemo" aria-label="Tsuzuki demo" aria-describedby="demo-tab-instruction" data-phase="typing">
+<div class="ad-context" hidden><strong class="ad-context-title"></strong><p class="ad-context-text"></p></div>
 <div class="ad-window" aria-hidden="true">
 <div class="ad-bar"><svg class="ad-app-icon ad-icon-mail" viewBox="0 0 24 24" fill="none"><path d="M3 19V6l9 7 9-7v13" stroke="#d93025" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v6" stroke="#4285f4" stroke-width="3" stroke-linecap="round"/><path d="M21 13v6" stroke="#188038" stroke-width="3" stroke-linecap="round"/></svg><svg class="ad-app-icon ad-icon-chat" viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M3 15h6M9 19v2" stroke="#e75384"/><path d="M9 3v6M3 9h2" stroke="#48c9ed"/><path d="M15 3v2m0 4h6" stroke="#42d8aa"/><path d="M15 15v6m4-6h2" stroke="#ffc24c"/></svg><span class="ad-logo-notion">N</span><span class="ad-app-name"></span><span class="ad-channel"># demo</span></div>
 <div class="ad-paper">
 <div class="ad-source" hidden><h3 class="ad-source-subject"></h3><div class="ad-message"><div class="ad-avatar"></div><div><div class="ad-message-meta"><strong class="ad-sender"></strong><span class="ad-address"></span><span class="ad-clock"></span></div><p class="ad-source-text"></p></div></div></div>
-<div class="ad-compose"><strong class="ad-subject"></strong><p class="ad-line"><span class="ad-draft"></span><span class="ad-anchor"><span class="ad-tail"></span><span class="ad-caret"></span><span class="ad-dots"><i></i><i></i><i></i></span></span><span class="ad-candidate"></span></p><div class="ad-prompt-tools"><span>+</span><span>↑</span></div><span class="ad-status"></span></div>
+<div class="ad-compose"><strong class="ad-subject"></strong><p class="ad-line"><span class="ad-draft"></span><span class="ad-anchor"><span class="ad-tail"></span><span class="ad-caret"></span><span class="ad-dots"><i></i><i></i><i></i></span></span><span class="ad-candidate"></span></p><div class="ad-prompt-tools"><span>+</span><span>↑</span></div><div class="ad-feedback"><span class="ad-status"></span><span class="ad-tab-hint"><kbd>Tab</kbd><span data-copy="demoTabInsert">鍵插入</span></span></div></div>
 </div></div>
+<p class="ad-case-caption" data-copy="demoEmailContext">根據原郵件中的時間和會議長度，建議如何回覆。</p>
 <div class="ad-controls">
 <button type="button" data-case="0" aria-pressed="true">Email</button><button type="button" data-case="1" aria-pressed="false">Chat</button><button type="button" data-case="2" aria-pressed="false">Notes</button><button type="button" data-case="3" aria-pressed="false">Prompt</button><button type="button" data-pause>Pause</button>
 </div>
-<p class="ad-label" data-copy="demoCaption">暫停輸入時，AI 會建議接下來寫什麼。按 Tab 鍵插入建議。</p><p class="ad-sr" aria-live="polite"></p>
+<p class="visually-hidden" id="demo-tab-instruction"><kbd>Tab</kbd> <span data-copy="demoTabInsert">鍵插入</span></p><p class="ad-sr" aria-live="polite"></p>
 </section>
 </section>
 <div class="setup-guide" id="setup-guide">
@@ -213,29 +241,28 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <h2 id="setup-title" data-copy="connectionTitle">選擇您想用的 AI</h2>
 <p class="setup-intro" data-copy="downloadIntro">首次設定 Tsuzuki 時，請選擇一種方式，連接文字補全所用的 AI。</p>
 <dl class="connection-options">
-<div class="connection-option"><dt data-copy="chatgptTitle">我已訂閱 ChatGPT Plus 或 Pro</dt><dd data-copy="chatgptBody">使用 ChatGPT 登入即可使用現有方案的額度，不需要 API 金鑰。不支援 ChatGPT Free。</dd></div>
-<div class="connection-option"><dt data-copy="freeTitle">我想先免費試用</dt><dd data-copy="freeBody">可以使用 Gemini 或 OpenRouter 的免費額度。需要 API 金鑰，可用模型與請求次數有限。</dd></div>
-<div class="connection-option"><dt data-copy="usageTitle">我已經選好想用的 AI 服務</dt><dd data-copy="usageBody">使用 OpenAI、Gemini、Claude 或 OpenRouter 等支援服務的 API 金鑰連接。費用取決於服務、模型與使用量。</dd></div>
-<div class="connection-option"><dt data-copy="localTitle">我想在自己的電腦上執行 AI</dt><dd data-copy="localBody">可以連接 Ollama 等與 OpenAI API 相容的本機服務。尚未測試本機模型。</dd></div>
+<div class="connection-option"><dt><span class="service-icons"><svg class="service-icon icon-openai" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>ChatGPT</title><use href="#tsz-icon-openai"></use></svg></span><span data-copy="chatgptTitle">我已訂閱 ChatGPT Plus 或 Pro</span></dt><dd data-copy="chatgptBody">使用 ChatGPT 登入即可使用現有方案的額度。不支援 ChatGPT Free。</dd></div>
+<div class="connection-option"><dt><span class="service-icons"><svg class="service-icon icon-gemini" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>Gemini</title><use href="#tsz-icon-gemini"></use></svg><svg class="service-icon icon-openrouter" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>OpenRouter</title><use href="#tsz-icon-openrouter"></use></svg></span><span data-copy="freeTitle">我想先免費試用</span></dt><dd data-copy="freeBody">使用 API 金鑰即可試用 Gemini 或 OpenRouter 的免費額度。</dd></div>
+<div class="connection-option"><dt><span class="service-icons"><svg class="service-icon icon-gemini" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>Gemini</title><use href="#tsz-icon-gemini"></use></svg><svg class="service-icon icon-claude" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>Claude</title><use href="#tsz-icon-claude"></use></svg><svg class="service-icon icon-openrouter" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>OpenRouter</title><use href="#tsz-icon-openrouter"></use></svg><svg class="service-icon icon-ollama" role="img" aria-label="Ollama" focusable="false" width="18" height="18" viewBox="0 0 24 24"><title>Ollama</title><use href="#tsz-icon-ollama"></use></svg></span><span data-copy="usageTitle">我已經選好想用的 AI 服務</span></dt><dd data-copy="usageBody">用 API 金鑰連接 Gemini、Claude 或 OpenRouter 等服務。也可連接相容的本機大型語言模型伺服器，但尚未驗證本機模型能否正常運作。</dd></div>
 </dl>
 </section>
 <section class="privacy-copy" aria-labelledby="privacy-title">
 <h2 id="privacy-title" data-copy="privacyTitle">您寫下的文字會傳到哪裡？</h2>
 <div class="privacy-cards">
-<div class="privacy-card"><h3 data-copy="privacyDestinationTitle">資料傳送到哪裡</h3>
-<p data-copy="noDeveloperData">用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。Tsuzuki 不會在裝置上儲存游標前後的文字或視窗截圖。</p></div>
-<div class="privacy-card"><h3 data-copy="privacyMaskingTitle">敏感資訊的處理</h3>
+<div class="privacy-card"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 7H3m0 0 4-4M3 7l4 4M3 17h18m0 0-4-4m4 4-4 4"/></svg><h3 data-copy="privacyDestinationTitle">資料傳送到哪裡</h3>
+<p data-copy="noDeveloperData">游標前後的文字、目前輸入視窗的截圖，以及您新增的記憶會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。</p></div>
+<div class="privacy-card"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3.5 7-9.5V6l-7-4-7 4v6.5c0 6 7 9.5 7 9.5Z"/><path d="m9.5 12 1.8 1.8 3.4-4"/></svg><h3 data-copy="privacyMaskingTitle">在裝置上遮蔽敏感資訊</h3>
 <p data-copy="sensitiveDataMasking">Tsuzuki 會在裝置上偵測敏感資訊，遮蔽偵測到的文字，或將圖片中的相關區域塗黑。但無法保證偵測並保護所有敏感資訊。</p></div>
-<div class="privacy-card privacy-source"><h3 data-copy="privacySourceTitle">公開原始碼</h3>
+<div class="privacy-card privacy-source"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12"/></svg><h3 data-copy="privacySourceTitle">開放原始碼的透明度</h3>
 <p><span data-copy="sourceTransparencyBefore">Tsuzuki 是開放原始碼軟體。獨立第三方可查閱</span><a href="https://github.com/tsuzuki-app/tsuzuki" data-copy="sourceCodeInline">公開的原始碼</a><span data-copy="sourceTransparencyAfter">，確認它會在何時傳送哪些資料。</span></p></div>
 </div>
 </section>
 <section class="end-download" id="download" aria-labelledby="end-download-title">
-<h2 id="end-download-title" data-copy="getTsuzuki">下載 Tsuzuki</h2>
+<h2 class="visually-hidden" id="end-download-title" data-copy="getTsuzuki">下載 Tsuzuki</h2>
 <div class="end-buttons" data-download-placement="bottom">
-<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="windows-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe" data-copy="download">下載 Windows 版</a>
+<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="windows-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe"><svg class="download-icon icon-windows" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><use href="#tsz-icon-windows"></use></svg><span data-copy="download">下載 Windows 版</span></a>
 <p class="download-requirements" id="windows-requirements" data-copy="windowsRequirements">適用於 Windows 10 以上版本（64 位元）。</p></div>
-<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="mac-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg" data-copy="macDownload">下載 Mac 版</a>
+<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="mac-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg"><svg class="download-icon icon-apple" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24"><use href="#tsz-icon-apple"></use></svg><span data-copy="macDownload">下載 Mac 版</span></a>
 <p class="download-requirements" id="mac-requirements" data-copy="macRequirements">適用於搭載 Apple 晶片的 Mac（macOS 14 以上版本）。需要管理員權限。</p></div>
 </div>
 <p class="release"><a id="latest-release" hidden></a></p>
@@ -250,13 +277,17 @@ const copy = {
     sourceCodeInline: "公開コード",
     sourceTransparencyAfter: "で検証できます。",
     aiPriceNote: "Tsuzuki本体は無料です。AIの利用料は、選んだサービスによって異なります。",
-    demoCaption: "入力を止めるとAIが続きを提案。Tabキーで挿入できます。",
-    memoryDemoHelp: "文体の好みや背景をAIメモリに入れておくと、あなたらしい続きを提案できます。",
+    demoTabInsert: "で挿入",
+    mobileDownloadNotice: "TsuzukiはWindows・Mac向けです。スマートフォンでは使えません。",
+    demoEmailContext: "相手のメールにあった日時と「オンラインで30分」を、返信に取り込みます。",
+    demoChatContext: "会場のWi-Fiが不安定という話を踏まえて、オフラインで見られる録画を提案します。",
+    demoNotesContext: "AIメモリにある「全員の意見を聞きたい」という考えを、まず各自で意見を書く進め方に反映します。",
+    demoPromptContext: "AIメモリにある街歩きの好みをもとに、小さなお店に寄り道できるようプロンプトを補完します。",
     connectionTitle: "使いたいAIを選べる",
     privacyTitle: "書いた文章は、どこへ？",
     privacyDestinationTitle: "データの送信先",
-    privacyMaskingTitle: "機密情報の扱い",
-    privacySourceTitle: "公開コード",
+    privacyMaskingTitle: "端末でのマスキング",
+    privacySourceTitle: "オープンソースの透明性",
     sensitiveDataMasking: "機密情報を端末上で検出すると、伏字や黒塗りで隠します。必ず機密情報を保護できるとは限りません。",
     getTsuzuki: "ダウンロード",
     youtubeDemo: "実機デモ（YouTube）",
@@ -265,17 +296,17 @@ const copy = {
     feedback: "不具合の報告・ご意見",
     share: "シェア:",
     title: "文章補完の、その先へ。", lead: "アプリを切り替えずに、いつもの入力欄でAIが文章の続きを提案します。",
+    seoTitle: "Windows・Mac向けのAI文章補完",
+    seoDescription: "いつものアプリで、書きかけの文脈に合わせてAIが続きを提案。TsuzukiはWindows・Mac向けの無料・オープンソースアプリです。使うAIサービスを選べます。",
     download: "Windows版をダウンロード", macDownload: "Mac版をダウンロード",
     downloadIntro: "文章補完を使うには、初回設定でAIの接続方法を1つ選びます。",
     chatgptTitle: "ChatGPT Plus・Proを契約している",
-    chatgptBody: "ChatGPTでログインすると、契約中のプランの利用枠で使えます。APIキーは不要です。ChatGPT Freeには対応していません。",
+    chatgptBody: "ChatGPTでログインすると、契約中のプランの利用枠で使えます。ChatGPT Freeには対応していません。",
     freeTitle: "まず無料で試したい",
-    freeBody: "GeminiやOpenRouterの無料枠を使えます。APIキーが必要です。使えるモデルやリクエスト回数には制限があります。",
+    freeBody: "GeminiやOpenRouterの無料枠を、APIキーを使って試せます。",
     usageTitle: "使いたいAIサービスが決まっている",
-    usageBody: "OpenAI、Gemini、Claude、OpenRouterなどの対応サービスに、発行したAPIキーで接続します。料金は接続先・モデル・利用量によって異なります。",
-    localTitle: "自分のPCでAIを動かしたい",
-    localBody: "Ollamaなど、OpenAI互換のローカルサービスに接続できます。ローカルモデルでの動作は未確認です。",
-    noDeveloperData: "文章補完に使うデータは、選んだAIサービスに送られます。Tsuzukiの開発元には送られません。前後の文章やウィンドウ画像は端末に保存しません。",
+    usageBody: "Gemini、Claude、OpenRouterなどにAPIキーで接続できます。互換性のあるローカルLLMサーバーにも接続できますが、動作は未確認です。",
+    noDeveloperData: "カーソル前後のテキスト、入力中のウィンドウ画像、登録したメモリは選んだAIサービスに送られます。Tsuzukiの開発元には送られません。",
     windowsRequirements: "Windows 10以降(64ビット)で動作します。",
     macRequirements: "Apple シリコン搭載のMac(macOS 14以降)で動作します。管理者権限が必要です。",
   },
@@ -284,13 +315,17 @@ const copy = {
     sourceCodeInline: "public source code",
     sourceTransparencyAfter: " to verify what data is sent and when.",
     aiPriceNote: "Tsuzuki is free. AI usage costs depend on the service you choose.",
-    demoCaption: "Pause typing and AI suggests what to write next. Press Tab to insert the suggestion.",
-    memoryDemoHelp: "Bring notes about your style, preferences, and background so suggestions sound more like you.",
+    demoTabInsert: "to insert",
+    mobileDownloadNotice: "Tsuzuki is for Windows and Mac. It doesn’t run on smartphones.",
+    demoEmailContext: "Uses the proposed time and meeting length from the original email to suggest a reply.",
+    demoChatContext: "Picks up on the shaky Wi-Fi and suggests sharing a recording that works offline.",
+    demoNotesContext: "Draws on your AI memory to make room for everyone’s input by giving them time to write first.",
+    demoPromptContext: "Uses your preference for exploring side streets, saved in AI memory, to add time for spontaneous stops to your prompt.",
     connectionTitle: "Choose the AI you want to use",
     privacyTitle: "Where does your text go?",
     privacyDestinationTitle: "Where data goes",
-    privacyMaskingTitle: "Sensitive information",
-    privacySourceTitle: "Open source",
+    privacyMaskingTitle: "On-device masking",
+    privacySourceTitle: "Open-source transparency",
     sensitiveDataMasking: "When Tsuzuki detects sensitive information on your device, it masks it in text or blacks it out in images. It may not catch everything.",
     getTsuzuki: "Download Tsuzuki",
     youtubeDemo: "Product demo (YouTube)",
@@ -299,17 +334,17 @@ const copy = {
     feedback: "Report a problem or send feedback",
     share: "Share:",
     title: "The future of autocomplete.", lead: "Get AI autocomplete right where you write, without switching apps.",
+    seoTitle: "AI Autocomplete for Windows and Mac",
+    seoDescription: "AI autocomplete right where you write. Get context-aware suggestions in your everyday apps. Free, open-source software for Windows and Mac. Choose your own AI service.",
     download: "Download for Windows", macDownload: "Download for Mac",
     downloadIntro: "When you first set up Tsuzuki, choose how to connect to AI for autocomplete.",
     chatgptTitle: "I already have ChatGPT Plus or Pro",
-    chatgptBody: "Sign in with ChatGPT to use your existing plan allowance. No API key needed. ChatGPT Free isn’t supported.",
+    chatgptBody: "Sign in with ChatGPT to use your existing plan allowance. ChatGPT Free isn’t supported.",
     freeTitle: "I want to try it for free",
-    freeBody: "Use the free tier of Gemini or OpenRouter. You’ll need an API key. Model availability and request limits apply.",
+    freeBody: "Use the free tier of Gemini or OpenRouter with an API key.",
     usageTitle: "I know which AI service I want to use",
-    usageBody: "Connect with an API key from a supported service such as OpenAI, Gemini, Claude, or OpenRouter. Costs depend on the service, model, and usage.",
-    localTitle: "I want to run AI on my computer",
-    localBody: "Connect to an OpenAI-compatible local service such as Ollama. Local models haven’t been tested.",
-    noDeveloperData: "Data used for autocomplete goes to the AI service you choose, not to Tsuzuki’s developers. Tsuzuki doesn’t save text around the cursor or window images on your device.",
+    usageBody: "Use an API key for a service like Gemini, Claude, or OpenRouter. Or connect to a compatible local LLM server. Local models haven’t been tested.",
+    noDeveloperData: "Text around the cursor, images of the window you’re typing in, and any memory you’ve added are sent to your chosen AI service, not to Tsuzuki’s developers.",
     windowsRequirements: "Runs on Windows 10 or later, 64-bit.",
     macRequirements: "Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.",
   },
@@ -318,13 +353,17 @@ const copy = {
     sourceCodeInline: "公开的源代码",
     sourceTransparencyAfter: "，核实它会在何时发送哪些数据。",
     aiPriceNote: "Tsuzuki 应用本身免费。AI 使用费用因您选择的服务而异。",
-    demoCaption: "暂停输入时，AI 会建议接下来写什么。按 Tab 键插入建议。",
-    memoryDemoHelp: "在 AI 记忆中加入您的写作风格、偏好和背景，建议就能更贴合您的表达方式。",
+    demoTabInsert: "键插入",
+    mobileDownloadNotice: "Tsuzuki 适用于 Windows 和 Mac，无法在手机上使用。",
+    demoEmailContext: "根据原邮件中的时间和会议时长，建议如何回复。",
+    demoChatContext: "考虑到现场 Wi-Fi 可能不稳定，建议分享可离线播放的录像。",
+    demoNotesContext: "根据 AI 记忆中重视每个人意见的偏好，建议先让大家各自写下想法。",
+    demoPromptContext: "根据 AI 记忆中喜欢逛小巷的偏好，在提示词里留出随兴逛小店的时间。",
     connectionTitle: "选择您想用的 AI",
     privacyTitle: "您写下的文字会发到哪里？",
     privacyDestinationTitle: "数据发送到哪里",
-    privacyMaskingTitle: "敏感信息的处理",
-    privacySourceTitle: "开源代码",
+    privacyMaskingTitle: "在设备上遮盖敏感信息",
+    privacySourceTitle: "开源透明度",
     sensitiveDataMasking: "Tsuzuki 会在设备上检测敏感信息，并遮盖检测到的文字，或将图像中的相关区域涂黑。但不能保证识别并保护所有敏感信息。",
     getTsuzuki: "下载 Tsuzuki",
     youtubeDemo: "实机演示（YouTube）",
@@ -333,19 +372,19 @@ const copy = {
     feedback: "报告问题或提供反馈",
     share: "分享：",
     title: "文本自动补全，不止于此。",
+    seoTitle: "适用于 Windows 和 Mac 的 AI 文本补全",
+    seoDescription: "在常用应用中写作时，AI 会根据上下文建议接下来写什么。Tsuzuki 是适用于 Windows 和 Mac 的免费开源软件，可自行选择 AI 服务。",
     lead: "无需切换应用，AI 就能在您正在输入的地方建议接下来写什么。",
     download: "下载 Windows 版",
     macDownload: "下载 Mac 版",
     downloadIntro: "首次设置 Tsuzuki 时，请选择一种方式，将 AI 连接到文本补全功能。",
     chatgptTitle: "我已订阅 ChatGPT Plus 或 Pro",
-    chatgptBody: "用 ChatGPT 登录即可使用现有套餐的额度，无需 API 密钥。不支持 ChatGPT Free。",
+    chatgptBody: "使用 ChatGPT 登录即可使用现有套餐的额度。不支持 ChatGPT Free。",
     freeTitle: "我想先免费试用",
-    freeBody: "可以使用 Gemini 或 OpenRouter 的免费额度。需要 API 密钥；可用模型和请求次数有限。",
+    freeBody: "使用 API 密钥即可试用 Gemini 或 OpenRouter 的免费额度。",
     usageTitle: "我已有想用的 AI 服务",
-    usageBody: "使用 OpenAI、Gemini、Claude 或 OpenRouter 等受支持服务的 API 密钥连接。费用取决于服务、模型和用量。",
-    localTitle: "我想在自己的电脑上运行 AI",
-    localBody: "可以连接 Ollama 等与 OpenAI API 兼容的本地服务。尚未测试本地模型。",
-    noDeveloperData: "用于文本补全的数据会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。Tsuzuki 不会在设备上保存光标前后的文字或窗口截图。",
+    usageBody: "用 API 密钥连接 Gemini、Claude 或 OpenRouter 等服务。也可连接兼容的本地大语言模型服务器，但尚未验证本地模型能否正常运行。",
+    noDeveloperData: "光标前后的文字、当前输入窗口的截图和您添加的记忆会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。",
     windowsRequirements: "适用于 Windows 10 及更高版本（64 位）。",
     macRequirements: "适用于搭载 Apple 芯片的 Mac（macOS 14 及更高版本）。需要管理员权限。",
   },
@@ -354,13 +393,17 @@ const copy = {
     sourceCodeInline: "公開的原始碼",
     sourceTransparencyAfter: "，確認它會在何時傳送哪些資料。",
     aiPriceNote: "Tsuzuki 應用程式本身免費。AI 使用費用因您選擇的服務而異。",
-    demoCaption: "暫停輸入時，AI 會建議接下來寫什麼。按 Tab 鍵插入建議。",
-    memoryDemoHelp: "將您的寫作風格、偏好和背景加入 AI 記憶，建議就能更貼近您的表達方式。",
+    demoTabInsert: "鍵插入",
+    mobileDownloadNotice: "Tsuzuki 適用於 Windows 和 Mac，無法在手機上使用。",
+    demoEmailContext: "根據原郵件中的時間和會議長度，建議如何回覆。",
+    demoChatContext: "考量現場 Wi-Fi 可能不穩，建議分享可離線播放的影片。",
+    demoNotesContext: "根據 AI 記憶中重視每個人意見的偏好，建議先讓大家各自寫下想法。",
+    demoPromptContext: "根據 AI 記憶中喜歡逛巷弄的偏好，在提示詞裡留出隨興逛小店的時間。",
     connectionTitle: "選擇您想用的 AI",
     privacyTitle: "您寫下的文字會傳到哪裡？",
     privacyDestinationTitle: "資料傳送到哪裡",
-    privacyMaskingTitle: "敏感資訊的處理",
-    privacySourceTitle: "公開原始碼",
+    privacyMaskingTitle: "在裝置上遮蔽敏感資訊",
+    privacySourceTitle: "開放原始碼的透明度",
     sensitiveDataMasking: "Tsuzuki 會在裝置上偵測敏感資訊，遮蔽偵測到的文字，或將圖片中的相關區域塗黑。但無法保證偵測並保護所有敏感資訊。",
     getTsuzuki: "下載 Tsuzuki",
     youtubeDemo: "實機示範（YouTube）",
@@ -369,19 +412,19 @@ const copy = {
     feedback: "回報問題或提供意見",
     share: "分享：",
     title: "文字自動補全，再進一步。",
+    seoTitle: "適用於 Windows 和 Mac 的 AI 文字補全",
+    seoDescription: "在常用的應用程式中寫作時，AI 會依照上下文建議接下來寫什麼。Tsuzuki 是適用於 Windows 和 Mac 的免費開放原始碼軟體，可自行選擇 AI 服務。",
     lead: "不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。",
     download: "下載 Windows 版",
     macDownload: "下載 Mac 版",
     downloadIntro: "首次設定 Tsuzuki 時，請選擇一種方式，連接文字補全所用的 AI。",
     chatgptTitle: "我已訂閱 ChatGPT Plus 或 Pro",
-    chatgptBody: "使用 ChatGPT 登入即可使用現有方案的額度，不需要 API 金鑰。不支援 ChatGPT Free。",
+    chatgptBody: "使用 ChatGPT 登入即可使用現有方案的額度。不支援 ChatGPT Free。",
     freeTitle: "我想先免費試用",
-    freeBody: "可以使用 Gemini 或 OpenRouter 的免費額度。需要 API 金鑰，可用模型與請求次數有限。",
+    freeBody: "使用 API 金鑰即可試用 Gemini 或 OpenRouter 的免費額度。",
     usageTitle: "我已經選好想用的 AI 服務",
-    usageBody: "使用 OpenAI、Gemini、Claude 或 OpenRouter 等支援服務的 API 金鑰連接。費用取決於服務、模型與使用量。",
-    localTitle: "我想在自己的電腦上執行 AI",
-    localBody: "可以連接 Ollama 等與 OpenAI API 相容的本機服務。尚未測試本機模型。",
-    noDeveloperData: "用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。Tsuzuki 不會在裝置上儲存游標前後的文字或視窗截圖。",
+    usageBody: "用 API 金鑰連接 Gemini、Claude 或 OpenRouter 等服務。也可連接相容的本機大型語言模型伺服器，但尚未驗證本機模型能否正常運作。",
+    noDeveloperData: "游標前後的文字、目前輸入視窗的截圖，以及您新增的記憶會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。",
     windowsRequirements: "適用於 Windows 10 以上版本（64 位元）。",
     macRequirements: "適用於搭載 Apple 晶片的 Mac（macOS 14 以上版本）。需要管理員權限。",
   },
@@ -390,13 +433,17 @@ const copy = {
     sourceCodeInline: "공개 소스 코드",
     sourceTransparencyAfter: "를 살펴보고 어떤 데이터가 언제 전송되는지 검증할 수 있습니다.",
     aiPriceNote: "Tsuzuki 앱 자체는 무료입니다. AI 이용 요금은 선택한 서비스에 따라 달라집니다.",
-    demoCaption: "입력을 잠시 멈추면 AI가 이어 쓸 내용을 제안합니다. Tab 키를 누르면 제안이 삽입됩니다.",
-    memoryDemoHelp: "문체, 취향, 배경을 AI 메모리에 담아두면 나다운 문장을 제안받을 수 있습니다.",
+    demoTabInsert: "으로 삽입",
+    mobileDownloadNotice: "Tsuzuki는 Windows와 Mac용 앱입니다. 스마트폰에서는 사용할 수 없습니다.",
+    demoEmailContext: "받은 이메일에 나온 시간과 회의 길이를 반영해 답장을 제안합니다.",
+    demoChatContext: "와이파이가 불안정할 수 있다는 메시지를 바탕으로 오프라인에서도 볼 수 있는 녹화본을 제안합니다.",
+    demoNotesContext: "모두의 의견을 듣고 싶다는 AI 메모리를 바탕으로 각자 생각을 먼저 적는 방식을 제안합니다.",
+    demoPromptContext: "골목을 둘러보길 좋아한다는 AI 메모리를 바탕으로 작은 가게에 들를 여유를 프롬프트에 더합니다.",
     connectionTitle: "원하는 AI를 선택하세요",
     privacyTitle: "내가 쓴 글은 어디로 갈까요?",
     privacyDestinationTitle: "데이터 전송 대상",
-    privacyMaskingTitle: "민감한 정보 처리",
-    privacySourceTitle: "공개 소스 코드",
+    privacyMaskingTitle: "기기에서 민감한 정보 가리기",
+    privacySourceTitle: "오픈소스의 투명성",
     sensitiveDataMasking: "Tsuzuki는 기기에서 민감한 정보를 감지하면 텍스트를 가리거나 이미지의 해당 부분을 검게 처리합니다. 모든 민감한 정보를 감지하고 보호할 수 있는 것은 아닙니다.",
     getTsuzuki: "Tsuzuki 다운로드",
     youtubeDemo: "실제 사용 영상 (YouTube)",
@@ -405,19 +452,19 @@ const copy = {
     feedback: "문제 신고 및 의견 보내기",
     share: "공유:",
     title: "문장 자동 완성, 그 너머로.",
+    seoTitle: "Windows 및 Mac용 AI 문장 자동 완성",
+    seoDescription: "평소 쓰는 앱에서 AI가 문맥에 맞게 이어 쓸 내용을 제안합니다. Tsuzuki는 Windows와 Mac에서 쓸 수 있는 무료 오픈소스 앱입니다. 원하는 AI 서비스를 선택할 수 있습니다.",
     lead: "앱을 전환할 필요 없이, 지금 입력하는 곳에서 AI가 이어 쓸 내용을 제안합니다.",
     download: "Windows용 다운로드",
     macDownload: "Mac용 다운로드",
     downloadIntro: "Tsuzuki를 처음 설정할 때 자동 완성에 사용할 AI 연결 방법을 선택하세요.",
     chatgptTitle: "ChatGPT Plus 또는 Pro를 이미 구독 중이에요",
-    chatgptBody: "ChatGPT로 로그인하면 기존 요금제의 사용 한도 내에서 쓸 수 있습니다. API 키는 필요하지 않습니다. ChatGPT Free는 지원하지 않습니다.",
+    chatgptBody: "ChatGPT로 로그인하면 기존 요금제의 사용 한도 내에서 쓸 수 있습니다. ChatGPT Free는 지원하지 않습니다.",
     freeTitle: "먼저 무료로 써 보고 싶어요",
-    freeBody: "Gemini 또는 OpenRouter의 무료 할당량을 이용할 수 있습니다. API 키가 필요하며, 사용 가능한 모델과 요청 횟수에 제한이 있습니다.",
+    freeBody: "API 키로 Gemini 또는 OpenRouter의 무료 할당량을 이용할 수 있습니다.",
     usageTitle: "쓰고 싶은 AI 서비스가 있어요",
-    usageBody: "OpenAI, Gemini, Claude, OpenRouter 등 지원되는 서비스의 API 키로 연결하세요. 요금은 서비스, 모델, 사용량에 따라 달라집니다.",
-    localTitle: "내 컴퓨터에서 AI를 실행하고 싶어요",
-    localBody: "Ollama 등 OpenAI API와 호환되는 로컬 서비스에 연결할 수 있습니다. 로컬 모델의 동작은 아직 검증하지 않았습니다.",
-    noDeveloperData: "자동 완성에 사용하는 데이터는 선택한 AI 서비스로 전송되며, Tsuzuki 개발자에게는 전송되지 않습니다. 커서 앞뒤의 텍스트나 창 이미지는 기기에 저장하지 않습니다.",
+    usageBody: "API 키로 Gemini, Claude, OpenRouter 등의 서비스에 연결하세요. 호환되는 로컬 LLM 서버에도 연결할 수 있지만, 로컬 모델의 동작은 아직 확인하지 않았습니다.",
+    noDeveloperData: "커서 앞뒤의 텍스트, 입력 중인 창의 이미지, 등록한 메모리는 선택한 AI 서비스로 전송되며 Tsuzuki 개발자에게는 전송되지 않습니다.",
     windowsRequirements: "Windows 10 이상(64비트)에서 실행됩니다.",
     macRequirements: "Apple Silicon이 탑재된 Mac(macOS 14 이상)에서 실행됩니다. 관리자 권한이 필요합니다.",
   },
@@ -426,13 +473,17 @@ const copy = {
     sourceCodeInline: "código fuente público",
     sourceTransparencyAfter: " para comprobar qué datos se envían y cuándo.",
     aiPriceNote: "La aplicación Tsuzuki es gratuita. El coste de usar la IA depende del servicio que elijas.",
-    demoCaption: "Cuando dejas de escribir, la IA sugiere cómo continuar. Pulsa Tab para insertar la sugerencia.",
-    memoryDemoHelp: "Añade notas sobre tu estilo, tus preferencias y tu contexto a la memoria de IA para recibir sugerencias que suenen más a ti.",
+    demoTabInsert: "para insertar",
+    mobileDownloadNotice: "Tsuzuki es para Windows y Mac. No funciona en teléfonos móviles.",
+    demoEmailContext: "La respuesta sugerida recoge la hora y la duración de la reunión que propone el correo original.",
+    demoChatContext: "Como el wifi podría fallar, sugiere compartir una grabación que se pueda ver sin conexión.",
+    demoNotesContext: "La memoria de IA recoge que te importa escuchar a todo el mundo, por eso propone que cada persona escriba sus ideas antes de debatir.",
+    demoPromptContext: "La memoria de IA recoge que te gusta explorar callejuelas, así que el prompt deja tiempo para entrar en tiendas que descubras por el camino.",
     connectionTitle: "Elige la IA que prefieras",
     privacyTitle: "¿Adónde va lo que escribes?",
     privacyDestinationTitle: "Destino de los datos",
-    privacyMaskingTitle: "Información sensible",
-    privacySourceTitle: "Código abierto",
+    privacyMaskingTitle: "Ocultación en el dispositivo",
+    privacySourceTitle: "Transparencia del código abierto",
     sensitiveDataMasking: "Cuando Tsuzuki detecta información sensible en tu dispositivo, la oculta en el texto o cubre con negro la parte correspondiente de la imagen. Es posible que no detecte toda la información sensible.",
     getTsuzuki: "Descargar Tsuzuki",
     youtubeDemo: "Demostración en YouTube",
@@ -441,19 +492,19 @@ const copy = {
     feedback: "Informar de un problema o enviar comentarios",
     share: "Compartir:",
     title: "El futuro del autocompletado de texto.",
+    seoTitle: "Autocompletado con IA para Windows y Mac",
+    seoDescription: "Recibe sugerencias de IA adaptadas al contexto mientras escribes en tus apps habituales. Tsuzuki es gratis y de código abierto. Tú eliges el servicio de IA.",
     lead: "La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.",
     download: "Descargar para Windows",
     macDownload: "Descargar para Mac",
     downloadIntro: "Al configurar Tsuzuki por primera vez, elige cómo conectar la IA para el autocompletado.",
     chatgptTitle: "Ya tengo ChatGPT Plus o Pro",
-    chatgptBody: "Inicia sesión con ChatGPT para usar la cuota de tu plan. No necesitas una clave de API. ChatGPT Free no es compatible.",
+    chatgptBody: "Inicia sesión con ChatGPT para usar la cuota de tu plan. ChatGPT Free no es compatible.",
     freeTitle: "Quiero probarlo gratis",
-    freeBody: "Usa el nivel gratuito de Gemini u OpenRouter. Necesitas una clave de API. Los modelos disponibles y el número de solicitudes son limitados.",
+    freeBody: "Usa el plan gratuito de Gemini u OpenRouter con una clave de API.",
     usageTitle: "Ya sé qué servicio de IA quiero usar",
-    usageBody: "Conéctate con una clave de API de un servicio compatible, como OpenAI, Gemini, Claude u OpenRouter. El coste depende del servicio, el modelo y el uso.",
-    localTitle: "Quiero ejecutar la IA en mi ordenador",
-    localBody: "Puedes conectarte a un servicio local compatible con la API de OpenAI, como Ollama. Los modelos locales aún no se han probado.",
-    noDeveloperData: "Los datos del autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki. Tsuzuki no guarda en tu dispositivo el texto alrededor del cursor ni las capturas de ventanas.",
+    usageBody: "Usa una clave de API para conectar con un servicio como Gemini, Claude u OpenRouter. También puedes conectar con un servidor local de LLM compatible, aunque aún no hemos probado los modelos locales.",
+    noDeveloperData: "El texto alrededor del cursor, las capturas de la ventana en la que escribes y la memoria que hayas añadido se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki.",
     windowsRequirements: "Funciona en Windows 10 o posterior de 64 bits.",
     macRequirements: "Funciona en equipos Mac con chip de Apple y macOS 14 o posterior. Requiere permisos de administrador.",
   },
@@ -462,13 +513,17 @@ const copy = {
     sourceCodeInline: "code source public",
     sourceTransparencyAfter: " pour vérifier quelles données sont envoyées et quand.",
     aiPriceNote: "L’application Tsuzuki est gratuite. Le coût d’utilisation de l’IA dépend du service choisi.",
-    demoCaption: "Faites une pause en tapant : l’IA propose une suite. Appuyez sur Tab pour insérer la suggestion.",
-    memoryDemoHelp: "Ajoutez des notes sur votre style, vos préférences et votre contexte à la mémoire IA pour obtenir des suggestions qui vous ressemblent.",
+    demoTabInsert: "pour insérer",
+    mobileDownloadNotice: "Tsuzuki est conçu pour Windows et Mac. Il ne fonctionne pas sur smartphone.",
+    demoEmailContext: "La réponse proposée reprend l’heure et la durée de la réunion indiquées dans l’e-mail reçu.",
+    demoChatContext: "Comme le Wi-Fi risque d’être instable, la suggestion prévoit un enregistrement lisible hors ligne.",
+    demoNotesContext: "La mémoire de l’IA retient que l’avis de chacun compte pour vous : la suggestion invite donc tout le monde à noter ses idées avant d’en discuter.",
+    demoPromptContext: "La mémoire de l’IA retient que vous aimez explorer les petites rues : le prompt prévoit donc du temps pour des détours improvisés.",
     connectionTitle: "Choisissez l’IA qui vous convient",
     privacyTitle: "Où va le texte que vous écrivez ?",
     privacyDestinationTitle: "Destination des données",
-    privacyMaskingTitle: "Informations sensibles",
-    privacySourceTitle: "Code source public",
+    privacyMaskingTitle: "Masquage sur l’appareil",
+    privacySourceTitle: "Transparence du code ouvert",
     sensitiveDataMasking: "Lorsque Tsuzuki détecte des informations sensibles sur votre appareil, il masque le texte ou noircit les zones concernées dans les images. Il peut ne pas tout détecter.",
     getTsuzuki: "Télécharger Tsuzuki",
     youtubeDemo: "Démo sur YouTube",
@@ -477,19 +532,19 @@ const copy = {
     feedback: "Signaler un problème ou donner votre avis",
     share: "Partager :",
     title: "La complétion de texte réinventée.",
+    seoTitle: "Complétion de texte par IA pour Windows et Mac",
+    seoDescription: "L’IA vous suggère la suite de votre texte selon le contexte, dans vos applications habituelles. Tsuzuki est gratuit et open source. Choisissez votre service d’IA.",
     lead: "L’IA vous suggère la suite de votre texte là où vous écrivez, sans changer d’application.",
     download: "Télécharger pour Windows",
     macDownload: "Télécharger pour Mac",
     downloadIntro: "Lors de la première configuration de Tsuzuki, choisissez comment connecter l’IA qui complétera vos textes.",
     chatgptTitle: "J’ai déjà un abonnement ChatGPT Plus ou Pro",
-    chatgptBody: "Connectez-vous avec ChatGPT pour utiliser le quota de votre abonnement. Aucune clé API n’est nécessaire. ChatGPT Free n’est pas pris en charge.",
+    chatgptBody: "Connectez-vous avec ChatGPT pour utiliser le quota de votre abonnement. ChatGPT Free n’est pas pris en charge.",
     freeTitle: "Je veux essayer gratuitement",
-    freeBody: "Utilisez l’offre gratuite de Gemini ou d’OpenRouter. Une clé API est nécessaire. Le choix des modèles et le nombre de requêtes sont limités.",
+    freeBody: "Utilisez l’offre gratuite de Gemini ou d’OpenRouter avec une clé API.",
     usageTitle: "J’ai déjà choisi mon service d’IA",
-    usageBody: "Connectez-vous avec la clé API d’un service compatible, comme OpenAI, Gemini, Claude ou OpenRouter. Le coût dépend du service, du modèle et de votre utilisation.",
-    localTitle: "Je veux faire tourner l’IA sur mon ordinateur",
-    localBody: "Vous pouvez connecter un service local compatible avec l’API d’OpenAI, comme Ollama. Les modèles locaux n’ont pas encore été testés.",
-    noDeveloperData: "Les données utilisées pour la complétion sont envoyées au service d’IA de votre choix, pas aux développeurs de Tsuzuki. Tsuzuki n’enregistre pas sur votre appareil le texte autour du curseur ni les captures de fenêtres.",
+    usageBody: "Utilisez une clé API pour vous connecter à un service comme Gemini, Claude ou OpenRouter. Vous pouvez aussi vous connecter à un serveur LLM local compatible, mais les modèles locaux n’ont pas encore été testés.",
+    noDeveloperData: "Le texte autour du curseur, les captures de la fenêtre dans laquelle vous écrivez et la mémoire que vous avez ajoutée sont envoyés au service d’IA de votre choix, pas aux développeurs de Tsuzuki.",
     windowsRequirements: "Fonctionne sous Windows 10 ou version ultérieure, 64 bits.",
     macRequirements: "Fonctionne sur les Mac avec puce Apple et macOS 14 ou version ultérieure. Nécessite des droits d’administrateur.",
   },
@@ -498,13 +553,17 @@ const copy = {
     sourceCodeInline: "öffentlichen Quellcode",
     sourceTransparencyAfter: " nachprüfen, welche Daten wann gesendet werden.",
     aiPriceNote: "Die Tsuzuki-App ist kostenlos. Die Kosten für die KI-Nutzung hängen vom gewählten Dienst ab.",
-    demoCaption: "Wenn Sie beim Tippen kurz innehalten, schlägt die KI eine Fortsetzung vor. Mit der Tabulatortaste fügen Sie den Vorschlag ein.",
-    memoryDemoHelp: "Hinterlegen Sie im KI-Gedächtnis Notizen zu Ihrem Schreibstil, Ihren Vorlieben und Ihrem Hintergrund. So passen die Vorschläge besser zu Ihnen.",
+    demoTabInsert: "zum Einfügen",
+    mobileDownloadNotice: "Tsuzuki ist für Windows und Mac verfügbar. Auf Smartphones läuft es nicht.",
+    demoEmailContext: "Der Antwortvorschlag greift die Uhrzeit und die Dauer des Treffens aus der erhaltenen E-Mail auf.",
+    demoChatContext: "Weil das WLAN instabil sein könnte, schlägt die KI eine Aufnahme vor, die sich auch offline abspielen lässt.",
+    demoNotesContext: "Weil laut KI-Gedächtnis alle zu Wort kommen sollen, schlägt die KI vor, dass alle zuerst ihre Gedanken aufschreiben.",
+    demoPromptContext: "Weil Sie laut KI-Gedächtnis gern Seitenstraßen erkunden, ergänzt die KI den Prompt um Zeit für spontane Abstecher.",
     connectionTitle: "Wählen Sie die KI, die zu Ihnen passt",
     privacyTitle: "Wohin gelangt Ihr Text?",
     privacyDestinationTitle: "Empfänger der Daten",
-    privacyMaskingTitle: "Sensible Informationen",
-    privacySourceTitle: "Offener Quellcode",
+    privacyMaskingTitle: "Maskierung auf dem Gerät",
+    privacySourceTitle: "Transparenz durch offenen Quellcode",
     sensitiveDataMasking: "Wenn Tsuzuki auf Ihrem Gerät sensible Informationen erkennt, maskiert es diese im Text oder schwärzt die betroffenen Bildbereiche. Dabei kann es sensible Angaben übersehen.",
     getTsuzuki: "Tsuzuki herunterladen",
     youtubeDemo: "Demo auf YouTube",
@@ -513,19 +572,19 @@ const copy = {
     feedback: "Problem melden oder Feedback senden",
     share: "Teilen:",
     title: "Textvervollständigung neu gedacht.",
+    seoTitle: "KI-Textvervollständigung für Windows und Mac",
+    seoDescription: "Die KI schlägt Ihnen direkt in Ihren gewohnten Apps eine passende Fortsetzung vor. Tsuzuki ist kostenlos und quelloffen. Sie wählen den KI-Dienst.",
     lead: "Die KI schlägt Ihnen direkt beim Schreiben eine Fortsetzung vor, ohne dass Sie die App wechseln müssen.",
     download: "Für Windows herunterladen",
     macDownload: "Für Mac herunterladen",
     downloadIntro: "Wählen Sie bei der ersten Einrichtung von Tsuzuki, wie Sie die KI für die Textvervollständigung verbinden möchten.",
     chatgptTitle: "Ich habe bereits ChatGPT Plus oder Pro",
-    chatgptBody: "Melden Sie sich mit ChatGPT an und nutzen Sie das Kontingent Ihres Tarifs. Ein API-Schlüssel ist nicht nötig. ChatGPT Free wird nicht unterstützt.",
+    chatgptBody: "Melden Sie sich mit ChatGPT an und nutzen Sie das Kontingent Ihres Tarifs. ChatGPT Free wird nicht unterstützt.",
     freeTitle: "Ich möchte es kostenlos ausprobieren",
-    freeBody: "Nutzen Sie das kostenlose Kontingent von Gemini oder OpenRouter. Sie brauchen einen API-Schlüssel. Modellauswahl und Anzahl der Anfragen sind begrenzt.",
+    freeBody: "Nutzen Sie das kostenlose Kontingent von Gemini oder OpenRouter mit einem API-Schlüssel.",
     usageTitle: "Ich weiß schon, welchen KI-Dienst ich nutzen möchte",
-    usageBody: "Verbinden Sie einen unterstützten Dienst wie OpenAI, Gemini, Claude oder OpenRouter mit Ihrem API-Schlüssel. Die Kosten hängen von Dienst, Modell und Nutzung ab.",
-    localTitle: "Ich möchte KI auf meinem Computer ausführen",
-    localBody: "Sie können einen lokalen Dienst mit OpenAI-kompatibler API anbinden, etwa Ollama. Lokale Modelle wurden noch nicht getestet.",
-    noDeveloperData: "Die Daten für die Textvervollständigung werden an den von Ihnen gewählten KI-Dienst gesendet, nicht an die Entwickler von Tsuzuki. Tsuzuki speichert weder den Text rund um den Cursor noch Fensteraufnahmen auf Ihrem Gerät.",
+    usageBody: "Verbinden Sie einen Dienst wie Gemini, Claude oder OpenRouter per API-Schlüssel. Sie können auch einen kompatiblen lokalen LLM-Server anbinden. Lokale Modelle wurden noch nicht getestet.",
+    noDeveloperData: "Der Text rund um den Cursor, Bilder des Fensters, in dem Sie schreiben, und die von Ihnen hinterlegten Gedächtnisinhalte werden an den gewählten KI-Dienst gesendet, nicht an die Entwickler von Tsuzuki.",
     windowsRequirements: "Läuft unter Windows 10 oder neuer (64 Bit).",
     macRequirements: "Läuft auf Macs mit Apple Chip und macOS 14 oder neuer. Erfordert Administratorrechte.",
   },
@@ -545,12 +604,13 @@ const languagePaths = { en: "", ja: "ja/", "zh-Hans": "zh-hans/", "zh-Hant": "zh
 const shareUrl = document.querySelector('link[rel="canonical"]').href;
 function updateShareLinks() {
   const url = encodeURIComponent(shareUrl);
-  const text = encodeURIComponent(document.title);
+  const shareTitle = document.querySelector('meta[property="og:title"]').content;
+  const text = encodeURIComponent(shareTitle);
   const links = {
     x: `https://x.com/intent/post?text=${text}&url=${url}`,
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-    bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(document.title + " " + shareUrl)}`,
+    bluesky: `https://bsky.app/intent/compose?text=${encodeURIComponent(shareTitle + " " + shareUrl)}`,
     reddit: `https://www.reddit.com/submit?url=${url}&title=${text}`,
     line: `https://social-plugins.line.me/lineit/share?url=${url}`,
     hatena: `https://b.hatena.ne.jp/entry/s/${shareUrl.replace(/^https:\/\//, "")}`
@@ -567,7 +627,7 @@ function setLanguage(next) {
   // Use the Japanese video on the Japanese page and the English video elsewhere.
   const videoId = demoVideoIds[detectedOs][next === "ja" ? "ja" : "en"];
   youtubeDemo.href = "https://www.youtube.com/watch?v=" + videoId;
-  document.title = "Tsuzuki — " + copy[next].title.replace("\n", " ");
+  document.title = "Tsuzuki — " + copy[next].seoTitle;
   document.querySelectorAll("[data-copy]").forEach(element => {
     const key = element.dataset.copy;
     element.textContent = copy[next][key];
@@ -617,15 +677,29 @@ function detectOs() {
   return /Mac/i.test(platform) ? "mac" : "windows";
 }
 const detectedOs = detectOs();
-function supportedOs() {
+function isMobileDevice() {
   const platform = navigator.userAgentData?.platform || navigator.platform || "";
-  const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod|Android/i.test(ua)) return null;
-  if (/Mac/i.test(platform)) return navigator.maxTouchPoints > 1 ? null : "mac";
+  return navigator.userAgentData?.mobile === true ||
+    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+    (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+}
+function supportedOs(isMobile) {
+  if (isMobile) return null;
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  if (/Mac/i.test(platform)) return "mac";
   if (/Win/i.test(platform)) return "windows";
   return null;
 }
-const emphasizedOs = supportedOs();
+const mobileDevice = isMobileDevice();
+const emphasizedOs = supportedOs(mobileDevice);
+const mobileNotice = document.getElementById("mobile-download-notice");
+mobileNotice.hidden = !mobileDevice;
+if (mobileDevice) {
+  document.querySelectorAll('.hero-buttons .download-file').forEach(link => {
+    const descriptions = link.getAttribute("aria-describedby");
+    link.setAttribute("aria-describedby", mobileNotice.id + (descriptions ? " " + descriptions : ""));
+  });
+}
 for (const group of document.querySelectorAll("[data-download-placement]")) {
   if (emphasizedOs) {
     const preferred = group.querySelector('[data-os="' + emphasizedOs + '"]').closest(".download-option");
@@ -772,6 +846,8 @@ if (analyticsEnabled) {
   function select(index, showStatic = false) {
     freeze();
     selected = index;
+    const captionKey = ["demoEmailContext", "demoChatContext", "demoNotesContext", "demoPromptContext"][selected];
+    write(".ad-case-caption", (copy[locale] || copy.en)[captionKey]);
     const [subject, context, draft, candidate] = examples[selected];
     fullDraft = draft;
     graphemes = segmenter ? Array.from(segmenter.segment(draft), entry => entry.segment) : Array.from(draft);
