@@ -85,6 +85,86 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
   .share{margin-top:10px}
   .hero .video{width:min(100%,max(560px,calc((100svh - 350px) * 16 / 9)));justify-self:center}
 }
+
+.autodemo{width:min(100%,760px);min-width:0;justify-self:center}
+.ad-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.ad-controls button{font:inherit;font-size:.875rem;min-height:40px;padding:5px 13px;border:1px solid #cdd9e8;border-radius:24px;background:#fff;color:#34445c;cursor:pointer}
+.ad-controls button[aria-pressed=true]{background:#e8f1ff;color:#173c7a;border-color:#9dbce9}
+.ad-controls [data-pause]{margin-inline-start:auto}
+.ad-window{border:1px solid #ccdaea;border-radius:16px;background:#fff;box-shadow:0 14px 42px #1b457316;overflow:hidden}
+.ad-bar{padding:9px 16px;background:#ecf3ff;border-bottom:1px solid #dce7f4;font-size:.875rem;font-weight:700;color:#344864}
+.ad-paper{padding:clamp(14px,3vw,27px);min-height:175px;line-height:1.8;font-size:clamp(1rem,2.2vw,1.16rem);overflow-wrap:anywhere}
+.ad-subject{display:block;margin-bottom:11px;font-size:.875rem;color:#405572}
+.ad-line{color:#121821;margin:0;min-height:4.8em}
+.ad-candidate{color:#606a7d;visibility:hidden}
+.autodemo[data-phase=suggestion] .ad-candidate,.autodemo[data-phase=inserted] .ad-candidate{visibility:visible}
+.autodemo[data-phase=inserted] .ad-candidate{color:inherit}
+.ad-anchor{display:inline}
+.autodemo:is([data-phase=waiting],[data-phase=loading]) .ad-anchor{display:inline-block;white-space:nowrap}
+.ad-dots{display:none;align-items:center;gap:3px;margin-inline-start:.22em;vertical-align:.16em}
+.autodemo[data-phase=loading] .ad-dots{display:inline-flex}
+.ad-dots i{width:5px;height:5px;border-radius:50%;background:#548bdf;animation:ad-pulse .82s ease-in-out infinite alternate}
+.ad-dots i:nth-child(2){background:#269bc3;animation-delay:.14s}
+.ad-dots i:nth-child(3){background:#209875;animation-delay:.28s}
+@keyframes ad-pulse{0%,35%{opacity:.42}100%{opacity:1}}
+.autodemo[data-paused=true] .ad-dots i{animation-play-state:paused}
+.ad-status{display:block;margin-top:12px;min-height:1.6em;font-size:.875rem;color:#485977}
+.ad-label{margin:.7em 0 0;color:#52617b;font-size:.875rem}
+.ad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.full-demo{margin:0 auto 28px;width:min(100%,760px);font-size:.9rem;color:#34445c}
+.full-demo summary{cursor:pointer;width:fit-content;padding:5px 0}
+.full-demo .video{margin-top:10px}
+@media(max-width:420px){.ad-controls{gap:4px}.ad-controls button{padding-inline:9px}.ad-paper{min-height:185px}}
+@media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
+
+
+.ad-caret{display:none;width:1.5px;height:1em;background:#47648e;margin-inline-start:1px;vertical-align:-.12em}
+.autodemo[data-phase=typing] .ad-caret,.autodemo[data-phase=waiting] .ad-caret{display:inline-block}
+
+
+.ad-context{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid #d9d2ee;background:#f6f3fc;color:#39334a;font-size:.91rem;line-height:1.5}
+.ad-context-title{display:block;margin-bottom:3px;color:#514274;font-size:.8rem}
+.ad-context-text{margin:0;overflow-wrap:anywhere}
+.ad-subject{margin-bottom:6px}
+.ad-bar{display:flex;align-items:center;gap:9px}
+.ad-app-icon{display:none;width:18px;height:18px;flex:none}
+.autodemo[data-app=mail] .ad-icon-mail,.autodemo[data-app=chat] .ad-icon-chat{display:block}
+.autodemo[data-app=mail] .ad-bar{background:#f1f5fa;color:#27384a}
+.autodemo[data-app=chat] .ad-bar{background:#4a154b;border-color:#4a154b;color:#fff}
+.ad-channel{display:none;font-weight:500;border-inline-start:1px solid #ffffff55;padding-inline-start:9px}
+.autodemo[data-app=chat] .ad-channel{display:inline}
+.ad-source[hidden],.ad-context[hidden],.ad-source-subject[hidden],.ad-address[hidden]{display:none}
+.ad-source{margin:0 0 14px;color:#202124;font-size:.94rem;line-height:1.55}
+.ad-source-subject{margin:0 0 10px;font-size:1.12rem;line-height:1.35;color:#202124}
+.ad-message{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;align-items:start}
+.ad-avatar{height:32px;width:32px;border-radius:50%;display:grid;place-items:center;background:#d6e6fc;color:#244774;font-size:.76rem;font-weight:750}
+.ad-message-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;line-height:1.45}
+.ad-address,.ad-clock{color:#51545a;font-size:.8rem}
+.ad-address{overflow-wrap:anywhere}
+.ad-clock{white-space:nowrap}
+.ad-source-text{margin:3px 0 0}
+.autodemo[data-app=chat] .ad-avatar{border-radius:7px;background:#e8def5;color:#4a154b}
+.autodemo:is([data-app=mail],[data-app=chat]) .ad-compose{border:1px solid #cbd1da;border-radius:10px;padding:10px 13px;background:#fff}
+.autodemo[data-app=chat] .ad-compose{border-color:#c7bec8;border-radius:7px}
+.autodemo:is([data-app=mail],[data-app=chat]) .ad-subject{color:#4b5260}
+.autodemo:is([data-app=mail],[data-app=chat]) .ad-line{min-height:3.3em}
+.ad-logo-notion,.ad-prompt-tools{display:none}
+.autodemo[data-app=notes] .ad-logo-notion{display:inline-grid;place-items:center;flex:none;width:19px;height:19px;border:1.5px solid #32302c;border-radius:3px;font:bold .76rem Georgia,serif;color:#191919;background:#fff;box-shadow:1px 1px #32302c}
+.autodemo[data-app=notes] .ad-bar{background:#faf9f6;color:#37352f;border-color:#edece8}
+.autodemo[data-app=notes] .ad-paper{padding-inline:clamp(20px,5vw,56px)}
+.autodemo[data-app=notes] .ad-subject{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;letter-spacing:-.02em;color:#26241f;margin-bottom:10px}
+.autodemo[data-app=notes] .ad-line{min-height:3.3em}
+.autodemo[data-app=prompt] .ad-bar{background:#f8f9f8;border-color:#e9eae9;color:#252525}
+.autodemo[data-app=prompt] .ad-paper{background:#fafbfa}
+.autodemo[data-app=prompt] .ad-compose{max-width:620px;margin:auto;padding:12px 15px 9px;border-radius:22px;background:#fff;border:1px solid #d5d8d6;box-shadow:0 2px 9px #00000008}
+.autodemo[data-app=prompt] .ad-subject{display:none}
+.autodemo[data-app=prompt] .ad-line{min-height:3em}
+.autodemo[data-app=prompt] .ad-prompt-tools{display:flex;align-items:center;justify-content:space-between;margin-top:5px}
+.ad-prompt-tools span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;color:#3d423e;border:1px solid #e0e2e0;font-size:1rem;line-height:1}
+.ad-prompt-tools span:last-child{background:#232723;color:#fff;border-color:#232723}
+.autodemo[data-app=prompt] .ad-status{margin-top:7px}
+@media(max-width:420px){.ad-controls [data-pause]{margin-inline-start:0}.ad-message{column-gap:8px}}
+
 </style>
 <header><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Tsuzuki</span><div class="header-actions"><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="ko" lang="ko">한국어</option><option value="es" lang="es">Español</option><option value="fr" lang="fr" selected>Français</option><option value="de" lang="de">Deutsch</option></select><a class="source-link" href="https://github.com/tsuzuki-app/tsuzuki">GitHub</a></div></div></header>
 <main class="wrap">
@@ -97,10 +177,25 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <div class="share"><span data-copy="share">Partager :</span><a data-share="x" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a data-share="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a data-share="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">in</text></svg></a><a data-share="bluesky" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a><a data-share="reddit" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></a><a data-share="line" target="_blank" rel="noopener" aria-label="LINE" title="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a data-share="hatena" target="_blank" rel="noopener" aria-label="はてなブックマーク" title="はてなブックマーク"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.47 0C22.42 0 24 1.58 24 3.53v16.94c0 1.95-1.58 3.53-3.53 3.53H3.53C1.58 24 0 22.42 0 20.47V3.53C0 1.58 1.58 0 3.53 0h16.94zm-3.705 14.47c-.78 0-1.41.63-1.41 1.41s.63 1.414 1.41 1.414 1.41-.645 1.41-1.425-.63-1.41-1.41-1.41zM8.61 17.247c1.2 0 2.056-.042 2.58-.12.526-.084.976-.222 1.32-.412.45-.232.78-.564 1.02-.99s.36-.915.36-1.48c0-.78-.21-1.403-.63-1.87-.42-.48-.99-.734-1.74-.794.66-.18 1.156-.45 1.456-.81.315-.344.465-.824.465-1.424 0-.48-.103-.885-.3-1.26-.21-.36-.493-.645-.883-.87-.345-.195-.735-.315-1.215-.405-.464-.074-1.29-.12-2.474-.12H5.654v10.486H8.61zm.736-4.185c.705 0 1.185.088 1.44.262.27.18.39.495.39.93 0 .405-.135.69-.42.855-.27.18-.765.254-1.44.254H8.31v-2.297h1.05zm8.656.706v-7.06h-2.46v7.06H18zM8.925 9.08c.71 0 1.185.08 1.432.24.245.16.367.435.367.83 0 .38-.13.646-.39.804-.265.154-.747.232-1.452.232h-.57V9.08h.615z"/></svg></a></div>
 </div>
 </div>
+<section class="autodemo" id="autodemo" aria-label="Tsuzuki demo" data-phase="typing">
+<div class="ad-context" aria-hidden="true" hidden><strong class="ad-context-title"></strong><p class="ad-context-text"></p></div>
+<div class="ad-window" aria-hidden="true">
+<div class="ad-bar"><svg class="ad-app-icon ad-icon-mail" viewBox="0 0 24 24" fill="none"><path d="M3 19V6l9 7 9-7v13" stroke="#d93025" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v6" stroke="#4285f4" stroke-width="3" stroke-linecap="round"/><path d="M21 13v6" stroke="#188038" stroke-width="3" stroke-linecap="round"/></svg><svg class="ad-app-icon ad-icon-chat" viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M3 15h6M9 19v2" stroke="#e75384"/><path d="M9 3v6M3 9h2" stroke="#48c9ed"/><path d="M15 3v2m0 4h6" stroke="#42d8aa"/><path d="M15 15v6m4-6h2" stroke="#ffc24c"/></svg><span class="ad-logo-notion">N</span><span class="ad-app-name"></span><span class="ad-channel"># demo</span></div>
+<div class="ad-paper">
+<div class="ad-source" hidden><h3 class="ad-source-subject"></h3><div class="ad-message"><div class="ad-avatar"></div><div><div class="ad-message-meta"><strong class="ad-sender"></strong><span class="ad-address"></span><span class="ad-clock"></span></div><p class="ad-source-text"></p></div></div></div>
+<div class="ad-compose"><strong class="ad-subject"></strong><p class="ad-line"><span class="ad-draft"></span><span class="ad-anchor"><span class="ad-tail"></span><span class="ad-caret"></span><span class="ad-dots"><i></i><i></i><i></i></span></span><span class="ad-candidate"></span></p><div class="ad-prompt-tools"><span>+</span><span>↑</span></div><span class="ad-status"></span></div>
+</div></div>
+<div class="ad-controls">
+<button type="button" data-case="0" aria-pressed="true">Email</button><button type="button" data-case="1" aria-pressed="false">Chat</button><button type="button" data-case="2" aria-pressed="false">Notes</button><button type="button" data-case="3" aria-pressed="false">Prompt</button><button type="button" data-pause>Pause</button>
+</div>
+<p class="ad-label"></p><p class="ad-sr" aria-live="polite"></p>
+</section>
+</section>
+<details class="full-demo"><summary>Watch the real app in action</summary>
 <figure class="video">
 <iframe class="video-frame" title="Tsuzuki demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </figure>
-</section>
+</details>
 </main>
 <footer><div class="wrap"><a id="feedback-link" href="https://forms.gle/7MQPoP5ucQcBcN3X7" data-copy="feedback">Signaler un problème ou donner votre avis</a><a href="https://umami.is/" data-copy="analytics">Statistiques de visite</a><span>© 2026 Tsuzuki</span></div></footer>
 <dialog id="download-dialog" aria-labelledby="download-dialog-title" aria-describedby="download-intro">
@@ -319,6 +414,8 @@ const demoVideoIds = {
   mac: { ja: "RH78o4xRVYk", en: "ODTkrVWxIlU" }
 };
 const demoFrame = document.querySelector(".video-frame");
+const fullDemo = document.querySelector(".full-demo");
+let requestedVideoApi = false;
 const languageSelect = document.getElementById("language");
 const websiteId = document.querySelector('meta[name="umami-website-id"]').content.trim();
 const analyticsEnabled = Boolean(websiteId) && location.hostname === "tsuzuki-app.github.io";
@@ -361,6 +458,7 @@ function loadDemoPlayerApi() {
       events: {
         onReady: event => {
           demoPlayerReady = true;
+          if (!fullDemo.open) event.target.pauseVideo();
           if (downloadClicked) return;
           window.umami.track("demo_comparison_eligible");
           updateDemoPlayback(event.target.getPlayerState());
@@ -429,7 +527,8 @@ function setLanguage(next) {
         demoUrl.searchParams.set("enablejsapi", "1");
         demoUrl.searchParams.set("origin", location.origin);
       }
-      demoFrame.src = demoUrl.href;
+      demoFrame.dataset.src = demoUrl.href;
+      if (fullDemo.open) demoFrame.src = demoUrl.href;
     }
   }
   demoFrame.title = demoTitle(next);
@@ -534,6 +633,18 @@ downloadLink.addEventListener("auxclick", event => {
   if (event.button === 1) trackDownload();
 });
 setLanguage(pageLanguage);
+function maybeLoadVideoApi() {
+  if (!fullDemo.open || !analyticsEnabled || !window.umami || requestedVideoApi) return;
+  requestedVideoApi = true;
+  loadDemoPlayerApi();
+}
+fullDemo.addEventListener("toggle", () => {
+  if (fullDemo.open) {
+    if (!demoFrame.hasAttribute("src")) demoFrame.src = demoFrame.dataset.src;
+    maybeLoadVideoApi();
+  } else if (demoPlayerReady) demoPlayer.pauseVideo();
+  else if (!requestedVideoApi) demoFrame.removeAttribute("src");
+});
 
 // Show the latest release from GitHub; the line stays hidden if the request fails.
 fetch("https://api.github.com/repos/tsuzuki-app/tsuzuki/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
@@ -558,9 +669,173 @@ if (analyticsEnabled) {
   tracker.dataset.excludeHash = "true";
   tracker.dataset.doNotTrack = "true";
   tracker.addEventListener("load", () => {
-    if (window.umami) loadDemoPlayerApi();
+    maybeLoadVideoApi();
   });
   document.head.append(tracker);
 }
+
+(() => {
+  const localized = {"ja":[["メール","チャット","メモ","プロンプト"],["補完中…","補完候補","Tabで挿入"],"一時停止","再生","文章補完のイメージ","実際の動作を見る（動画）",[["日程調整への返信","木曜10時か金曜15時はいかがですか？ オンラインで30分ほどを予定しています。","日程のご提案ありがとうございます。それでは、","木曜10時からオンラインで30分、お願いします。"],["チームへの返信","会場のWi-Fiが不安定そう。念のため、デモの録画を16時までに #demo に置いてもらえる？","了解！ 念のため、","オフラインでも再生できる録画を16時までに #demo に置いておくね。"],["新機能の打ち合わせ","小さなチームでデザインを担当。会議では、話し慣れた人だけで結論を出さないことを大事にしている。","次の定例で、新機能の案を検討する。","最初の5分は各自で案にコメントを書き、そのあと全員の意見を見ながら話し合う。"],["週末の相談","週末は友人と街歩き。観光名所を回るより、路地で面白そうな店を見つけるのが好き。","日曜に友人と出かけるプランを考えて。","駅から歩けるエリアを一つ選んで。予定は詰め込まず、路地の小さな店に寄り道できる余白も残して。"]],["返信元のメール","直前のメッセージ","AIメモリ","AIメモリ"]],"en":[["Email","Chat","Notes","Prompt"],["Generating…","Suggestion","Inserted with Tab"],"Pause","Play","Illustrative autocomplete demo","Watch the real app in action",[["Reply about scheduling","Would Thursday at 10 or Friday at 3 work? I’m planning a 30-minute video call.","Thanks for suggesting those times. ","Thursday at 10 works for me. Let’s do 30 minutes over video."],["Reply to the team","The venue Wi-Fi might be shaky. Could you drop a demo recording in #demo by 4 pm, just in case?","Will do. I’ll ","post a recording that plays offline in #demo by 4 pm."],["Planning the new feature","I’m a designer on a small team. In meetings, I try not to let the most talkative people make all the decisions.","Let’s review the new feature ideas at our next meeting. ","Give everyone five minutes to write down their thoughts first, then discuss the ideas with everyone’s notes in view."],["Planning a Sunday out","On weekends I like exploring neighborhoods with friends. I’d rather stumble on a small shop down a side street than tick off tourist sights.","Help me plan a Sunday out with a friend. ","Pick one walkable area near a station and leave the afternoon open for detours into little shops we spot along the way."]],["Original email","Previous message","AI memory","AI memory"]],"zh-Hans":[["邮件","聊天","笔记","提示词"],["正在补全…","补全建议","按 Tab 插入"],"暂停","播放","文字补全示意","观看实机演示（视频）",[["回复会议邀约","周四上午10点或周五下午3点方便吗？计划开一个30分钟的视频会议。","谢谢您提供时间。那就定在","周四上午10点吧，我们开30分钟的视频会议。"],["回复团队消息","会场的 Wi-Fi 可能不稳定。以防万一，能在下午4点前把演示录像发到 #demo 吗？","没问题。我会","在下午4点前把能离线播放的演示录像发到 #demo。"],["新功能讨论","我是小团队里的设计师。开会时，我不想让最爱发言的人包办所有决定。","下次例会讨论新功能方案。","先给每个人五分钟写下想法，再把大家的意见放在一起讨论。"],["周日出游","周末喜欢和朋友逛街区。比起打卡景点，我更喜欢在小巷里偶然发现有趣的小店。","帮我安排一个和朋友一起度过的周日。","选一个从车站步行可达的街区，下午别排满，留点时间去逛路上碰到的小店。"]],["原邮件","上一条消息","AI 记忆","AI 记忆"]],"zh-Hant":[["郵件","聊天","筆記","提示詞"],["正在補全…","補全建議","按 Tab 插入"],"暫停","播放","文字補全示意","觀看實機示範（影片）",[["回覆會議邀約","週四上午10點或週五下午3點方便嗎？預計開一場30分鐘的視訊會議。","謝謝您提供時間，那就約在","週四上午10點，開30分鐘的視訊會議。"],["回覆團隊訊息","場地的 Wi-Fi 可能不太穩。以防萬一，可以在下午4點前把示範影片放到 #demo 嗎？","沒問題，我會","在下午4點前把可離線播放的示範影片放到 #demo。"],["新功能討論","我是小團隊裡的設計師。開會時，我不想讓最常發言的人決定一切。","下次例會討論新功能的點子。","先給每個人五分鐘寫下想法，再把大家的意見放在一起討論。"],["週日出遊","週末喜歡和朋友逛街區。比起跑景點，我更喜歡在巷子裡偶然發現有趣的小店。","幫我規劃一個和朋友一起度過的週日。","選一個從車站走得到的街區，下午別排滿，留點時間去逛路上遇到的小店。"]],["原郵件","上一則訊息","AI 記憶","AI 記憶"]],"ko":[["이메일","채팅","메모","프롬프트"],["자동 완성 중…","추천 문구","Tab으로 삽입"],"일시 정지","재생","문장 자동 완성 예시","실제 사용 영상 보기",[["미팅 일정에 답장하기","목요일 오전 10시나 금요일 오후 3시 어떠세요? 30분 정도 화상으로 뵈려고 합니다.","일정을 제안해 주셔서 감사합니다. ","목요일 오전 10시에 30분 정도 화상으로 뵙겠습니다."],["팀 채팅에 답장하기","행사장 와이파이가 불안정할 수도 있어요. 혹시 모르니 오후 4시까지 #demo에 데모 녹화본을 올려 주실 수 있나요?","네, 그럼 ","오프라인에서도 재생할 수 있는 녹화본을 오후 4시까지 #demo에 올릴게요."],["새 기능 회의","작은 팀에서 디자인을 맡고 있다. 회의에서는 말을 많이 하는 사람들만 결론을 내리지 않도록 신경 쓴다.","다음 정기 회의에서 새 기능 아이디어를 검토한다. ","먼저 5분 동안 각자 의견을 적고, 모두가 쓴 메모를 보면서 함께 이야기한다."],["일요일 나들이","주말에는 친구와 동네를 걸어 다닌다. 유명 관광지보다 골목에서 우연히 발견하는 작은 가게가 좋다.","일요일에 친구와 갈 만한 곳을 추천해 줘. ","역에서 걸어서 갈 수 있는 동네 한 곳을 골라 줘. 길에서 눈에 띄는 가게에 들를 수 있게 오후 일정은 여유롭게 잡아 줘."]],["받은 이메일","직전 메시지","AI 메모리","AI 메모리"]],"es":[["Correo","Chat","Notas","Prompt"],["Generando…","Sugerencia","Insertado con Tab"],"Pausar","Reproducir","Ejemplo de autocompletado","Ver el programa en acción",[["Responder sobre el horario","¿Te viene bien el jueves a las 10 o el viernes a las 15? He pensado en una videollamada de 30 minutos.","Gracias por proponer esos horarios. ","El jueves a las 10 me viene bien. Hagamos una videollamada de 30 minutos."],["Responder al equipo","Puede que el wifi del recinto falle. ¿Puedes dejar una grabación de la demo en #demo antes de las 16, por si acaso?","De acuerdo. ","Dejaré en #demo antes de las 16 una grabación que se pueda ver sin conexión."],["Reunión sobre la nueva función","Soy diseñador en un equipo pequeño. En las reuniones procuro que no decidan siempre quienes más hablan.","Revisemos las ideas para la nueva función en la próxima reunión. ","Dediquemos cinco minutos a que cada persona escriba su opinión y luego comentemos las ideas con todas las notas a la vista."],["Un plan para el domingo","Los fines de semana me gusta pasear por distintos barrios con amigos. Prefiero descubrir una tienda en una callejuela a ir tachando atracciones turísticas.","Ayúdame a planear un domingo con un amigo. ","Elige un barrio que se pueda recorrer a pie desde una estación y deja la tarde libre para entrar en las tiendas que nos llamen la atención."]],["Correo original","Mensaje anterior","Memoria de IA","Memoria de IA"]],"fr":[["E-mail","Discussion","Notes","Prompt"],["Génération…","Suggestion","Inséré avec Tab"],"Mettre en pause","Lire","Exemple de complétion de texte","Voir l’application en action",[["Répondre pour fixer un rendez-vous","Jeudi à 10 h ou vendredi à 15 h, ça vous irait ? Je prévois 30 minutes en visioconférence.","Merci pour ces propositions. ","Jeudi à 10 h me convient pour 30 minutes en visioconférence."],["Répondre à l’équipe","Le Wi-Fi du lieu risque d’être instable. Tu peux mettre un enregistrement de la démo dans #demo avant 16 h, au cas où ?","Oui, je vais ","mettre dans #demo, avant 16 h, un enregistrement qu’on pourra lire hors ligne."],["Réunion sur la nouvelle fonctionnalité","Je suis designer dans une petite équipe. En réunion, je veille à ce que les personnes qui parlent le plus ne décident pas pour tout le monde.","Examinons les idées pour la nouvelle fonctionnalité à notre prochaine réunion. ","Prenons d’abord cinq minutes pour que chacun note son avis, puis discutons des idées en gardant toutes les notes sous les yeux."],["Une idée pour dimanche","Le week-end, j’aime explorer des quartiers avec des amis. Je préfère tomber par hasard sur une petite boutique plutôt qu’enchaîner les visites touristiques.","Aide-moi à préparer une sortie dimanche avec un ami. ","Choisis un seul quartier accessible à pied depuis une gare et laisse l’après-midi libre pour entrer dans les petites boutiques qui nous attirent."]],["E-mail reçu","Message précédent","Mémoire de l’IA","Mémoire de l’IA"]],"de":[["E-Mail","Chat","Notizen","Prompt"],["Wird erstellt…","Vorschlag","Mit Tab eingefügt"],"Pausieren","Abspielen","Beispiel für Textvervollständigung","Die App im Einsatz ansehen",[["Auf eine Terminanfrage antworten","Passt Donnerstag um 10 Uhr oder Freitag um 15 Uhr? Ich plane einen 30-minütigen Videoanruf.","Danke für die Terminvorschläge. ","Donnerstag um 10 Uhr passt mir gut. Lassen Sie uns 30 Minuten per Video sprechen."],["Dem Team antworten","Das WLAN vor Ort könnte instabil sein. Kannst du zur Sicherheit bis 16 Uhr eine Demo-Aufnahme in #demo teilen?","Klar. Ich teile ","bis 16 Uhr eine Aufnahme in #demo, die sich auch offline abspielen lässt."],["Besprechung zur neuen Funktion","Ich arbeite als Designer in einem kleinen Team. Bei Besprechungen ist mir wichtig, dass nicht nur die Vielredner entscheiden.","Beim nächsten Teamtreffen besprechen wir die Ideen für die neue Funktion. ","Zuerst nehmen sich alle fünf Minuten für eigene Notizen. Danach besprechen wir die Ideen gemeinsam und beziehen alle Notizen ein."],["Sonntags unterwegs","Am Wochenende erkunde ich gern mit Freunden die Stadt. Ein zufällig entdeckter Laden in einer Seitenstraße ist mir lieber als eine Liste von Sehenswürdigkeiten.","Hilf mir, einen Sonntagsausflug mit einem Freund zu planen. ","Such ein Viertel aus, das wir vom Bahnhof aus zu Fuß erkunden können. Lass am Nachmittag Zeit für spontane Abstecher in kleine Läden."]],["Erhaltene E-Mail","Vorherige Nachricht","KI-Gedächtnis","KI-Gedächtnis"]]};
+
+  const labelsBeforeCompletion = {
+    ja: ["入力中…", "入力停止・1秒待機"],
+    en: ["Typing…", "Typing stopped · waiting 1 second"],
+    "zh-Hans": ["正在输入…", "停止输入 · 等待 1 秒"],
+    "zh-Hant": ["正在輸入…", "停止輸入 · 等待 1 秒"],
+    ko: ["입력 중…", "입력 멈춤 · 1초 대기"],
+    es: ["Escribiendo…", "Fin de la escritura · espera de 1 segundo"],
+    fr: ["Saisie en cours…", "Fin de la saisie · attente d’une seconde"],
+    de: ["Eingabe läuft…", "Eingabe pausiert · 1 Sekunde warten"]
+  };
+  const replyUi = {
+    ja: ["打ち合わせの日程", "返信", "スレッドへの返信", "木村 健太", "森 あや", "kenta.kimura"],
+    en: ["Finding a time to meet", "Reply", "Thread reply", "Jordan Miller", "Maya Brooks", "jordan.miller"],
+    "zh-Hans": ["确认会议时间", "回复", "回复讨论串", "陈宇", "林晓", "chen.yu"],
+    "zh-Hant": ["確認會議時間", "回覆", "回覆討論串", "林柏宇", "陳怡君", "lin.boyu"],
+    ko: ["미팅 일정 조율", "답장", "스레드 답장", "김민준", "이서연", "minjun.kim"],
+    es: ["Horario para la reunión", "Responder", "Responder al hilo", "Diego Martín", "Lucía García", "diego.martin"],
+    fr: ["Créneau pour la réunion", "Répondre", "Répondre au fil", "Thomas Laurent", "Camille Dubois", "thomas.laurent"],
+    de: ["Termin für das Gespräch", "Antworten", "Im Thread antworten", "Lukas Weber", "Lena Fischer", "lukas.weber"]
+  };
+  const locale = document.documentElement.lang;
+  const [mailSubject, mailReply, threadReply, mailSender, chatSender, mailAddress] = replyUi[locale] || replyUi.en;
+  const messageClock = new Intl.DateTimeFormat(locale, {hour:"numeric", minute:"2-digit", timeZone:"UTC"});
+  const [labels, stages, pauseLabel, playLabel, figureLabel, fullLabel, examples, contextLabels] =
+    localized[locale] || localized.en;
+  const phaseLabels = [...(labelsBeforeCompletion[locale] || labelsBeforeCompletion.en), ...stages];
+  const el = document.getElementById("autodemo");
+  const buttons = [...el.querySelectorAll("[data-case]")];
+  const toggle = el.querySelector("[data-pause]");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(locale, {granularity:"grapheme"}) : null;
+  const phases = ["typing", "waiting", "loading", "suggestion", "inserted"];
+  const durations = [0, 1000, 950, 1850, 2400];
+  let selected = 0, phase = 0, paused = motion.matches, timer, deadline;
+  let fullDraft, graphemes, typingStart, typed, remaining, tickMs;
+  const write = (selector, value) => { el.querySelector(selector).textContent = value; };
+  el.setAttribute("aria-label", figureLabel);
+  write(".ad-label", figureLabel);
+  document.querySelector(".full-demo summary").textContent = fullLabel;
+  function drawDraft(draft) {
+    // Keep the dots with the end of the draft, rather than on a line by themselves.
+    const tail = /^(ja|zh)/.test(locale)
+      ? Array.from(draft).slice(-2).join("")
+      : (draft.match(/\S+\s*$/u)?.[0] || draft);
+    write(".ad-draft", draft.slice(0, draft.length - tail.length));
+    write(".ad-tail", tail);
+  }
+  function showPhase() {
+    el.dataset.phase = phases[phase];
+    el.dataset.paused = String(paused || document.hidden);
+    toggle.textContent = paused ? playLabel : pauseLabel;
+    write(".ad-status", phaseLabels[phase]);
+  }
+  function beginTyping() {
+    phase = 0;
+    typed = typingStart;
+    drawDraft(graphemes.slice(0, typed).join(""));
+    remaining = tickMs;
+    showPhase();
+  }
+  function freeze() {
+    if (timer !== undefined) {
+      clearTimeout(timer);
+      remaining = Math.max(0, deadline - performance.now());
+      timer = undefined;
+    }
+  }
+  function schedule() {
+    if (paused || document.hidden || timer !== undefined) return;
+    deadline = performance.now() + remaining;
+    timer = setTimeout(() => {
+      timer = undefined;
+      if (paused || document.hidden) { remaining = 0; return; }
+      if (phase === 0) {
+        typed += 1;
+        drawDraft(graphemes.slice(0, typed).join(""));
+        if (typed === graphemes.length) {
+          phase = 1;
+          remaining = durations[phase];
+          showPhase();
+        } else {
+          remaining = tickMs;
+        }
+      } else if (phase === phases.length - 1) {
+        beginTyping();
+      } else {
+        phase += 1;
+        remaining = durations[phase];
+        showPhase();
+      }
+      schedule();
+    }, remaining);
+  }
+  function select(index, showStatic = false) {
+    freeze();
+    selected = index;
+    const [subject, context, draft, candidate] = examples[selected];
+    fullDraft = draft;
+    graphemes = segmenter ? Array.from(segmenter.segment(draft), entry => entry.segment) : Array.from(draft);
+    const animatedLength = Math.min(Math.max(1, Math.floor(graphemes.length / 2)), /^(ja|zh|ko)/.test(locale) ? 7 : 12);
+    typingStart = graphemes.length - animatedLength;
+    tickMs = Math.round(520 / Math.max(1, animatedLength));
+    const isReply = selected < 2;
+    const isMail = selected === 0;
+    const sender = isMail ? mailSender : chatSender;
+    el.dataset.app = isMail ? "mail" : isReply ? "chat" : selected === 2 ? "notes" : "prompt";
+    el.querySelector(".ad-source").hidden = !isReply;
+    el.querySelector(".ad-source-subject").hidden = !isMail;
+    el.querySelector(".ad-address").hidden = !isMail;
+    el.querySelector(".ad-context").hidden = isReply;
+    write(".ad-app-name", isMail ? "Gmail" : isReply ? "Slack" : selected === 2 ? "Notion" : "ChatGPT");
+    write(".ad-subject", isMail ? mailReply : isReply ? threadReply : subject);
+    if (isReply) {
+      write(".ad-source-subject", isMail ? mailSubject : "");
+      write(".ad-avatar", Array.from(sender)[0]);
+      write(".ad-sender", sender);
+      write(".ad-address", isMail ? "<" + mailAddress + "@example.com>" : "");
+      write(".ad-clock", messageClock.format(new Date(Date.UTC(2026, 0, 1, isMail ? 9 : 11, isMail ? 12 : 24))));
+      write(".ad-source-text", context);
+    } else {
+      write(".ad-context-title", "Tsuzuki · " + contextLabels[selected]);
+      write(".ad-context-text", context);
+    }
+    write(".ad-candidate", candidate);
+    const sourceLabel = isMail ? mailSubject + " · " + sender : isReply ? "#demo · " + sender : contextLabels[selected];
+    write(".ad-sr", sourceLabel + ": " + context + " — " + subject + " — " + draft + " [" + stages[1] + ": " + candidate + "]");
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === selected)));
+    if (showStatic) {
+      phase = phases.length - 1;
+      remaining = durations[phase];
+      drawDraft(fullDraft);
+      showPhase();
+    } else {
+      beginTyping();
+    }
+    schedule();
+  }
+  buttons.forEach((button, index) => {
+    button.textContent = labels[index];
+    button.addEventListener("click", () => select(index, paused && motion.matches));
+  });
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    if (paused) freeze();
+    if (!paused && motion.matches) beginTyping();
+    showPhase();
+    schedule();
+  });
+  motion.addEventListener("change", event => {
+    paused = event.matches;
+    select(selected, paused);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) freeze();
+    showPhase();
+    schedule();
+  });
+  select(0, paused);
+})();
+
 </script>
 </html>
