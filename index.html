@@ -43,32 +43,19 @@ button,select,a{font:inherit}a{color:#245fc4}button{cursor:pointer;border:1px so
 :focus-visible{outline:3px solid #245fc4;outline-offset:4px}.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,3vw,40px);padding:clamp(28px,4vw,44px) 0}
 h1{font-size:clamp(2.7rem,5.6vw,5rem);line-height:1.08;letter-spacing:-.065em;margin:0 0 24px;text-wrap:balance}p{margin:0 0 16px}.lead{font-size:1.13rem;color:#5d6673;max-width:36ch}.primary{display:inline-block;background:#245fc4;color:white;border:0;text-decoration:none;padding:11px 19px;border-radius:8px;font-weight:700;margin-top:14px}
 @media(max-width:760px){.hero{padding-block:46px}h1{letter-spacing:-.045em}}
-footer{border-top:1px solid #d9dde3;margin-top:clamp(32px,5vw,56px);padding:20px 0 32px;font-size:.88rem;color:#5d6673}footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px}
+footer{border-top:1px solid #d9dde3;margin-top:clamp(32px,5vw,56px);padding:20px 0 32px;font-size:.88rem;color:#5d6673}footer .wrap{display:grid;gap:12px}footer .footer-links{display:flex;flex-wrap:wrap;gap:6px 20px}
 .release{margin:10px 0 0;font-size:.88rem;color:#5d6673}.release a{color:inherit}
-.video{margin:0}.video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#101e31}
-.hero-downloads{display:flex;flex-wrap:wrap;gap:0 10px}.primary:disabled{background:#e5eaf2;color:#556273;cursor:default}
+.hero-downloads{text-align:center;margin-top:14px}.hero-price-note{margin:7px auto 0;color:#48566b;font-size:.86rem;line-height:1.5;text-align:center}.primary:disabled{background:#e5eaf2;color:#556273;cursor:default}
 .primary.secondary{background:#e3edfc;color:#234e87}
-.share{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 12px;margin:14px 0 0 auto;align-self:center;order:2;font-size:.9rem;color:#5d6673}.share a{display:inline-flex;padding:4px;border-radius:6px;color:#5d6673}.share a:hover,.share a:focus-visible{color:#245fc4;background:#e3edfc}.share svg{width:22px;height:22px;fill:currentColor}
-#download-dialog:not([data-os="mac"]) .mac-only{display:none}
-#download-dialog:not([data-os="windows"]) .windows-only{display:none}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.9rem;color:#5d6673}.share a{display:inline-flex;padding:4px;border-radius:6px;color:#5d6673}.share a:hover,.share a:focus-visible{color:#245fc4;background:#e3edfc}.share svg{width:22px;height:22px;fill:currentColor}
 
-#download-dialog{width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #d9e1ed;border-radius:20px;box-shadow:0 24px 80px #101e3140}
-#download-dialog::backdrop{background:#101e318f;backdrop-filter:blur(3px)}
-.download-content{padding:20px clamp(18px,4vw,28px) 16px}
-#download-dialog h2{font-size:clamp(1.3rem,3vw,1.5rem);margin:0 0 12px;line-height:1.3}
 .connection-option{background:#f2f6fe;border:2px solid #b9cdf3;border-radius:12px;padding:12px 16px}
 .connection-option dt{font-size:1.1rem;color:#1c4a9e}
 .connection-option dd{color:#202124}
-.download-note+.download-note{margin-top:2px}
-.download-note{margin:10px 0 0;font-size:.875rem;color:#505d70}
-.download-intro{color:#505d70;font-size:.92rem;margin:-8px 0 12px}
 .connection-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:8px 24px;margin:0;padding:0}
 .connection-option dd{margin:1px 0 0;color:#465469}
 .connection-option dt{margin:0;font-size:1rem;font-weight:700;line-height:1.5}
 .connection-option dd{margin:2px 0 0;font-size:.9rem;line-height:1.55}
-.dialog-actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0;padding:10px clamp(18px,4vw,28px);background:white;border-top:1px solid #e4e9f0}
-.dialog-actions .primary{margin:0}
-@media(max-width:360px){.dialog-actions .primary{padding-inline:11px}}
 .hero-copy{container-type:inline-size;min-width:0}
 html[lang="ja"] .hero h1{font-size:min(4rem,8.5cqi);white-space:nowrap;letter-spacing:-.045em}
 html[lang="en"] .hero h1{font-size:min(5rem,12cqi);text-wrap:balance}
@@ -81,9 +68,7 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
   .hero-copy{text-align:left}
   html[lang] .hero h1{margin:0 0 8px;font-size:3.25rem;white-space:normal}
   .hero .lead{margin:0;max-width:none;font-size:1rem}
-  .hero-downloads .primary{margin-top:10px}
-  .share{margin-top:10px}
-  .hero .video{width:min(100%,max(560px,calc((100svh - 350px) * 16 / 9)));justify-self:center}
+  .hero-downloads{margin-top:10px}
 }
 
 .autodemo{width:min(100%,760px);min-width:0;justify-self:center}
@@ -111,9 +96,6 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .ad-status{display:block;margin-top:12px;min-height:1.6em;font-size:.875rem;color:#485977}
 .ad-label{margin:.7em 0 0;color:#52617b;font-size:.875rem}
 .ad-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.full-demo{margin:0 auto 28px;width:min(100%,760px);font-size:.9rem;color:#34445c}
-.full-demo summary{cursor:pointer;width:fit-content;padding:5px 0}
-.full-demo .video{margin-top:10px}
 @media(max-width:420px){.ad-controls{gap:4px}.ad-controls button{padding-inline:9px}.ad-paper{min-height:185px}}
 @media(prefers-reduced-motion:reduce){.ad-dots i{animation:none}}
 
@@ -165,6 +147,28 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .autodemo[data-app=prompt] .ad-status{margin-top:7px}
 @media(max-width:420px){.ad-controls [data-pause]{margin-inline-start:0}.ad-message{column-gap:8px}}
 
+.setup-guide{scroll-margin-top:18px;width:min(100%,760px);margin:clamp(8px,3vw,30px) auto 0}
+.setup-guide>section+section{margin-top:clamp(26px,4vw,38px)}
+.setup-guide h2{font-size:clamp(1.35rem,3.8vw,1.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.3;text-align:start;margin:0 0 12px}
+.setup-intro,.privacy-copy p{color:#48566b}
+.setup-intro{margin:0 0 14px}
+.setup-guide .connection-options{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.setup-guide .connection-option{background:#fff;border:1px solid #d9e2ef;padding:13px 16px}
+.setup-guide .connection-option dt{color:#203853}
+.privacy-copy p{margin:0;line-height:1.6}
+.privacy-copy p+p{margin-top:6px}
+[data-download-placement]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,14px);width:min(100%,460px);margin-inline:auto;align-items:start}
+.download-option{min-width:0;text-align:center;display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:7px}
+.hero-buttons{align-items:stretch}
+.hero-buttons .download-option{grid-template-rows:auto;grid-row:auto}
+.download-file.primary{display:flex;align-items:center;justify-content:center;min-height:46px;margin:0;padding:9px clamp(6px,1.5vw,16px);line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+.download-option.alternate .download-file{background:#e3edfc;color:#234e87}
+.download-option.alternate .download-file:hover,.download-file.primary.secondary:hover{background:#d8e6fa}
+@media(max-width:470px){.download-file.primary{font-size:.875rem}}
+.download-requirements{margin:0;color:#48566b;font-size:.86rem;line-height:1.5}
+.privacy-source{margin-top:8px}
+.privacy-source a{font-weight:650;text-underline-offset:.2em}
+.end-download .release{text-align:center}
 </style>
 <header><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Tsuzuki</span><div class="header-actions"><select id="language" aria-label="Language"><option value="en" lang="en" selected>English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="ko" lang="ko">한국어</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option></select><a class="source-link" href="https://github.com/tsuzuki-app/tsuzuki">GitHub</a></div></div></header>
 <main class="wrap">
@@ -172,9 +176,11 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <div class="hero-copy">
 <h1 data-copy="title">The future of autocomplete.</h1><p class="lead" data-copy="lead">Tsuzuki suggests what to write next in your apps using your draft, screen context, and imported AI memory.</p>
 <div class="hero-downloads">
-<button class="primary download-trigger" type="button" data-os="windows" data-copy="download">Download for Windows</button>
-<button class="primary download-trigger" type="button" data-os="mac" data-copy="macDownload">Download for Mac</button>
-<div class="share"><span data-copy="share">Share:</span><a data-share="x" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a data-share="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a data-share="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">in</text></svg></a><a data-share="bluesky" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a><a data-share="reddit" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></a><a data-share="line" target="_blank" rel="noopener" aria-label="LINE" title="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a data-share="hatena" target="_blank" rel="noopener" aria-label="はてなブックマーク" title="はてなブックマーク"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.47 0C22.42 0 24 1.58 24 3.53v16.94c0 1.95-1.58 3.53-3.53 3.53H3.53C1.58 24 0 22.42 0 20.47V3.53C0 1.58 1.58 0 3.53 0h16.94zm-3.705 14.47c-.78 0-1.41.63-1.41 1.41s.63 1.414 1.41 1.414 1.41-.645 1.41-1.425-.63-1.41-1.41-1.41zM8.61 17.247c1.2 0 2.056-.042 2.58-.12.526-.084.976-.222 1.32-.412.45-.232.78-.564 1.02-.99s.36-.915.36-1.48c0-.78-.21-1.403-.63-1.87-.42-.48-.99-.734-1.74-.794.66-.18 1.156-.45 1.456-.81.315-.344.465-.824.465-1.424 0-.48-.103-.885-.3-1.26-.21-.36-.493-.645-.883-.87-.345-.195-.735-.315-1.215-.405-.464-.074-1.29-.12-2.474-.12H5.654v10.486H8.61zm.736-4.185c.705 0 1.185.088 1.44.262.27.18.39.495.39.93 0 .405-.135.69-.42.855-.27.18-.765.254-1.44.254H8.31v-2.297h1.05zm8.656.706v-7.06h-2.46v7.06H18zM8.925 9.08c.71 0 1.185.08 1.432.24.245.16.367.435.367.83 0 .38-.13.646-.39.804-.265.154-.747.232-1.452.232h-.57V9.08h.615z"/></svg></a></div>
+<div class="hero-buttons" data-download-placement="hero">
+<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe" data-copy="download">Download for Windows</a></div>
+<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg" data-copy="macDownload">Download for Mac</a></div>
+</div>
+<p class="hero-price-note" id="hero-price-note" data-copy="aiPriceNote">AI costs vary depending on the service you choose.</p>
 </div>
 </div>
 <section class="autodemo" id="autodemo" aria-label="Tsuzuki demo" data-phase="typing">
@@ -191,43 +197,56 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <p class="ad-label"></p><p class="ad-sr" aria-live="polite"></p>
 </section>
 </section>
-<details class="full-demo"><summary>Watch the real app in action</summary>
-<figure class="video">
-<iframe class="video-frame" title="Tsuzuki demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-</figure>
-</details>
-</main>
-<footer><div class="wrap"><a id="feedback-link" href="https://forms.gle/7MQPoP5ucQcBcN3X7" data-copy="feedback">Report a problem or send feedback</a><a href="https://umami.is/" data-copy="analytics">Analytics</a><span>© 2026 Tsuzuki</span></div></footer>
-<dialog id="download-dialog" aria-labelledby="download-dialog-title" aria-describedby="download-intro">
-<div class="download-content">
-<h2 id="download-dialog-title" data-copy="confirmTitle" tabindex="-1" autofocus>Before you download</h2>
-<p id="download-intro" class="download-intro" data-copy="downloadIntro">When you set up Tsuzuki, choose how to connect to AI for autocomplete. Whether you pay extra depends on which option you pick.</p>
+<div class="setup-guide" id="setup-guide">
+<section aria-labelledby="setup-title">
+<h2 id="setup-title" data-copy="connectionTitle">Connect to AI</h2>
+<p class="setup-intro" data-copy="downloadIntro">When you set up Tsuzuki, choose how to connect to AI for autocomplete. Whether you pay extra depends on which option you pick.</p>
 <dl class="connection-options">
 <div class="connection-option"><dt data-copy="chatgptTitle">Use your ChatGPT Plus or Pro plan</dt><dd data-copy="chatgptBody">Sign in with ChatGPT Plus or Pro to use autocomplete within your plan’s usage limits. ChatGPT Free isn’t supported.</dd></div>
 <div class="connection-option"><dt data-copy="freeTitle">Try Gemini or OpenRouter for free</dt><dd data-copy="freeBody">Get an API key and pick a model available on the free tier. Suggestion quality and the number of requests are limited.</dd></div>
 <div class="connection-option"><dt data-copy="usageTitle">Pay for what you use</dt><dd data-copy="usageBody">Connect through OpenRouter or directly to the OpenAI, Gemini, or Claude API. What you pay depends on the model and how much you use it.</dd></div>
 <div class="connection-option"><dt data-copy="localTitle">Connect to a local AI model</dt><dd data-copy="localBody">You can connect to a local service with an OpenAI-compatible API, such as Ollama. Local models haven’t been tested.</dd></div>
 </dl>
-<p class="download-note" data-copy="noDeveloperData">Tsuzuki sends the data it uses for autocomplete to the AI service you choose. It doesn’t send that data to Tsuzuki’s developers.</p>
-<p class="download-note windows-only" data-copy="windowsRequirements">Runs on Windows 10 or later, 64-bit.</p>
-<p class="download-note mac-only" data-copy="macRequirements">Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.</p>
-<p class="release"><a id="latest-release" hidden></a></p>
+</section>
+<section class="privacy-copy" aria-labelledby="privacy-title">
+<h2 id="privacy-title" data-copy="privacyTitle">Privacy</h2>
+<p data-copy="noDeveloperData">Data used for autocomplete goes to the AI service you choose, not to Tsuzuki’s developers. Tsuzuki doesn’t save text around the cursor or window images on your device.</p>
+<p data-copy="sensitiveDataMasking">When Tsuzuki detects sensitive information on your device, it masks it in text or blacks it out in images. It may not catch everything.</p>
+<div class="privacy-source">
+<p><span data-copy="sourceTransparencyBefore">Tsuzuki is open source. Independent reviewers can inspect the </span><a href="https://github.com/tsuzuki-app/tsuzuki" data-copy="sourceCodeInline">public source code</a><span data-copy="sourceTransparencyAfter"> to verify what data is sent and when.</span></p>
 </div>
-<form method="dialog" class="dialog-actions">
-<button data-copy="cancel">Go back</button>
-<a id="download-link" class="primary" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe"></a>
-</form>
-</dialog>
+</section>
+<section class="end-download" id="download" aria-labelledby="end-download-title">
+<h2 id="end-download-title" data-copy="getTsuzuki">Download Tsuzuki</h2>
+<div class="end-buttons" data-download-placement="bottom">
+<div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="windows-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe" data-copy="download">Download for Windows</a>
+<p class="download-requirements" id="windows-requirements" data-copy="windowsRequirements">Runs on Windows 10 or later, 64-bit.</p></div>
+<div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="mac-requirements" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg" data-copy="macDownload">Download for Mac</a>
+<p class="download-requirements" id="mac-requirements" data-copy="macRequirements">Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.</p></div>
+</div>
+<p class="release"><a id="latest-release" hidden></a></p>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div class="footer-links"><a id="youtube-demo" href="https://www.youtube.com/watch?v=JYXFrpKWxng" target="_blank" rel="noopener noreferrer" data-copy="youtubeDemo">Product demo (YouTube)</a><a id="feedback-link" href="https://forms.gle/7MQPoP5ucQcBcN3X7" data-copy="feedback">Report a problem or send feedback</a><a href="https://umami.is/" data-copy="analytics">Analytics</a><span>© 2026 Tsuzuki</span></div><div class="share"><span data-copy="share">Share:</span><a data-share="x" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a><a data-share="facebook" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a data-share="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4"/><text x="12" y="17.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">in</text></svg></a><a data-share="bluesky" target="_blank" rel="noopener" aria-label="Bluesky" title="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a><a data-share="reddit" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></a><a data-share="line" target="_blank" rel="noopener" aria-label="LINE" title="LINE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a><a data-share="hatena" target="_blank" rel="noopener" aria-label="はてなブックマーク" title="はてなブックマーク"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.47 0C22.42 0 24 1.58 24 3.53v16.94c0 1.95-1.58 3.53-3.53 3.53H3.53C1.58 24 0 22.42 0 20.47V3.53C0 1.58 1.58 0 3.53 0h16.94zm-3.705 14.47c-.78 0-1.41.63-1.41 1.41s.63 1.414 1.41 1.414 1.41-.645 1.41-1.425-.63-1.41-1.41-1.41zM8.61 17.247c1.2 0 2.056-.042 2.58-.12.526-.084.976-.222 1.32-.412.45-.232.78-.564 1.02-.99s.36-.915.36-1.48c0-.78-.21-1.403-.63-1.87-.42-.48-.99-.734-1.74-.794.66-.18 1.156-.45 1.456-.81.315-.344.465-.824.465-1.424 0-.48-.103-.885-.3-1.26-.21-.36-.493-.645-.883-.87-.345-.195-.735-.315-1.215-.405-.464-.074-1.29-.12-2.474-.12H5.654v10.486H8.61zm.736-4.185c.705 0 1.185.088 1.44.262.27.18.39.495.39.93 0 .405-.135.69-.42.855-.27.18-.765.254-1.44.254H8.31v-2.297h1.05zm8.656.706v-7.06h-2.46v7.06H18zM8.925 9.08c.71 0 1.185.08 1.432.24.245.16.367.435.367.83 0 .38-.13.646-.39.804-.265.154-.747.232-1.452.232h-.57V9.08h.615z"/></svg></a></div></div></footer>
 <script>
 const copy = {
   ja: {
+    sourceTransparencyBefore: "Tsuzukiはオープンソースです。どの情報をいつ送るのか、開発元とは独立した第三者が",
+    sourceCodeInline: "公開コード",
+    sourceTransparencyAfter: "で検証できます。",
+    aiPriceNote: "AI利用料は選んだサービスによって異なります。",
+    connectionTitle: "AIの接続方法",
+    privacyTitle: "プライバシー",
+    sensitiveDataMasking: "機密情報を端末上で検出すると、伏字や黒塗りで隠します。必ず機密情報を保護できるとは限りません。",
+    getTsuzuki: "ダウンロード",
+    youtubeDemo: "実機デモ（YouTube）",
     analytics: "アクセス解析",
     latest: "最新版 {version}（{date}）",
     feedback: "不具合の報告・ご意見",
     share: "シェア:",
     title: "文章補完の、その先へ。", lead: "Tsuzukiは、書きかけの文章、画面の情報、持ち込んだAIメモリをもとに、いつものアプリで文章の続きを提案します。",
     download: "Windows版をダウンロード", macDownload: "Mac版をダウンロード",
-    confirmTitle: "ダウンロード前に",
     downloadIntro: "初回設定で、文章補完に使うAIの接続方法を1つ選びます。追加料金がかかるかどうかは、選んだ方法によって変わります。",
     chatgptTitle: "ChatGPT Plus・Proの利用枠で使う",
     chatgptBody: "PlusまたはProのアカウントでログインすると、契約中のプランの利用枠で文章補完を使えます。ChatGPT Freeには対応していません。",
@@ -237,19 +256,26 @@ const copy = {
     usageBody: "OpenRouter経由で使うか、OpenAI、Gemini、ClaudeのAPIに直接接続できます。料金はモデルと利用量によって異なります。",
     localTitle: "ローカルAIモデルにつなぐ",
     localBody: "Ollamaなど、OpenAI互換のローカル接続先も設定できます。ローカルモデルでの動作は未確認です。",
-    noDeveloperData: "文章補完に使うデータは、選んだAIサービスに送られます。Tsuzukiの開発元には送られません。",
+    noDeveloperData: "文章補完に使うデータは、選んだAIサービスに送られます。Tsuzukiの開発元には送られません。前後の文章やウィンドウ画像は端末に保存しません。",
     windowsRequirements: "Windows 10以降(64ビット)で動作します。",
     macRequirements: "Apple シリコン搭載のMac(macOS 14以降)で動作します。管理者権限が必要です。",
-    cancel: "戻る",
   },
   en: {
+    sourceTransparencyBefore: "Tsuzuki is open source. Independent reviewers can inspect the ",
+    sourceCodeInline: "public source code",
+    sourceTransparencyAfter: " to verify what data is sent and when.",
+    aiPriceNote: "AI costs vary depending on the service you choose.",
+    connectionTitle: "Connect to AI",
+    privacyTitle: "Privacy",
+    sensitiveDataMasking: "When Tsuzuki detects sensitive information on your device, it masks it in text or blacks it out in images. It may not catch everything.",
+    getTsuzuki: "Download Tsuzuki",
+    youtubeDemo: "Product demo (YouTube)",
     analytics: "Analytics",
     latest: "Latest version {version} ({date})",
     feedback: "Report a problem or send feedback",
     share: "Share:",
     title: "The future of autocomplete.", lead: "Tsuzuki suggests what to write next in your apps using your draft, screen context, and imported AI memory.",
     download: "Download for Windows", macDownload: "Download for Mac",
-    confirmTitle: "Before you download",
     downloadIntro: "When you set up Tsuzuki, choose how to connect to AI for autocomplete. Whether you pay extra depends on which option you pick.",
     chatgptTitle: "Use your ChatGPT Plus or Pro plan",
     chatgptBody: "Sign in with ChatGPT Plus or Pro to use autocomplete within your plan’s usage limits. ChatGPT Free isn’t supported.",
@@ -259,12 +285,20 @@ const copy = {
     usageBody: "Connect through OpenRouter or directly to the OpenAI, Gemini, or Claude API. What you pay depends on the model and how much you use it.",
     localTitle: "Connect to a local AI model",
     localBody: "You can connect to a local service with an OpenAI-compatible API, such as Ollama. Local models haven’t been tested.",
-    noDeveloperData: "Tsuzuki sends the data it uses for autocomplete to the AI service you choose. It doesn’t send that data to Tsuzuki’s developers.",
+    noDeveloperData: "Data used for autocomplete goes to the AI service you choose, not to Tsuzuki’s developers. Tsuzuki doesn’t save text around the cursor or window images on your device.",
     windowsRequirements: "Runs on Windows 10 or later, 64-bit.",
     macRequirements: "Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.",
-    cancel: "Go back",
   },
   "zh-Hans": {
+    sourceTransparencyBefore: "Tsuzuki 是开源软件。独立第三方可以通过查阅",
+    sourceCodeInline: "公开的源代码",
+    sourceTransparencyAfter: "，核实它会在何时发送哪些数据。",
+    aiPriceNote: "AI 使用费用因您选择的服务而异。",
+    connectionTitle: "连接 AI",
+    privacyTitle: "隐私",
+    sensitiveDataMasking: "Tsuzuki 会在设备上检测敏感信息，并遮盖检测到的文字，或将图像中的相关区域涂黑。但不能保证识别并保护所有敏感信息。",
+    getTsuzuki: "下载 Tsuzuki",
+    youtubeDemo: "实机演示（YouTube）",
     analytics: "访问统计",
     latest: "最新版本 {version}（{date}）",
     feedback: "报告问题或提供反馈",
@@ -273,7 +307,6 @@ const copy = {
     lead: "Tsuzuki 根据您正在写的文字、屏幕信息和导入的 AI 记忆，在您使用的应用中建议如何接着写下去。",
     download: "下载 Windows 版",
     macDownload: "下载 Mac 版",
-    confirmTitle: "下载之前",
     downloadIntro: "首次设置时，请选择一种方式连接用于文本补全的 AI。是否需要额外付费取决于您选择的方式。",
     chatgptTitle: "使用 ChatGPT Plus 或 Pro 的订阅额度",
     chatgptBody: "登录 ChatGPT Plus 或 Pro 账户，即可在订阅额度内使用文本补全。不支持 ChatGPT Free。",
@@ -283,12 +316,20 @@ const copy = {
     usageBody: "可通过 OpenRouter 使用，也可直接连接 OpenAI、Gemini 或 Claude 的 API。费用取决于模型和用量。",
     localTitle: "连接本地 AI 模型",
     localBody: "也可以连接 Ollama 等支持 OpenAI 兼容 API 的本地服务。我们尚未测试本地模型。",
-    noDeveloperData: "用于文本补全的数据会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。",
+    noDeveloperData: "用于文本补全的数据会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。Tsuzuki 不会在设备上保存光标前后的文字或窗口截图。",
     windowsRequirements: "适用于 Windows 10 及更高版本（64 位）。",
     macRequirements: "适用于搭载 Apple 芯片的 Mac（macOS 14 及更高版本）。需要管理员权限。",
-    cancel: "返回",
   },
   "zh-Hant": {
+    sourceTransparencyBefore: "Tsuzuki 是開放原始碼軟體。獨立第三方可查閱",
+    sourceCodeInline: "公開的原始碼",
+    sourceTransparencyAfter: "，確認它會在何時傳送哪些資料。",
+    aiPriceNote: "AI 使用費用因您選擇的服務而異。",
+    connectionTitle: "連接 AI",
+    privacyTitle: "隱私權",
+    sensitiveDataMasking: "Tsuzuki 會在裝置上偵測敏感資訊，遮蔽偵測到的文字，或將圖片中的相關區域塗黑。但無法保證偵測並保護所有敏感資訊。",
+    getTsuzuki: "下載 Tsuzuki",
+    youtubeDemo: "實機示範（YouTube）",
     analytics: "訪問統計",
     latest: "最新版本 {version}（{date}）",
     feedback: "回報問題或提供意見",
@@ -297,7 +338,6 @@ const copy = {
     lead: "Tsuzuki 會根據您正在寫的文字、螢幕資訊和匯入的 AI 記憶，在您使用的應用程式中建議如何接著寫下去。",
     download: "下載 Windows 版",
     macDownload: "下載 Mac 版",
-    confirmTitle: "下載之前",
     downloadIntro: "初次設定時，請選擇一種方式連接用來補全文字的 AI。是否需要額外付費，取決於您選擇的方式。",
     chatgptTitle: "使用 ChatGPT Plus 或 Pro 的訂閱額度",
     chatgptBody: "登入 ChatGPT Plus 或 Pro 帳號，就能在訂閱額度內使用文字補全。不支援 ChatGPT Free。",
@@ -307,12 +347,20 @@ const copy = {
     usageBody: "可透過 OpenRouter 使用，也可直接連接 OpenAI、Gemini 或 Claude 的 API。費用依模型和用量而定。",
     localTitle: "連接本機 AI 模型",
     localBody: "也可以連接 Ollama 等支援 OpenAI 相容 API 的本機服務。我們尚未測試本機模型。",
-    noDeveloperData: "用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。",
+    noDeveloperData: "用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。Tsuzuki 不會在裝置上儲存游標前後的文字或視窗截圖。",
     windowsRequirements: "適用於 Windows 10 以上版本（64 位元）。",
     macRequirements: "適用於搭載 Apple 晶片的 Mac（macOS 14 以上版本）。需要管理員權限。",
-    cancel: "返回",
   },
   ko: {
+    sourceTransparencyBefore: "Tsuzuki는 오픈 소스입니다. 독립적인 제3자가 ",
+    sourceCodeInline: "공개 소스 코드",
+    sourceTransparencyAfter: "를 살펴보고 어떤 데이터가 언제 전송되는지 검증할 수 있습니다.",
+    aiPriceNote: "AI 이용 요금은 선택한 서비스에 따라 달라집니다.",
+    connectionTitle: "AI 연결 방법",
+    privacyTitle: "개인정보 보호",
+    sensitiveDataMasking: "Tsuzuki는 기기에서 민감한 정보를 감지하면 텍스트를 가리거나 이미지의 해당 부분을 검게 처리합니다. 모든 민감한 정보를 감지하고 보호할 수 있는 것은 아닙니다.",
+    getTsuzuki: "Tsuzuki 다운로드",
+    youtubeDemo: "실제 사용 영상 (YouTube)",
     analytics: "방문 분석",
     latest: "최신 버전 {version} ({date})",
     feedback: "문제 신고 및 의견 보내기",
@@ -321,7 +369,6 @@ const copy = {
     lead: "Tsuzuki는 작성 중인 글, 화면 정보, 가져온 AI 메모리를 바탕으로, 사용 중인 앱에서 이어질 문장을 제안합니다.",
     download: "Windows용 다운로드",
     macDownload: "Mac용 다운로드",
-    confirmTitle: "다운로드하기 전에",
     downloadIntro: "처음 설정할 때 자동 완성에 사용할 AI의 연결 방법을 선택하세요. 추가 요금은 선택한 방법에 따라 달라집니다.",
     chatgptTitle: "ChatGPT Plus 또는 Pro 구독으로 이용하기",
     chatgptBody: "ChatGPT Plus 또는 Pro 계정으로 로그인하면 구독 한도 내에서 자동 완성을 이용할 수 있습니다. ChatGPT Free는 지원하지 않습니다.",
@@ -331,12 +378,20 @@ const copy = {
     usageBody: "OpenRouter를 통해 이용하거나 OpenAI, Gemini, Claude의 API에 직접 연결할 수 있습니다. 요금은 모델과 사용량에 따라 달라집니다.",
     localTitle: "로컬 AI 모델 연결하기",
     localBody: "Ollama처럼 OpenAI 호환 API를 제공하는 로컬 서비스에도 연결할 수 있습니다. 로컬 모델에서의 동작은 아직 확인하지 않았습니다.",
-    noDeveloperData: "자동 완성에 사용하는 데이터는 선택한 AI 서비스로 전송되며, Tsuzuki 개발자에게는 전송되지 않습니다.",
+    noDeveloperData: "자동 완성에 사용하는 데이터는 선택한 AI 서비스로 전송되며, Tsuzuki 개발자에게는 전송되지 않습니다. 커서 앞뒤의 텍스트나 창 이미지는 기기에 저장하지 않습니다.",
     windowsRequirements: "Windows 10 이상(64비트)에서 실행됩니다.",
     macRequirements: "Apple Silicon이 탑재된 Mac(macOS 14 이상)에서 실행됩니다. 관리자 권한이 필요합니다.",
-    cancel: "뒤로",
   },
   es: {
+    sourceTransparencyBefore: "Tsuzuki es de código abierto. Cualquier persona ajena al proyecto puede revisar el ",
+    sourceCodeInline: "código fuente público",
+    sourceTransparencyAfter: " para comprobar qué datos se envían y cuándo.",
+    aiPriceNote: "El coste de usar la IA depende del servicio que elijas.",
+    connectionTitle: "Conectar con IA",
+    privacyTitle: "Privacidad",
+    sensitiveDataMasking: "Cuando Tsuzuki detecta información sensible en tu dispositivo, la oculta en el texto o cubre con negro la parte correspondiente de la imagen. Es posible que no detecte toda la información sensible.",
+    getTsuzuki: "Descargar Tsuzuki",
+    youtubeDemo: "Demostración en YouTube",
     analytics: "Analítica",
     latest: "Última versión {version} ({date})",
     feedback: "Informar de un problema o enviar comentarios",
@@ -345,7 +400,6 @@ const copy = {
     lead: "Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.",
     download: "Descargar para Windows",
     macDownload: "Descargar para Mac",
-    confirmTitle: "Antes de descargar",
     downloadIntro: "Al configurar Tsuzuki, elige cómo quieres conectar la IA que usará el autocompletado. Según la opción que elijas, puede haber costes adicionales.",
     chatgptTitle: "Usa tu plan de ChatGPT Plus o Pro",
     chatgptBody: "Inicia sesión con ChatGPT Plus o Pro para usar el autocompletado dentro de los límites de tu suscripción. ChatGPT Free no es compatible.",
@@ -355,12 +409,20 @@ const copy = {
     usageBody: "Conéctate mediante OpenRouter o directamente a la API de OpenAI, Gemini o Claude. El precio depende del modelo y de cuánto lo uses.",
     localTitle: "Conecta un modelo de IA local",
     localBody: "Puedes conectar un servicio local con una API compatible con OpenAI, como Ollama. Aún no hemos probado los modelos locales.",
-    noDeveloperData: "Los datos que Tsuzuki usa para el autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki.",
+    noDeveloperData: "Los datos del autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki. Tsuzuki no guarda en tu dispositivo el texto alrededor del cursor ni las capturas de ventanas.",
     windowsRequirements: "Funciona en Windows 10 o posterior de 64 bits.",
     macRequirements: "Funciona en equipos Mac con chip de Apple y macOS 14 o posterior. Requiere permisos de administrador.",
-    cancel: "Volver",
   },
   fr: {
+    sourceTransparencyBefore: "Tsuzuki est open source. Des tiers indépendants peuvent consulter le ",
+    sourceCodeInline: "code source public",
+    sourceTransparencyAfter: " pour vérifier quelles données sont envoyées et quand.",
+    aiPriceNote: "Le coût d’utilisation de l’IA dépend du service choisi.",
+    connectionTitle: "Connexion à l’IA",
+    privacyTitle: "Confidentialité",
+    sensitiveDataMasking: "Lorsque Tsuzuki détecte des informations sensibles sur votre appareil, il masque le texte ou noircit les zones concernées dans les images. Il peut ne pas tout détecter.",
+    getTsuzuki: "Télécharger Tsuzuki",
+    youtubeDemo: "Démo sur YouTube",
     analytics: "Statistiques de visite",
     latest: "Dernière version {version} ({date})",
     feedback: "Signaler un problème ou donner votre avis",
@@ -369,7 +431,6 @@ const copy = {
     lead: "Tsuzuki vous suggère la suite de votre texte dans vos applications, à partir de votre brouillon, du contexte à l’écran et de la mémoire d’IA que vous avez importée.",
     download: "Télécharger pour Windows",
     macDownload: "Télécharger pour Mac",
-    confirmTitle: "Avant de télécharger",
     downloadIntro: "Lors de la première configuration, choisissez comment connecter l’IA qui vous aidera à compléter vos textes. Selon l’option choisie, des frais supplémentaires peuvent s’appliquer.",
     chatgptTitle: "Utilisez votre abonnement ChatGPT Plus ou Pro",
     chatgptBody: "Connectez-vous avec ChatGPT Plus ou Pro pour recevoir des suggestions dans les limites de votre abonnement. ChatGPT Free n’est pas pris en charge.",
@@ -379,12 +440,20 @@ const copy = {
     usageBody: "Passez par OpenRouter ou connectez-vous directement à l’API d’OpenAI, de Gemini ou de Claude. Le coût dépend du modèle et de votre utilisation.",
     localTitle: "Connectez un modèle d’IA local",
     localBody: "Vous pouvez vous connecter à un service local doté d’une API compatible avec OpenAI, comme Ollama. Nous n’avons pas encore testé les modèles locaux.",
-    noDeveloperData: "Les données utilisées par Tsuzuki pour compléter vos textes sont envoyées au service d’IA de votre choix, pas aux développeurs de Tsuzuki.",
+    noDeveloperData: "Les données utilisées pour la complétion sont envoyées au service d’IA de votre choix, pas aux développeurs de Tsuzuki. Tsuzuki n’enregistre pas sur votre appareil le texte autour du curseur ni les captures de fenêtres.",
     windowsRequirements: "Fonctionne sous Windows 10 ou version ultérieure, 64 bits.",
     macRequirements: "Fonctionne sur les Mac avec puce Apple et macOS 14 ou version ultérieure. Nécessite des droits d’administrateur.",
-    cancel: "Retour",
   },
   de: {
+    sourceTransparencyBefore: "Tsuzuki ist Open Source. Unabhängige Dritte können im ",
+    sourceCodeInline: "öffentlichen Quellcode",
+    sourceTransparencyAfter: " nachprüfen, welche Daten wann gesendet werden.",
+    aiPriceNote: "Die KI-Nutzungskosten hängen vom gewählten Dienst ab.",
+    connectionTitle: "KI verbinden",
+    privacyTitle: "Datenschutz",
+    sensitiveDataMasking: "Wenn Tsuzuki auf Ihrem Gerät sensible Informationen erkennt, maskiert es diese im Text oder schwärzt die betroffenen Bildbereiche. Dabei kann es sensible Angaben übersehen.",
+    getTsuzuki: "Tsuzuki herunterladen",
+    youtubeDemo: "Demo auf YouTube",
     analytics: "Besucherstatistik",
     latest: "Neueste Version {version} ({date})",
     feedback: "Problem melden oder Feedback senden",
@@ -393,7 +462,6 @@ const copy = {
     lead: "Tsuzuki schlägt in Ihren Apps vor, wie Ihr Text weitergeht – auf Basis Ihres Entwurfs, des Bildschirmkontexts und Ihres importierten KI-Gedächtnisses.",
     download: "Für Windows herunterladen",
     macDownload: "Für Mac herunterladen",
-    confirmTitle: "Vor dem Download",
     downloadIntro: "Wählen Sie bei der Einrichtung, wie Sie den KI-Dienst für die Textvervollständigung verbinden möchten. Je nach gewählter Option können zusätzliche Kosten anfallen.",
     chatgptTitle: "ChatGPT Plus oder Pro nutzen",
     chatgptBody: "Melden Sie sich mit ChatGPT Plus oder Pro an. Die Textvervollständigung nutzt das Kontingent Ihres Abos. ChatGPT Free wird nicht unterstützt.",
@@ -403,88 +471,19 @@ const copy = {
     usageBody: "Nutzen Sie OpenRouter oder verbinden Sie Tsuzuki direkt mit der API von OpenAI, Gemini oder Claude. Die Kosten hängen vom Modell und von der Nutzung ab.",
     localTitle: "Ein lokales KI-Modell verbinden",
     localBody: "Sie können auch einen lokalen Dienst mit OpenAI-kompatibler API verbinden, etwa Ollama. Lokale Modelle haben wir noch nicht getestet.",
-    noDeveloperData: "Tsuzuki sendet die Daten für die Textvervollständigung an den gewählten KI-Dienst, nicht an die Entwickler von Tsuzuki.",
+    noDeveloperData: "Die Daten für die Textvervollständigung werden an den von Ihnen gewählten KI-Dienst gesendet, nicht an die Entwickler von Tsuzuki. Tsuzuki speichert weder den Text rund um den Cursor noch Fensteraufnahmen auf Ihrem Gerät.",
     windowsRequirements: "Läuft unter Windows 10 oder neuer (64 Bit).",
     macRequirements: "Läuft auf Macs mit Apple Chip und macOS 14 oder neuer. Erfordert Administratorrechte.",
-    cancel: "Zurück",
   },
 };
 const demoVideoIds = {
   windows: { ja: "Xr6vN71dZTA", en: "JYXFrpKWxng" },
   mac: { ja: "RH78o4xRVYk", en: "ODTkrVWxIlU" }
 };
-const demoFrame = document.querySelector(".video-frame");
-const fullDemo = document.querySelector(".full-demo");
-let requestedVideoApi = false;
+const youtubeDemo = document.getElementById("youtube-demo");
 const languageSelect = document.getElementById("language");
 const websiteId = document.querySelector('meta[name="umami-website-id"]').content.trim();
 const analyticsEnabled = Boolean(websiteId) && location.hostname === "tsuzuki-app.github.io";
-let demoLocale;
-let demoVideoId;
-let demoPlayer;
-let demoPlayerReady = false;
-let demoWatched = false;
-let downloadClicked = false;
-let playbackStartedAt;
-let playbackTimer;
-let playbackMilliseconds = 0;
-const watchThreshold = 30_000;
-
-function stopPlaybackTimer() {
-  clearTimeout(playbackTimer);
-  if (playbackStartedAt !== undefined) {
-    playbackMilliseconds += performance.now() - playbackStartedAt;
-    playbackStartedAt = undefined;
-  }
-}
-
-function recordDemoWatch() {
-  stopPlaybackTimer();
-  if (demoWatched || downloadClicked || playbackMilliseconds < watchThreshold) return;
-  demoWatched = true;
-  window.umami.track("demo_watched", { language: demoLocale });
-}
-
-function updateDemoPlayback(state) {
-  recordDemoWatch();
-  if (state !== YT.PlayerState.PLAYING || demoWatched || downloadClicked) return;
-  playbackStartedAt = performance.now();
-  playbackTimer = setTimeout(recordDemoWatch, watchThreshold - playbackMilliseconds);
-}
-
-function loadDemoPlayerApi() {
-  window.onYouTubeIframeAPIReady = () => {
-    demoPlayer = new YT.Player(demoFrame, {
-      events: {
-        onReady: event => {
-          demoPlayerReady = true;
-          if (!fullDemo.open) event.target.pauseVideo();
-          if (downloadClicked) return;
-          window.umami.track("demo_comparison_eligible");
-          updateDemoPlayback(event.target.getPlayerState());
-        },
-        onStateChange: event => updateDemoPlayback(event.data)
-      }
-    });
-  };
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.append(api);
-}
-
-function demoTitle(language) {
-  const os = detectedOs === "mac" ? "macOS" : "Windows";
-  return {
-    en: `Tsuzuki for ${os} English product demo`,
-    ja: "Tsuzuki 日本語デモ",
-    "zh-Hans": `Tsuzuki for ${os} 产品演示（英语）`,
-    "zh-Hant": `Tsuzuki for ${os} 產品示範（英語）`,
-    ko: `Tsuzuki for ${os} 제품 데모(영어)`,
-    es: `Demostración de Tsuzuki para ${os} (en inglés)`,
-    fr: `Démonstration de Tsuzuki pour ${os} (en anglais)`,
-    de: `Produktdemo von Tsuzuki für ${os} (Englisch)`
-  }[language];
-}
 
 const pageLanguage = document.documentElement.lang;
 const rootPath = document.documentElement.dataset.root || "";
@@ -511,27 +510,9 @@ document.querySelectorAll("[data-share]").forEach(link => {
 });
 function setLanguage(next) {
   document.documentElement.lang = next;
-  demoLocale = next;
-  // Only the Japanese page has its own video; every other language shares the English one.
+  // Use the Japanese video on the Japanese page and the English video elsewhere.
   const videoId = demoVideoIds[detectedOs][next === "ja" ? "ja" : "en"];
-  if (demoVideoId !== videoId) {
-    stopPlaybackTimer();
-    playbackMilliseconds = 0;
-    demoVideoId = videoId;
-    if (demoPlayerReady) {
-      demoPlayer.cueVideoById(videoId);
-    } else {
-      const demoUrl = new URL("https://www.youtube-nocookie.com/embed/" + videoId);
-      demoUrl.searchParams.set("rel", "0");
-      if (analyticsEnabled) {
-        demoUrl.searchParams.set("enablejsapi", "1");
-        demoUrl.searchParams.set("origin", location.origin);
-      }
-      demoFrame.dataset.src = demoUrl.href;
-      if (fullDemo.open) demoFrame.src = demoUrl.href;
-    }
-  }
-  demoFrame.title = demoTitle(next);
+  youtubeDemo.href = "https://www.youtube.com/watch?v=" + videoId;
   document.title = "Tsuzuki — " + copy[next].title.replace("\n", " ");
   document.querySelectorAll("[data-copy]").forEach(element => {
     const key = element.dataset.copy;
@@ -539,7 +520,6 @@ function setLanguage(next) {
   });
   languageSelect.value = next;
   updateShareLinks();
-  if (typeof updateDownloadLink === "function") updateDownloadLink();
 }
 const languageKey = "tsuzuki-site-language";
 function initialLanguage() {
@@ -576,12 +556,6 @@ if (pageLanguage === "en" && rootPath === "") {
   const preferred = initialLanguage();
   if (preferred !== "en") location.replace(languagePaths[preferred]);
 }
-const downloadDialog = document.getElementById("download-dialog");
-const downloadUrls = {
-  windows: "https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe",
-  mac: "https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg"
-};
-const downloadLink = document.getElementById("download-link");
 function detectOs() {
   const platform = navigator.userAgentData?.platform || navigator.platform || "";
   const ua = navigator.userAgent;
@@ -598,52 +572,28 @@ function supportedOs() {
   return null;
 }
 const emphasizedOs = supportedOs();
-const heroButtons = document.querySelectorAll(".hero-downloads .download-trigger");
-for (const button of heroButtons) {
-  const isDetected = button.dataset.os === emphasizedOs;
-  button.classList.toggle("secondary", !isDetected);
-  button.style.order = isDetected ? "0" : "1";
-}
-let dialogOs = detectedOs;
-function updateDownloadLink() {
-  downloadDialog.dataset.os = dialogOs;
-  downloadLink.href = downloadUrls[dialogOs];
-  downloadLink.textContent = copy[document.documentElement.lang][dialogOs === "mac" ? "macDownload" : "download"];
-}
-for (const trigger of document.querySelectorAll(".download-trigger")) {
-  trigger.addEventListener("click", () => {
-    if (downloadDialog.open) return;
-    dialogOs = trigger.dataset.os;
-    updateDownloadLink();
-    downloadDialog.showModal();
-    window.umami?.track("download_notice_view");
-  });
-}
-function trackDownload() {
-  window.umami?.track(dialogOs === "mac" ? "mac_download_click" : "windows_download_click");
-  if (downloadClicked) return;
-  recordDemoWatch();
-  downloadClicked = true;
-  if (demoPlayerReady) {
-    window.umami.track(demoWatched ? "download_after_demo" : "download_without_demo");
+for (const group of document.querySelectorAll("[data-download-placement]")) {
+  if (emphasizedOs) {
+    const preferred = group.querySelector('[data-os="' + emphasizedOs + '"]').closest(".download-option");
+    group.prepend(preferred);
+  }
+  for (const link of group.querySelectorAll(".download-file")) {
+    const isAlternate = Boolean(emphasizedOs) && link.dataset.os !== emphasizedOs;
+    link.closest(".download-option").classList.toggle("alternate", isAlternate);
+    link.classList.toggle("secondary", !emphasizedOs);
+    function trackDownload() {
+      window.umami?.track(link.dataset.os === "mac" ? "mac_download_click" : "windows_download_click", {
+        placement: group.dataset.downloadPlacement,
+      });
+    }
+    link.addEventListener("click", trackDownload);
+    link.addEventListener("auxclick", event => { if (event.button === 1) trackDownload(); });
   }
 }
-downloadLink.addEventListener("click", trackDownload);
-downloadLink.addEventListener("auxclick", event => {
-  if (event.button === 1) trackDownload();
-});
 setLanguage(pageLanguage);
-function maybeLoadVideoApi() {
-  if (!fullDemo.open || !analyticsEnabled || !window.umami || requestedVideoApi) return;
-  requestedVideoApi = true;
-  loadDemoPlayerApi();
-}
-fullDemo.addEventListener("toggle", () => {
-  if (fullDemo.open) {
-    if (!demoFrame.hasAttribute("src")) demoFrame.src = demoFrame.dataset.src;
-    maybeLoadVideoApi();
-  } else if (demoPlayerReady) demoPlayer.pauseVideo();
-  else if (!requestedVideoApi) demoFrame.removeAttribute("src");
+youtubeDemo.addEventListener("click", () => window.umami?.track("youtube_demo_click", { language: pageLanguage, os: detectedOs }));
+youtubeDemo.addEventListener("auxclick", event => {
+  if (event.button === 1) window.umami?.track("youtube_demo_click", { language: pageLanguage, os: detectedOs });
 });
 
 // Show the latest release from GitHub; the line stays hidden if the request fails.
@@ -668,14 +618,11 @@ if (analyticsEnabled) {
   tracker.dataset.excludeSearch = "true";
   tracker.dataset.excludeHash = "true";
   tracker.dataset.doNotTrack = "true";
-  tracker.addEventListener("load", () => {
-    maybeLoadVideoApi();
-  });
   document.head.append(tracker);
 }
 
 (() => {
-  const localized = {"ja":[["メール","チャット","メモ","プロンプト"],["補完中…","補完候補","Tabで挿入"],"一時停止","再生","文章補完のイメージ","実際の動作を見る（動画）",[["日程調整への返信","木曜10時か金曜15時はいかがですか？ オンラインで30分ほどを予定しています。","日程のご提案ありがとうございます。それでは、","木曜10時からオンラインで30分、お願いします。"],["チームへの返信","会場のWi-Fiが不安定そう。念のため、デモの録画を16時までに #demo に置いてもらえる？","了解！ 念のため、","オフラインでも再生できる録画を16時までに #demo に置いておくね。"],["新機能の打ち合わせ","小さなチームでデザインを担当。会議では、話し慣れた人だけで結論を出さないことを大事にしている。","次の定例で、新機能の案を検討する。","最初の5分は各自で案にコメントを書き、そのあと全員の意見を見ながら話し合う。"],["週末の相談","週末は友人と街歩き。観光名所を回るより、路地で面白そうな店を見つけるのが好き。","日曜に友人と出かけるプランを考えて。","駅から歩けるエリアを一つ選んで。予定は詰め込まず、路地の小さな店に寄り道できる余白も残して。"]],["返信元のメール","直前のメッセージ","AIメモリ","AIメモリ"]],"en":[["Email","Chat","Notes","Prompt"],["Generating…","Suggestion","Inserted with Tab"],"Pause","Play","Illustrative autocomplete demo","Watch the real app in action",[["Reply about scheduling","Would Thursday at 10 or Friday at 3 work? I’m planning a 30-minute video call.","Thanks for suggesting those times. ","Thursday at 10 works for me. Let’s do 30 minutes over video."],["Reply to the team","The venue Wi-Fi might be shaky. Could you drop a demo recording in #demo by 4 pm, just in case?","Will do. I’ll ","post a recording that plays offline in #demo by 4 pm."],["Planning the new feature","I’m a designer on a small team. In meetings, I try not to let the most talkative people make all the decisions.","Let’s review the new feature ideas at our next meeting. ","Give everyone five minutes to write down their thoughts first, then discuss the ideas with everyone’s notes in view."],["Planning a Sunday out","On weekends I like exploring neighborhoods with friends. I’d rather stumble on a small shop down a side street than tick off tourist sights.","Help me plan a Sunday out with a friend. ","Pick one walkable area near a station and leave the afternoon open for detours into little shops we spot along the way."]],["Original email","Previous message","AI memory","AI memory"]],"zh-Hans":[["邮件","聊天","笔记","提示词"],["正在补全…","补全建议","按 Tab 插入"],"暂停","播放","文字补全示意","观看实机演示（视频）",[["回复会议邀约","周四上午10点或周五下午3点方便吗？计划开一个30分钟的视频会议。","谢谢您提供时间。那就定在","周四上午10点吧，我们开30分钟的视频会议。"],["回复团队消息","会场的 Wi-Fi 可能不稳定。以防万一，能在下午4点前把演示录像发到 #demo 吗？","没问题。我会","在下午4点前把能离线播放的演示录像发到 #demo。"],["新功能讨论","我是小团队里的设计师。开会时，我不想让最爱发言的人包办所有决定。","下次例会讨论新功能方案。","先给每个人五分钟写下想法，再把大家的意见放在一起讨论。"],["周日出游","周末喜欢和朋友逛街区。比起打卡景点，我更喜欢在小巷里偶然发现有趣的小店。","帮我安排一个和朋友一起度过的周日。","选一个从车站步行可达的街区，下午别排满，留点时间去逛路上碰到的小店。"]],["原邮件","上一条消息","AI 记忆","AI 记忆"]],"zh-Hant":[["郵件","聊天","筆記","提示詞"],["正在補全…","補全建議","按 Tab 插入"],"暫停","播放","文字補全示意","觀看實機示範（影片）",[["回覆會議邀約","週四上午10點或週五下午3點方便嗎？預計開一場30分鐘的視訊會議。","謝謝您提供時間，那就約在","週四上午10點，開30分鐘的視訊會議。"],["回覆團隊訊息","場地的 Wi-Fi 可能不太穩。以防萬一，可以在下午4點前把示範影片放到 #demo 嗎？","沒問題，我會","在下午4點前把可離線播放的示範影片放到 #demo。"],["新功能討論","我是小團隊裡的設計師。開會時，我不想讓最常發言的人決定一切。","下次例會討論新功能的點子。","先給每個人五分鐘寫下想法，再把大家的意見放在一起討論。"],["週日出遊","週末喜歡和朋友逛街區。比起跑景點，我更喜歡在巷子裡偶然發現有趣的小店。","幫我規劃一個和朋友一起度過的週日。","選一個從車站走得到的街區，下午別排滿，留點時間去逛路上遇到的小店。"]],["原郵件","上一則訊息","AI 記憶","AI 記憶"]],"ko":[["이메일","채팅","메모","프롬프트"],["자동 완성 중…","추천 문구","Tab으로 삽입"],"일시 정지","재생","문장 자동 완성 예시","실제 사용 영상 보기",[["미팅 일정에 답장하기","목요일 오전 10시나 금요일 오후 3시 어떠세요? 30분 정도 화상으로 뵈려고 합니다.","일정을 제안해 주셔서 감사합니다. ","목요일 오전 10시에 30분 정도 화상으로 뵙겠습니다."],["팀 채팅에 답장하기","행사장 와이파이가 불안정할 수도 있어요. 혹시 모르니 오후 4시까지 #demo에 데모 녹화본을 올려 주실 수 있나요?","네, 그럼 ","오프라인에서도 재생할 수 있는 녹화본을 오후 4시까지 #demo에 올릴게요."],["새 기능 회의","작은 팀에서 디자인을 맡고 있다. 회의에서는 말을 많이 하는 사람들만 결론을 내리지 않도록 신경 쓴다.","다음 정기 회의에서 새 기능 아이디어를 검토한다. ","먼저 5분 동안 각자 의견을 적고, 모두가 쓴 메모를 보면서 함께 이야기한다."],["일요일 나들이","주말에는 친구와 동네를 걸어 다닌다. 유명 관광지보다 골목에서 우연히 발견하는 작은 가게가 좋다.","일요일에 친구와 갈 만한 곳을 추천해 줘. ","역에서 걸어서 갈 수 있는 동네 한 곳을 골라 줘. 길에서 눈에 띄는 가게에 들를 수 있게 오후 일정은 여유롭게 잡아 줘."]],["받은 이메일","직전 메시지","AI 메모리","AI 메모리"]],"es":[["Correo","Chat","Notas","Prompt"],["Generando…","Sugerencia","Insertado con Tab"],"Pausar","Reproducir","Ejemplo de autocompletado","Ver el programa en acción",[["Responder sobre el horario","¿Te viene bien el jueves a las 10 o el viernes a las 15? He pensado en una videollamada de 30 minutos.","Gracias por proponer esos horarios. ","El jueves a las 10 me viene bien. Hagamos una videollamada de 30 minutos."],["Responder al equipo","Puede que el wifi del recinto falle. ¿Puedes dejar una grabación de la demo en #demo antes de las 16, por si acaso?","De acuerdo. ","Dejaré en #demo antes de las 16 una grabación que se pueda ver sin conexión."],["Reunión sobre la nueva función","Soy diseñador en un equipo pequeño. En las reuniones procuro que no decidan siempre quienes más hablan.","Revisemos las ideas para la nueva función en la próxima reunión. ","Dediquemos cinco minutos a que cada persona escriba su opinión y luego comentemos las ideas con todas las notas a la vista."],["Un plan para el domingo","Los fines de semana me gusta pasear por distintos barrios con amigos. Prefiero descubrir una tienda en una callejuela a ir tachando atracciones turísticas.","Ayúdame a planear un domingo con un amigo. ","Elige un barrio que se pueda recorrer a pie desde una estación y deja la tarde libre para entrar en las tiendas que nos llamen la atención."]],["Correo original","Mensaje anterior","Memoria de IA","Memoria de IA"]],"fr":[["E-mail","Discussion","Notes","Prompt"],["Génération…","Suggestion","Inséré avec Tab"],"Mettre en pause","Lire","Exemple de complétion de texte","Voir l’application en action",[["Répondre pour fixer un rendez-vous","Jeudi à 10 h ou vendredi à 15 h, ça vous irait ? Je prévois 30 minutes en visioconférence.","Merci pour ces propositions. ","Jeudi à 10 h me convient pour 30 minutes en visioconférence."],["Répondre à l’équipe","Le Wi-Fi du lieu risque d’être instable. Tu peux mettre un enregistrement de la démo dans #demo avant 16 h, au cas où ?","Oui, je vais ","mettre dans #demo, avant 16 h, un enregistrement qu’on pourra lire hors ligne."],["Réunion sur la nouvelle fonctionnalité","Je suis designer dans une petite équipe. En réunion, je veille à ce que les personnes qui parlent le plus ne décident pas pour tout le monde.","Examinons les idées pour la nouvelle fonctionnalité à notre prochaine réunion. ","Prenons d’abord cinq minutes pour que chacun note son avis, puis discutons des idées en gardant toutes les notes sous les yeux."],["Une idée pour dimanche","Le week-end, j’aime explorer des quartiers avec des amis. Je préfère tomber par hasard sur une petite boutique plutôt qu’enchaîner les visites touristiques.","Aide-moi à préparer une sortie dimanche avec un ami. ","Choisis un seul quartier accessible à pied depuis une gare et laisse l’après-midi libre pour entrer dans les petites boutiques qui nous attirent."]],["E-mail reçu","Message précédent","Mémoire de l’IA","Mémoire de l’IA"]],"de":[["E-Mail","Chat","Notizen","Prompt"],["Wird erstellt…","Vorschlag","Mit Tab eingefügt"],"Pausieren","Abspielen","Beispiel für Textvervollständigung","Die App im Einsatz ansehen",[["Auf eine Terminanfrage antworten","Passt Donnerstag um 10 Uhr oder Freitag um 15 Uhr? Ich plane einen 30-minütigen Videoanruf.","Danke für die Terminvorschläge. ","Donnerstag um 10 Uhr passt mir gut. Lassen Sie uns 30 Minuten per Video sprechen."],["Dem Team antworten","Das WLAN vor Ort könnte instabil sein. Kannst du zur Sicherheit bis 16 Uhr eine Demo-Aufnahme in #demo teilen?","Klar. Ich teile ","bis 16 Uhr eine Aufnahme in #demo, die sich auch offline abspielen lässt."],["Besprechung zur neuen Funktion","Ich arbeite als Designer in einem kleinen Team. Bei Besprechungen ist mir wichtig, dass nicht nur die Vielredner entscheiden.","Beim nächsten Teamtreffen besprechen wir die Ideen für die neue Funktion. ","Zuerst nehmen sich alle fünf Minuten für eigene Notizen. Danach besprechen wir die Ideen gemeinsam und beziehen alle Notizen ein."],["Sonntags unterwegs","Am Wochenende erkunde ich gern mit Freunden die Stadt. Ein zufällig entdeckter Laden in einer Seitenstraße ist mir lieber als eine Liste von Sehenswürdigkeiten.","Hilf mir, einen Sonntagsausflug mit einem Freund zu planen. ","Such ein Viertel aus, das wir vom Bahnhof aus zu Fuß erkunden können. Lass am Nachmittag Zeit für spontane Abstecher in kleine Läden."]],["Erhaltene E-Mail","Vorherige Nachricht","KI-Gedächtnis","KI-Gedächtnis"]]};
+  const localized = {"ja":[["メール","チャット","メモ","プロンプト"],["補完中…","補完候補","Tabで挿入"],"一時停止","再生","文章補完のイメージ",[["日程調整への返信","木曜10時か金曜15時はいかがですか？ オンラインで30分ほどを予定しています。","日程のご提案ありがとうございます。それでは、","木曜10時からオンラインで30分、お願いします。"],["チームへの返信","会場のWi-Fiが不安定そう。念のため、デモの録画を16時までに #demo に置いてもらえる？","了解！ 念のため、","オフラインでも再生できる録画を16時までに #demo に置いておくね。"],["新機能の打ち合わせ","小さなチームでデザインを担当。会議では、話し慣れた人だけで結論を出さないことを大事にしている。","次の定例で、新機能の案を検討する。","最初の5分は各自で案にコメントを書き、そのあと全員の意見を見ながら話し合う。"],["週末の相談","週末は友人と街歩き。観光名所を回るより、路地で面白そうな店を見つけるのが好き。","日曜に友人と出かけるプランを考えて。","駅から歩けるエリアを一つ選んで。予定は詰め込まず、路地の小さな店に寄り道できる余白も残して。"]],["返信元のメール","直前のメッセージ","AIメモリ","AIメモリ"]],"en":[["Email","Chat","Notes","Prompt"],["Generating…","Suggestion","Inserted with Tab"],"Pause","Play","Illustrative autocomplete demo",[["Reply about scheduling","Would Thursday at 10 or Friday at 3 work? I’m planning a 30-minute video call.","Thanks for suggesting those times. ","Thursday at 10 works for me. Let’s do 30 minutes over video."],["Reply to the team","The venue Wi-Fi might be shaky. Could you drop a demo recording in #demo by 4 pm, just in case?","Will do. I’ll ","post a recording that plays offline in #demo by 4 pm."],["Planning the new feature","I’m a designer on a small team. In meetings, I try not to let the most talkative people make all the decisions.","Let’s review the new feature ideas at our next meeting. ","Give everyone five minutes to write down their thoughts first, then discuss the ideas with everyone’s notes in view."],["Planning a Sunday out","On weekends I like exploring neighborhoods with friends. I’d rather stumble on a small shop down a side street than tick off tourist sights.","Help me plan a Sunday out with a friend. ","Pick one walkable area near a station and leave the afternoon open for detours into little shops we spot along the way."]],["Original email","Previous message","AI memory","AI memory"]],"zh-Hans":[["邮件","聊天","笔记","提示词"],["正在补全…","补全建议","按 Tab 插入"],"暂停","播放","文字补全示意",[["回复会议邀约","周四上午10点或周五下午3点方便吗？计划开一个30分钟的视频会议。","谢谢您提供时间。那就定在","周四上午10点吧，我们开30分钟的视频会议。"],["回复团队消息","会场的 Wi-Fi 可能不稳定。以防万一，能在下午4点前把演示录像发到 #demo 吗？","没问题。我会","在下午4点前把能离线播放的演示录像发到 #demo。"],["新功能讨论","我是小团队里的设计师。开会时，我不想让最爱发言的人包办所有决定。","下次例会讨论新功能方案。","先给每个人五分钟写下想法，再把大家的意见放在一起讨论。"],["周日出游","周末喜欢和朋友逛街区。比起打卡景点，我更喜欢在小巷里偶然发现有趣的小店。","帮我安排一个和朋友一起度过的周日。","选一个从车站步行可达的街区，下午别排满，留点时间去逛路上碰到的小店。"]],["原邮件","上一条消息","AI 记忆","AI 记忆"]],"zh-Hant":[["郵件","聊天","筆記","提示詞"],["正在補全…","補全建議","按 Tab 插入"],"暫停","播放","文字補全示意",[["回覆會議邀約","週四上午10點或週五下午3點方便嗎？預計開一場30分鐘的視訊會議。","謝謝您提供時間，那就約在","週四上午10點，開30分鐘的視訊會議。"],["回覆團隊訊息","場地的 Wi-Fi 可能不太穩。以防萬一，可以在下午4點前把示範影片放到 #demo 嗎？","沒問題，我會","在下午4點前把可離線播放的示範影片放到 #demo。"],["新功能討論","我是小團隊裡的設計師。開會時，我不想讓最常發言的人決定一切。","下次例會討論新功能的點子。","先給每個人五分鐘寫下想法，再把大家的意見放在一起討論。"],["週日出遊","週末喜歡和朋友逛街區。比起跑景點，我更喜歡在巷子裡偶然發現有趣的小店。","幫我規劃一個和朋友一起度過的週日。","選一個從車站走得到的街區，下午別排滿，留點時間去逛路上遇到的小店。"]],["原郵件","上一則訊息","AI 記憶","AI 記憶"]],"ko":[["이메일","채팅","메모","프롬프트"],["자동 완성 중…","추천 문구","Tab으로 삽입"],"일시 정지","재생","문장 자동 완성 예시",[["미팅 일정에 답장하기","목요일 오전 10시나 금요일 오후 3시 어떠세요? 30분 정도 화상으로 뵈려고 합니다.","일정을 제안해 주셔서 감사합니다. ","목요일 오전 10시에 30분 정도 화상으로 뵙겠습니다."],["팀 채팅에 답장하기","행사장 와이파이가 불안정할 수도 있어요. 혹시 모르니 오후 4시까지 #demo에 데모 녹화본을 올려 주실 수 있나요?","네, 그럼 ","오프라인에서도 재생할 수 있는 녹화본을 오후 4시까지 #demo에 올릴게요."],["새 기능 회의","작은 팀에서 디자인을 맡고 있다. 회의에서는 말을 많이 하는 사람들만 결론을 내리지 않도록 신경 쓴다.","다음 정기 회의에서 새 기능 아이디어를 검토한다. ","먼저 5분 동안 각자 의견을 적고, 모두가 쓴 메모를 보면서 함께 이야기한다."],["일요일 나들이","주말에는 친구와 동네를 걸어 다닌다. 유명 관광지보다 골목에서 우연히 발견하는 작은 가게가 좋다.","일요일에 친구와 갈 만한 곳을 추천해 줘. ","역에서 걸어서 갈 수 있는 동네 한 곳을 골라 줘. 길에서 눈에 띄는 가게에 들를 수 있게 오후 일정은 여유롭게 잡아 줘."]],["받은 이메일","직전 메시지","AI 메모리","AI 메모리"]],"es":[["Correo","Chat","Notas","Prompt"],["Generando…","Sugerencia","Insertado con Tab"],"Pausar","Reproducir","Ejemplo de autocompletado",[["Responder sobre el horario","¿Te viene bien el jueves a las 10 o el viernes a las 15? He pensado en una videollamada de 30 minutos.","Gracias por proponer esos horarios. ","El jueves a las 10 me viene bien. Hagamos una videollamada de 30 minutos."],["Responder al equipo","Puede que el wifi del recinto falle. ¿Puedes dejar una grabación de la demo en #demo antes de las 16, por si acaso?","De acuerdo. ","Dejaré en #demo antes de las 16 una grabación que se pueda ver sin conexión."],["Reunión sobre la nueva función","Soy diseñador en un equipo pequeño. En las reuniones procuro que no decidan siempre quienes más hablan.","Revisemos las ideas para la nueva función en la próxima reunión. ","Dediquemos cinco minutos a que cada persona escriba su opinión y luego comentemos las ideas con todas las notas a la vista."],["Un plan para el domingo","Los fines de semana me gusta pasear por distintos barrios con amigos. Prefiero descubrir una tienda en una callejuela a ir tachando atracciones turísticas.","Ayúdame a planear un domingo con un amigo. ","Elige un barrio que se pueda recorrer a pie desde una estación y deja la tarde libre para entrar en las tiendas que nos llamen la atención."]],["Correo original","Mensaje anterior","Memoria de IA","Memoria de IA"]],"fr":[["E-mail","Discussion","Notes","Prompt"],["Génération…","Suggestion","Inséré avec Tab"],"Mettre en pause","Lire","Exemple de complétion de texte",[["Répondre pour fixer un rendez-vous","Jeudi à 10 h ou vendredi à 15 h, ça vous irait ? Je prévois 30 minutes en visioconférence.","Merci pour ces propositions. ","Jeudi à 10 h me convient pour 30 minutes en visioconférence."],["Répondre à l’équipe","Le Wi-Fi du lieu risque d’être instable. Tu peux mettre un enregistrement de la démo dans #demo avant 16 h, au cas où ?","Oui, je vais ","mettre dans #demo, avant 16 h, un enregistrement qu’on pourra lire hors ligne."],["Réunion sur la nouvelle fonctionnalité","Je suis designer dans une petite équipe. En réunion, je veille à ce que les personnes qui parlent le plus ne décident pas pour tout le monde.","Examinons les idées pour la nouvelle fonctionnalité à notre prochaine réunion. ","Prenons d’abord cinq minutes pour que chacun note son avis, puis discutons des idées en gardant toutes les notes sous les yeux."],["Une idée pour dimanche","Le week-end, j’aime explorer des quartiers avec des amis. Je préfère tomber par hasard sur une petite boutique plutôt qu’enchaîner les visites touristiques.","Aide-moi à préparer une sortie dimanche avec un ami. ","Choisis un seul quartier accessible à pied depuis une gare et laisse l’après-midi libre pour entrer dans les petites boutiques qui nous attirent."]],["E-mail reçu","Message précédent","Mémoire de l’IA","Mémoire de l’IA"]],"de":[["E-Mail","Chat","Notizen","Prompt"],["Wird erstellt…","Vorschlag","Mit Tab eingefügt"],"Pausieren","Abspielen","Beispiel für Textvervollständigung",[["Auf eine Terminanfrage antworten","Passt Donnerstag um 10 Uhr oder Freitag um 15 Uhr? Ich plane einen 30-minütigen Videoanruf.","Danke für die Terminvorschläge. ","Donnerstag um 10 Uhr passt mir gut. Lassen Sie uns 30 Minuten per Video sprechen."],["Dem Team antworten","Das WLAN vor Ort könnte instabil sein. Kannst du zur Sicherheit bis 16 Uhr eine Demo-Aufnahme in #demo teilen?","Klar. Ich teile ","bis 16 Uhr eine Aufnahme in #demo, die sich auch offline abspielen lässt."],["Besprechung zur neuen Funktion","Ich arbeite als Designer in einem kleinen Team. Bei Besprechungen ist mir wichtig, dass nicht nur die Vielredner entscheiden.","Beim nächsten Teamtreffen besprechen wir die Ideen für die neue Funktion. ","Zuerst nehmen sich alle fünf Minuten für eigene Notizen. Danach besprechen wir die Ideen gemeinsam und beziehen alle Notizen ein."],["Sonntags unterwegs","Am Wochenende erkunde ich gern mit Freunden die Stadt. Ein zufällig entdeckter Laden in einer Seitenstraße ist mir lieber als eine Liste von Sehenswürdigkeiten.","Hilf mir, einen Sonntagsausflug mit einem Freund zu planen. ","Such ein Viertel aus, das wir vom Bahnhof aus zu Fuß erkunden können. Lass am Nachmittag Zeit für spontane Abstecher in kleine Läden."]],["Erhaltene E-Mail","Vorherige Nachricht","KI-Gedächtnis","KI-Gedächtnis"]]};
 
   const labelsBeforeCompletion = {
     ja: ["入力中…", "入力停止・1秒待機"],
@@ -700,7 +647,7 @@ if (analyticsEnabled) {
   const locale = document.documentElement.lang;
   const [mailSubject, mailReply, threadReply, mailSender, chatSender, mailAddress] = replyUi[locale] || replyUi.en;
   const messageClock = new Intl.DateTimeFormat(locale, {hour:"numeric", minute:"2-digit", timeZone:"UTC"});
-  const [labels, stages, pauseLabel, playLabel, figureLabel, fullLabel, examples, contextLabels] =
+  const [labels, stages, pauseLabel, playLabel, figureLabel, examples, contextLabels] =
     localized[locale] || localized.en;
   const phaseLabels = [...(labelsBeforeCompletion[locale] || labelsBeforeCompletion.en), ...stages];
   const el = document.getElementById("autodemo");
@@ -715,7 +662,6 @@ if (analyticsEnabled) {
   const write = (selector, value) => { el.querySelector(selector).textContent = value; };
   el.setAttribute("aria-label", figureLabel);
   write(".ad-label", figureLabel);
-  document.querySelector(".full-demo summary").textContent = fullLabel;
   function drawDraft(draft) {
     // Keep the dots with the end of the draft, rather than on a line by themselves.
     const tail = /^(ja|zh)/.test(locale)
