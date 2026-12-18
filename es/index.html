@@ -4,7 +4,7 @@
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tsuzuki — El futuro del autocompletado de texto.</title>
-<meta name="description" content="Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.">
+<meta name="description" content="La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.">
 <link rel="canonical" href="https://tsuzuki-app.github.io/es/">
 <link rel="alternate" hreflang="en" href="https://tsuzuki-app.github.io/">
 <link rel="alternate" hreflang="ja" href="https://tsuzuki-app.github.io/ja/">
@@ -15,11 +15,11 @@
 <link rel="alternate" hreflang="fr" href="https://tsuzuki-app.github.io/fr/">
 <link rel="alternate" hreflang="de" href="https://tsuzuki-app.github.io/de/">
 <link rel="alternate" hreflang="x-default" href="https://tsuzuki-app.github.io/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tsuzuki","description":"Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.","url":"https://tsuzuki-app.github.io/es/","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10 or later, macOS 14 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","downloadUrl":"https://github.com/tsuzuki-app/tsuzuki/releases/latest","codeRepository":"https://github.com/tsuzuki-app/tsuzuki","image":"https://tsuzuki-app.github.io/social-preview-es.png","inLanguage":"es"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tsuzuki","description":"La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.","url":"https://tsuzuki-app.github.io/es/","applicationCategory":"ProductivityApplication","operatingSystem":"Windows 10 or later, macOS 14 or later","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","downloadUrl":"https://github.com/tsuzuki-app/tsuzuki/releases/latest","codeRepository":"https://github.com/tsuzuki-app/tsuzuki","image":"https://tsuzuki-app.github.io/social-preview-es.png","inLanguage":"es"}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tsuzuki">
 <meta property="og:title" content="Tsuzuki — El futuro del autocompletado de texto.">
-<meta property="og:description" content="Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.">
+<meta property="og:description" content="La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.">
 <meta property="og:url" content="https://tsuzuki-app.github.io/es/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://tsuzuki-app.github.io/social-preview-es.png">
@@ -56,7 +56,7 @@ footer{border-top:1px solid #d9dde3;margin-top:clamp(32px,5vw,56px);padding:20px
 .connection-option dd{margin:1px 0 0;color:#465469}
 .connection-option dt{margin:0;font-size:1rem;font-weight:700;line-height:1.5}
 .connection-option dd{margin:2px 0 0;font-size:.9rem;line-height:1.55}
-.hero-copy{container-type:inline-size;min-width:0}
+.hero-copy{width:min(100%,760px);justify-self:center;container-type:inline-size;min-width:0}
 html[lang="ja"] .hero h1{font-size:min(4rem,8.5cqi);white-space:nowrap;letter-spacing:-.045em}
 html[lang="en"] .hero h1{font-size:min(5rem,12cqi);text-wrap:balance}
 html:is([lang^="zh"],[lang="ko"]) .hero h1{font-size:min(4rem,11cqi);letter-spacing:-.02em;word-break:keep-all}
@@ -65,6 +65,7 @@ html[lang="zh-Hans"] body{font-family:system-ui,"Microsoft YaHei","PingFang SC",
 html[lang="zh-Hant"] body{font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif}
 html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
 @media(min-width:1200px){
+  .hero{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;column-gap:42px}
   .hero-copy{text-align:left}
   html[lang] .hero h1{margin:0 0 8px;font-size:3.25rem;white-space:normal}
   .hero .lead{margin:0;max-width:none;font-size:1rem}
@@ -107,6 +108,7 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .ad-context{margin:0 0 8px;padding:10px 14px;border-radius:10px;border:1px solid #d9d2ee;background:#f6f3fc;color:#39334a;font-size:.91rem;line-height:1.5}
 .ad-context-title{display:block;margin-bottom:3px;color:#514274;font-size:.8rem}
 .ad-context-text{margin:0;overflow-wrap:anywhere}
+.ad-context-help{margin:6px 0 0;color:#59516d;font-size:.82rem;line-height:1.5}
 .ad-subject{margin-bottom:6px}
 .ad-bar{display:flex;align-items:center;gap:9px}
 .ad-app-icon{display:none;width:18px;height:18px;flex:none}
@@ -166,25 +168,34 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .download-option.alternate .download-file:hover,.download-file.primary.secondary:hover{background:#d8e6fa}
 @media(max-width:470px){.download-file.primary{font-size:.875rem}}
 .download-requirements{margin:0;color:#48566b;font-size:.86rem;line-height:1.5}
-.privacy-source{margin-top:8px}
+.privacy-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.privacy-card{min-width:0;background:#fff;border:1px solid #d9e2ef;border-radius:12px;padding:13px 16px;overflow-wrap:anywhere}
+.privacy-card h3{margin:0 0 4px;color:#203853;font-size:1rem;font-weight:700;line-height:1.5}
+.privacy-card p{font-size:.9rem}
 .privacy-source a{font-weight:650;text-underline-offset:.2em}
 .end-download .release{text-align:center}
+@media(min-width:1200px){
+  .setup-guide{width:100%}
+  .setup-guide .connection-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .privacy-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .end-buttons{width:min(100%,600px)}
+}
 </style>
 <header><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>Tsuzuki</span><div class="header-actions"><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="ko" lang="ko">한국어</option><option value="es" lang="es" selected>Español</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option></select><a class="source-link" href="https://github.com/tsuzuki-app/tsuzuki">GitHub</a></div></div></header>
 <main class="wrap">
 <section class="hero">
 <div class="hero-copy">
-<h1 data-copy="title">El futuro del autocompletado de texto.</h1><p class="lead" data-copy="lead">Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.</p>
+<h1 data-copy="title">El futuro del autocompletado de texto.</h1><p class="lead" data-copy="lead">La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.</p>
 <div class="hero-downloads">
 <div class="hero-buttons" data-download-placement="hero">
 <div class="download-option"><a class="primary download-file" data-os="windows" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-Setup-x64.exe" data-copy="download">Descargar para Windows</a></div>
 <div class="download-option"><a class="primary download-file" data-os="mac" aria-describedby="hero-price-note" href="https://github.com/tsuzuki-app/tsuzuki/releases/latest/download/Tsuzuki-macos.dmg" data-copy="macDownload">Descargar para Mac</a></div>
 </div>
-<p class="hero-price-note" id="hero-price-note" data-copy="aiPriceNote">El coste de usar la IA depende del servicio que elijas.</p>
+<p class="hero-price-note" id="hero-price-note" data-copy="aiPriceNote">La aplicación Tsuzuki es gratuita. El coste de usar la IA depende del servicio que elijas.</p>
 </div>
 </div>
 <section class="autodemo" id="autodemo" aria-label="Tsuzuki demo" data-phase="typing">
-<div class="ad-context" aria-hidden="true" hidden><strong class="ad-context-title"></strong><p class="ad-context-text"></p></div>
+<div class="ad-context" hidden><strong class="ad-context-title"></strong><p class="ad-context-text"></p><p class="ad-context-help" data-copy="memoryDemoHelp">Añade notas sobre tu estilo, tus preferencias y tu contexto a la memoria de IA para recibir sugerencias que suenen más a ti.</p></div>
 <div class="ad-window" aria-hidden="true">
 <div class="ad-bar"><svg class="ad-app-icon ad-icon-mail" viewBox="0 0 24 24" fill="none"><path d="M3 19V6l9 7 9-7v13" stroke="#d93025" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v6" stroke="#4285f4" stroke-width="3" stroke-linecap="round"/><path d="M21 13v6" stroke="#188038" stroke-width="3" stroke-linecap="round"/></svg><svg class="ad-app-icon ad-icon-chat" viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M3 15h6M9 19v2" stroke="#e75384"/><path d="M9 3v6M3 9h2" stroke="#48c9ed"/><path d="M15 3v2m0 4h6" stroke="#42d8aa"/><path d="M15 15v6m4-6h2" stroke="#ffc24c"/></svg><span class="ad-logo-notion">N</span><span class="ad-app-name"></span><span class="ad-channel"># demo</span></div>
 <div class="ad-paper">
@@ -194,26 +205,29 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <div class="ad-controls">
 <button type="button" data-case="0" aria-pressed="true">Email</button><button type="button" data-case="1" aria-pressed="false">Chat</button><button type="button" data-case="2" aria-pressed="false">Notes</button><button type="button" data-case="3" aria-pressed="false">Prompt</button><button type="button" data-pause>Pause</button>
 </div>
-<p class="ad-label"></p><p class="ad-sr" aria-live="polite"></p>
+<p class="ad-label" data-copy="demoCaption">Cuando dejas de escribir, la IA sugiere cómo continuar. Pulsa Tab para insertar la sugerencia.</p><p class="ad-sr" aria-live="polite"></p>
 </section>
 </section>
 <div class="setup-guide" id="setup-guide">
 <section aria-labelledby="setup-title">
-<h2 id="setup-title" data-copy="connectionTitle">Conectar con IA</h2>
-<p class="setup-intro" data-copy="downloadIntro">Al configurar Tsuzuki, elige cómo quieres conectar la IA que usará el autocompletado. Según la opción que elijas, puede haber costes adicionales.</p>
+<h2 id="setup-title" data-copy="connectionTitle">Elige la IA que prefieras</h2>
+<p class="setup-intro" data-copy="downloadIntro">Al configurar Tsuzuki por primera vez, elige cómo conectar la IA para el autocompletado.</p>
 <dl class="connection-options">
-<div class="connection-option"><dt data-copy="chatgptTitle">Usa tu plan de ChatGPT Plus o Pro</dt><dd data-copy="chatgptBody">Inicia sesión con ChatGPT Plus o Pro para usar el autocompletado dentro de los límites de tu suscripción. ChatGPT Free no es compatible.</dd></div>
-<div class="connection-option"><dt data-copy="freeTitle">Prueba Gemini u OpenRouter gratis</dt><dd data-copy="freeBody">Consigue una clave de API y elige un modelo disponible en el plan gratuito. La calidad de las sugerencias y el número de solicitudes son limitados.</dd></div>
-<div class="connection-option"><dt data-copy="usageTitle">Paga según el uso de la API</dt><dd data-copy="usageBody">Conéctate mediante OpenRouter o directamente a la API de OpenAI, Gemini o Claude. El precio depende del modelo y de cuánto lo uses.</dd></div>
-<div class="connection-option"><dt data-copy="localTitle">Conecta un modelo de IA local</dt><dd data-copy="localBody">Puedes conectar un servicio local con una API compatible con OpenAI, como Ollama. Aún no hemos probado los modelos locales.</dd></div>
+<div class="connection-option"><dt data-copy="chatgptTitle">Ya tengo ChatGPT Plus o Pro</dt><dd data-copy="chatgptBody">Inicia sesión con ChatGPT para usar la cuota de tu plan. No necesitas una clave de API. ChatGPT Free no es compatible.</dd></div>
+<div class="connection-option"><dt data-copy="freeTitle">Quiero probarlo gratis</dt><dd data-copy="freeBody">Usa el nivel gratuito de Gemini u OpenRouter. Necesitas una clave de API. Los modelos disponibles y el número de solicitudes son limitados.</dd></div>
+<div class="connection-option"><dt data-copy="usageTitle">Ya sé qué servicio de IA quiero usar</dt><dd data-copy="usageBody">Conéctate con una clave de API de un servicio compatible, como OpenAI, Gemini, Claude u OpenRouter. El coste depende del servicio, el modelo y el uso.</dd></div>
+<div class="connection-option"><dt data-copy="localTitle">Quiero ejecutar la IA en mi ordenador</dt><dd data-copy="localBody">Puedes conectarte a un servicio local compatible con la API de OpenAI, como Ollama. Los modelos locales aún no se han probado.</dd></div>
 </dl>
 </section>
 <section class="privacy-copy" aria-labelledby="privacy-title">
-<h2 id="privacy-title" data-copy="privacyTitle">Privacidad</h2>
-<p data-copy="noDeveloperData">Los datos del autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki. Tsuzuki no guarda en tu dispositivo el texto alrededor del cursor ni las capturas de ventanas.</p>
-<p data-copy="sensitiveDataMasking">Cuando Tsuzuki detecta información sensible en tu dispositivo, la oculta en el texto o cubre con negro la parte correspondiente de la imagen. Es posible que no detecte toda la información sensible.</p>
-<div class="privacy-source">
-<p><span data-copy="sourceTransparencyBefore">Tsuzuki es de código abierto. Cualquier persona ajena al proyecto puede revisar el </span><a href="https://github.com/tsuzuki-app/tsuzuki" data-copy="sourceCodeInline">código fuente público</a><span data-copy="sourceTransparencyAfter"> para comprobar qué datos se envían y cuándo.</span></p>
+<h2 id="privacy-title" data-copy="privacyTitle">¿Adónde va lo que escribes?</h2>
+<div class="privacy-cards">
+<div class="privacy-card"><h3 data-copy="privacyDestinationTitle">Destino de los datos</h3>
+<p data-copy="noDeveloperData">Los datos del autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki. Tsuzuki no guarda en tu dispositivo el texto alrededor del cursor ni las capturas de ventanas.</p></div>
+<div class="privacy-card"><h3 data-copy="privacyMaskingTitle">Información sensible</h3>
+<p data-copy="sensitiveDataMasking">Cuando Tsuzuki detecta información sensible en tu dispositivo, la oculta en el texto o cubre con negro la parte correspondiente de la imagen. Es posible que no detecte toda la información sensible.</p></div>
+<div class="privacy-card privacy-source"><h3 data-copy="privacySourceTitle">Código abierto</h3>
+<p><span data-copy="sourceTransparencyBefore">Tsuzuki es de código abierto. Cualquier persona ajena al proyecto puede revisar el </span><a href="https://github.com/tsuzuki-app/tsuzuki" data-copy="sourceCodeInline">código fuente público</a><span data-copy="sourceTransparencyAfter"> para comprobar qué datos se envían y cuándo.</span></p></div>
 </div>
 </section>
 <section class="end-download" id="download" aria-labelledby="end-download-title">
@@ -235,9 +249,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzukiはオープンソースです。どの情報をいつ送るのか、開発元とは独立した第三者が",
     sourceCodeInline: "公開コード",
     sourceTransparencyAfter: "で検証できます。",
-    aiPriceNote: "AI利用料は選んだサービスによって異なります。",
-    connectionTitle: "AIの接続方法",
-    privacyTitle: "プライバシー",
+    aiPriceNote: "Tsuzuki本体は無料です。AIの利用料は、選んだサービスによって異なります。",
+    demoCaption: "入力を止めるとAIが続きを提案。Tabキーで挿入できます。",
+    memoryDemoHelp: "文体の好みや背景をAIメモリに入れておくと、あなたらしい続きを提案できます。",
+    connectionTitle: "使いたいAIを選べる",
+    privacyTitle: "書いた文章は、どこへ？",
+    privacyDestinationTitle: "データの送信先",
+    privacyMaskingTitle: "機密情報の扱い",
+    privacySourceTitle: "公開コード",
     sensitiveDataMasking: "機密情報を端末上で検出すると、伏字や黒塗りで隠します。必ず機密情報を保護できるとは限りません。",
     getTsuzuki: "ダウンロード",
     youtubeDemo: "実機デモ（YouTube）",
@@ -245,17 +264,17 @@ const copy = {
     latest: "最新版 {version}（{date}）",
     feedback: "不具合の報告・ご意見",
     share: "シェア:",
-    title: "文章補完の、その先へ。", lead: "Tsuzukiは、書きかけの文章、画面の情報、持ち込んだAIメモリをもとに、いつものアプリで文章の続きを提案します。",
+    title: "文章補完の、その先へ。", lead: "アプリを切り替えずに、いつもの入力欄でAIが文章の続きを提案します。",
     download: "Windows版をダウンロード", macDownload: "Mac版をダウンロード",
-    downloadIntro: "初回設定で、文章補完に使うAIの接続方法を1つ選びます。追加料金がかかるかどうかは、選んだ方法によって変わります。",
-    chatgptTitle: "ChatGPT Plus・Proの利用枠で使う",
-    chatgptBody: "PlusまたはProのアカウントでログインすると、契約中のプランの利用枠で文章補完を使えます。ChatGPT Freeには対応していません。",
-    freeTitle: "GeminiやOpenRouterの無料枠で試す",
-    freeBody: "APIキーを取得し、無料枠で使えるモデルを選びます。補完の品質やリクエスト回数には制限があります。",
-    usageTitle: "APIを使った分だけ支払う",
-    usageBody: "OpenRouter経由で使うか、OpenAI、Gemini、ClaudeのAPIに直接接続できます。料金はモデルと利用量によって異なります。",
-    localTitle: "ローカルAIモデルにつなぐ",
-    localBody: "Ollamaなど、OpenAI互換のローカル接続先も設定できます。ローカルモデルでの動作は未確認です。",
+    downloadIntro: "文章補完を使うには、初回設定でAIの接続方法を1つ選びます。",
+    chatgptTitle: "ChatGPT Plus・Proを契約している",
+    chatgptBody: "ChatGPTでログインすると、契約中のプランの利用枠で使えます。APIキーは不要です。ChatGPT Freeには対応していません。",
+    freeTitle: "まず無料で試したい",
+    freeBody: "GeminiやOpenRouterの無料枠を使えます。APIキーが必要です。使えるモデルやリクエスト回数には制限があります。",
+    usageTitle: "使いたいAIサービスが決まっている",
+    usageBody: "OpenAI、Gemini、Claude、OpenRouterなどの対応サービスに、発行したAPIキーで接続します。料金は接続先・モデル・利用量によって異なります。",
+    localTitle: "自分のPCでAIを動かしたい",
+    localBody: "Ollamaなど、OpenAI互換のローカルサービスに接続できます。ローカルモデルでの動作は未確認です。",
     noDeveloperData: "文章補完に使うデータは、選んだAIサービスに送られます。Tsuzukiの開発元には送られません。前後の文章やウィンドウ画像は端末に保存しません。",
     windowsRequirements: "Windows 10以降(64ビット)で動作します。",
     macRequirements: "Apple シリコン搭載のMac(macOS 14以降)で動作します。管理者権限が必要です。",
@@ -264,9 +283,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki is open source. Independent reviewers can inspect the ",
     sourceCodeInline: "public source code",
     sourceTransparencyAfter: " to verify what data is sent and when.",
-    aiPriceNote: "AI costs vary depending on the service you choose.",
-    connectionTitle: "Connect to AI",
-    privacyTitle: "Privacy",
+    aiPriceNote: "Tsuzuki is free. AI usage costs depend on the service you choose.",
+    demoCaption: "Pause typing and AI suggests what to write next. Press Tab to insert the suggestion.",
+    memoryDemoHelp: "Bring notes about your style, preferences, and background so suggestions sound more like you.",
+    connectionTitle: "Choose the AI you want to use",
+    privacyTitle: "Where does your text go?",
+    privacyDestinationTitle: "Where data goes",
+    privacyMaskingTitle: "Sensitive information",
+    privacySourceTitle: "Open source",
     sensitiveDataMasking: "When Tsuzuki detects sensitive information on your device, it masks it in text or blacks it out in images. It may not catch everything.",
     getTsuzuki: "Download Tsuzuki",
     youtubeDemo: "Product demo (YouTube)",
@@ -274,17 +298,17 @@ const copy = {
     latest: "Latest version {version} ({date})",
     feedback: "Report a problem or send feedback",
     share: "Share:",
-    title: "The future of autocomplete.", lead: "Tsuzuki suggests what to write next in your apps using your draft, screen context, and imported AI memory.",
+    title: "The future of autocomplete.", lead: "Get AI autocomplete right where you write, without switching apps.",
     download: "Download for Windows", macDownload: "Download for Mac",
-    downloadIntro: "When you set up Tsuzuki, choose how to connect to AI for autocomplete. Whether you pay extra depends on which option you pick.",
-    chatgptTitle: "Use your ChatGPT Plus or Pro plan",
-    chatgptBody: "Sign in with ChatGPT Plus or Pro to use autocomplete within your plan’s usage limits. ChatGPT Free isn’t supported.",
-    freeTitle: "Try Gemini or OpenRouter for free",
-    freeBody: "Get an API key and pick a model available on the free tier. Suggestion quality and the number of requests are limited.",
-    usageTitle: "Pay for what you use",
-    usageBody: "Connect through OpenRouter or directly to the OpenAI, Gemini, or Claude API. What you pay depends on the model and how much you use it.",
-    localTitle: "Connect to a local AI model",
-    localBody: "You can connect to a local service with an OpenAI-compatible API, such as Ollama. Local models haven’t been tested.",
+    downloadIntro: "When you first set up Tsuzuki, choose how to connect to AI for autocomplete.",
+    chatgptTitle: "I already have ChatGPT Plus or Pro",
+    chatgptBody: "Sign in with ChatGPT to use your existing plan allowance. No API key needed. ChatGPT Free isn’t supported.",
+    freeTitle: "I want to try it for free",
+    freeBody: "Use the free tier of Gemini or OpenRouter. You’ll need an API key. Model availability and request limits apply.",
+    usageTitle: "I know which AI service I want to use",
+    usageBody: "Connect with an API key from a supported service such as OpenAI, Gemini, Claude, or OpenRouter. Costs depend on the service, model, and usage.",
+    localTitle: "I want to run AI on my computer",
+    localBody: "Connect to an OpenAI-compatible local service such as Ollama. Local models haven’t been tested.",
     noDeveloperData: "Data used for autocomplete goes to the AI service you choose, not to Tsuzuki’s developers. Tsuzuki doesn’t save text around the cursor or window images on your device.",
     windowsRequirements: "Runs on Windows 10 or later, 64-bit.",
     macRequirements: "Runs on Macs with Apple silicon and macOS 14 or later. Requires administrator privileges.",
@@ -293,9 +317,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki 是开源软件。独立第三方可以通过查阅",
     sourceCodeInline: "公开的源代码",
     sourceTransparencyAfter: "，核实它会在何时发送哪些数据。",
-    aiPriceNote: "AI 使用费用因您选择的服务而异。",
-    connectionTitle: "连接 AI",
-    privacyTitle: "隐私",
+    aiPriceNote: "Tsuzuki 应用本身免费。AI 使用费用因您选择的服务而异。",
+    demoCaption: "暂停输入时，AI 会建议接下来写什么。按 Tab 键插入建议。",
+    memoryDemoHelp: "在 AI 记忆中加入您的写作风格、偏好和背景，建议就能更贴合您的表达方式。",
+    connectionTitle: "选择您想用的 AI",
+    privacyTitle: "您写下的文字会发到哪里？",
+    privacyDestinationTitle: "数据发送到哪里",
+    privacyMaskingTitle: "敏感信息的处理",
+    privacySourceTitle: "开源代码",
     sensitiveDataMasking: "Tsuzuki 会在设备上检测敏感信息，并遮盖检测到的文字，或将图像中的相关区域涂黑。但不能保证识别并保护所有敏感信息。",
     getTsuzuki: "下载 Tsuzuki",
     youtubeDemo: "实机演示（YouTube）",
@@ -304,18 +333,18 @@ const copy = {
     feedback: "报告问题或提供反馈",
     share: "分享：",
     title: "文本自动补全，不止于此。",
-    lead: "Tsuzuki 根据您正在写的文字、屏幕信息和导入的 AI 记忆，在您使用的应用中建议如何接着写下去。",
+    lead: "无需切换应用，AI 就能在您正在输入的地方建议接下来写什么。",
     download: "下载 Windows 版",
     macDownload: "下载 Mac 版",
-    downloadIntro: "首次设置时，请选择一种方式连接用于文本补全的 AI。是否需要额外付费取决于您选择的方式。",
-    chatgptTitle: "使用 ChatGPT Plus 或 Pro 的订阅额度",
-    chatgptBody: "登录 ChatGPT Plus 或 Pro 账户，即可在订阅额度内使用文本补全。不支持 ChatGPT Free。",
-    freeTitle: "用 Gemini 或 OpenRouter 的免费额度试用",
-    freeBody: "获取 API 密钥后，选择免费额度内可用的模型。补全效果和请求次数会受到限制。",
-    usageTitle: "按 API 用量付费",
-    usageBody: "可通过 OpenRouter 使用，也可直接连接 OpenAI、Gemini 或 Claude 的 API。费用取决于模型和用量。",
-    localTitle: "连接本地 AI 模型",
-    localBody: "也可以连接 Ollama 等支持 OpenAI 兼容 API 的本地服务。我们尚未测试本地模型。",
+    downloadIntro: "首次设置 Tsuzuki 时，请选择一种方式，将 AI 连接到文本补全功能。",
+    chatgptTitle: "我已订阅 ChatGPT Plus 或 Pro",
+    chatgptBody: "用 ChatGPT 登录即可使用现有套餐的额度，无需 API 密钥。不支持 ChatGPT Free。",
+    freeTitle: "我想先免费试用",
+    freeBody: "可以使用 Gemini 或 OpenRouter 的免费额度。需要 API 密钥；可用模型和请求次数有限。",
+    usageTitle: "我已有想用的 AI 服务",
+    usageBody: "使用 OpenAI、Gemini、Claude 或 OpenRouter 等受支持服务的 API 密钥连接。费用取决于服务、模型和用量。",
+    localTitle: "我想在自己的电脑上运行 AI",
+    localBody: "可以连接 Ollama 等与 OpenAI API 兼容的本地服务。尚未测试本地模型。",
     noDeveloperData: "用于文本补全的数据会发送给您选择的 AI 服务，不会发送给 Tsuzuki 的开发者。Tsuzuki 不会在设备上保存光标前后的文字或窗口截图。",
     windowsRequirements: "适用于 Windows 10 及更高版本（64 位）。",
     macRequirements: "适用于搭载 Apple 芯片的 Mac（macOS 14 及更高版本）。需要管理员权限。",
@@ -324,9 +353,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki 是開放原始碼軟體。獨立第三方可查閱",
     sourceCodeInline: "公開的原始碼",
     sourceTransparencyAfter: "，確認它會在何時傳送哪些資料。",
-    aiPriceNote: "AI 使用費用因您選擇的服務而異。",
-    connectionTitle: "連接 AI",
-    privacyTitle: "隱私權",
+    aiPriceNote: "Tsuzuki 應用程式本身免費。AI 使用費用因您選擇的服務而異。",
+    demoCaption: "暫停輸入時，AI 會建議接下來寫什麼。按 Tab 鍵插入建議。",
+    memoryDemoHelp: "將您的寫作風格、偏好和背景加入 AI 記憶，建議就能更貼近您的表達方式。",
+    connectionTitle: "選擇您想用的 AI",
+    privacyTitle: "您寫下的文字會傳到哪裡？",
+    privacyDestinationTitle: "資料傳送到哪裡",
+    privacyMaskingTitle: "敏感資訊的處理",
+    privacySourceTitle: "公開原始碼",
     sensitiveDataMasking: "Tsuzuki 會在裝置上偵測敏感資訊，遮蔽偵測到的文字，或將圖片中的相關區域塗黑。但無法保證偵測並保護所有敏感資訊。",
     getTsuzuki: "下載 Tsuzuki",
     youtubeDemo: "實機示範（YouTube）",
@@ -335,18 +369,18 @@ const copy = {
     feedback: "回報問題或提供意見",
     share: "分享：",
     title: "文字自動補全，再進一步。",
-    lead: "Tsuzuki 會根據您正在寫的文字、螢幕資訊和匯入的 AI 記憶，在您使用的應用程式中建議如何接著寫下去。",
+    lead: "不用切換應用程式，AI 就能在您正在輸入的欄位建議接下來寫什麼。",
     download: "下載 Windows 版",
     macDownload: "下載 Mac 版",
-    downloadIntro: "初次設定時，請選擇一種方式連接用來補全文字的 AI。是否需要額外付費，取決於您選擇的方式。",
-    chatgptTitle: "使用 ChatGPT Plus 或 Pro 的訂閱額度",
-    chatgptBody: "登入 ChatGPT Plus 或 Pro 帳號，就能在訂閱額度內使用文字補全。不支援 ChatGPT Free。",
-    freeTitle: "用 Gemini 或 OpenRouter 的免費額度試用",
-    freeBody: "取得 API 金鑰後，選擇免費額度內可用的模型。補全品質和請求次數會受到限制。",
-    usageTitle: "依 API 用量付費",
-    usageBody: "可透過 OpenRouter 使用，也可直接連接 OpenAI、Gemini 或 Claude 的 API。費用依模型和用量而定。",
-    localTitle: "連接本機 AI 模型",
-    localBody: "也可以連接 Ollama 等支援 OpenAI 相容 API 的本機服務。我們尚未測試本機模型。",
+    downloadIntro: "首次設定 Tsuzuki 時，請選擇一種方式，連接文字補全所用的 AI。",
+    chatgptTitle: "我已訂閱 ChatGPT Plus 或 Pro",
+    chatgptBody: "使用 ChatGPT 登入即可使用現有方案的額度，不需要 API 金鑰。不支援 ChatGPT Free。",
+    freeTitle: "我想先免費試用",
+    freeBody: "可以使用 Gemini 或 OpenRouter 的免費額度。需要 API 金鑰，可用模型與請求次數有限。",
+    usageTitle: "我已經選好想用的 AI 服務",
+    usageBody: "使用 OpenAI、Gemini、Claude 或 OpenRouter 等支援服務的 API 金鑰連接。費用取決於服務、模型與使用量。",
+    localTitle: "我想在自己的電腦上執行 AI",
+    localBody: "可以連接 Ollama 等與 OpenAI API 相容的本機服務。尚未測試本機模型。",
     noDeveloperData: "用於文字補全的資料會傳送給您選擇的 AI 服務，不會傳送給 Tsuzuki 的開發者。Tsuzuki 不會在裝置上儲存游標前後的文字或視窗截圖。",
     windowsRequirements: "適用於 Windows 10 以上版本（64 位元）。",
     macRequirements: "適用於搭載 Apple 晶片的 Mac（macOS 14 以上版本）。需要管理員權限。",
@@ -355,9 +389,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki는 오픈 소스입니다. 독립적인 제3자가 ",
     sourceCodeInline: "공개 소스 코드",
     sourceTransparencyAfter: "를 살펴보고 어떤 데이터가 언제 전송되는지 검증할 수 있습니다.",
-    aiPriceNote: "AI 이용 요금은 선택한 서비스에 따라 달라집니다.",
-    connectionTitle: "AI 연결 방법",
-    privacyTitle: "개인정보 보호",
+    aiPriceNote: "Tsuzuki 앱 자체는 무료입니다. AI 이용 요금은 선택한 서비스에 따라 달라집니다.",
+    demoCaption: "입력을 잠시 멈추면 AI가 이어 쓸 내용을 제안합니다. Tab 키를 누르면 제안이 삽입됩니다.",
+    memoryDemoHelp: "문체, 취향, 배경을 AI 메모리에 담아두면 나다운 문장을 제안받을 수 있습니다.",
+    connectionTitle: "원하는 AI를 선택하세요",
+    privacyTitle: "내가 쓴 글은 어디로 갈까요?",
+    privacyDestinationTitle: "데이터 전송 대상",
+    privacyMaskingTitle: "민감한 정보 처리",
+    privacySourceTitle: "공개 소스 코드",
     sensitiveDataMasking: "Tsuzuki는 기기에서 민감한 정보를 감지하면 텍스트를 가리거나 이미지의 해당 부분을 검게 처리합니다. 모든 민감한 정보를 감지하고 보호할 수 있는 것은 아닙니다.",
     getTsuzuki: "Tsuzuki 다운로드",
     youtubeDemo: "실제 사용 영상 (YouTube)",
@@ -366,18 +405,18 @@ const copy = {
     feedback: "문제 신고 및 의견 보내기",
     share: "공유:",
     title: "문장 자동 완성, 그 너머로.",
-    lead: "Tsuzuki는 작성 중인 글, 화면 정보, 가져온 AI 메모리를 바탕으로, 사용 중인 앱에서 이어질 문장을 제안합니다.",
+    lead: "앱을 전환할 필요 없이, 지금 입력하는 곳에서 AI가 이어 쓸 내용을 제안합니다.",
     download: "Windows용 다운로드",
     macDownload: "Mac용 다운로드",
-    downloadIntro: "처음 설정할 때 자동 완성에 사용할 AI의 연결 방법을 선택하세요. 추가 요금은 선택한 방법에 따라 달라집니다.",
-    chatgptTitle: "ChatGPT Plus 또는 Pro 구독으로 이용하기",
-    chatgptBody: "ChatGPT Plus 또는 Pro 계정으로 로그인하면 구독 한도 내에서 자동 완성을 이용할 수 있습니다. ChatGPT Free는 지원하지 않습니다.",
-    freeTitle: "Gemini 또는 OpenRouter 무료로 써 보기",
-    freeBody: "API 키를 발급받고 무료로 제공되는 모델을 선택하세요. 자동 완성 품질과 요청 횟수에는 제한이 있습니다.",
-    usageTitle: "API를 쓴 만큼 결제하기",
-    usageBody: "OpenRouter를 통해 이용하거나 OpenAI, Gemini, Claude의 API에 직접 연결할 수 있습니다. 요금은 모델과 사용량에 따라 달라집니다.",
-    localTitle: "로컬 AI 모델 연결하기",
-    localBody: "Ollama처럼 OpenAI 호환 API를 제공하는 로컬 서비스에도 연결할 수 있습니다. 로컬 모델에서의 동작은 아직 확인하지 않았습니다.",
+    downloadIntro: "Tsuzuki를 처음 설정할 때 자동 완성에 사용할 AI 연결 방법을 선택하세요.",
+    chatgptTitle: "ChatGPT Plus 또는 Pro를 이미 구독 중이에요",
+    chatgptBody: "ChatGPT로 로그인하면 기존 요금제의 사용 한도 내에서 쓸 수 있습니다. API 키는 필요하지 않습니다. ChatGPT Free는 지원하지 않습니다.",
+    freeTitle: "먼저 무료로 써 보고 싶어요",
+    freeBody: "Gemini 또는 OpenRouter의 무료 할당량을 이용할 수 있습니다. API 키가 필요하며, 사용 가능한 모델과 요청 횟수에 제한이 있습니다.",
+    usageTitle: "쓰고 싶은 AI 서비스가 있어요",
+    usageBody: "OpenAI, Gemini, Claude, OpenRouter 등 지원되는 서비스의 API 키로 연결하세요. 요금은 서비스, 모델, 사용량에 따라 달라집니다.",
+    localTitle: "내 컴퓨터에서 AI를 실행하고 싶어요",
+    localBody: "Ollama 등 OpenAI API와 호환되는 로컬 서비스에 연결할 수 있습니다. 로컬 모델의 동작은 아직 검증하지 않았습니다.",
     noDeveloperData: "자동 완성에 사용하는 데이터는 선택한 AI 서비스로 전송되며, Tsuzuki 개발자에게는 전송되지 않습니다. 커서 앞뒤의 텍스트나 창 이미지는 기기에 저장하지 않습니다.",
     windowsRequirements: "Windows 10 이상(64비트)에서 실행됩니다.",
     macRequirements: "Apple Silicon이 탑재된 Mac(macOS 14 이상)에서 실행됩니다. 관리자 권한이 필요합니다.",
@@ -386,9 +425,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki es de código abierto. Cualquier persona ajena al proyecto puede revisar el ",
     sourceCodeInline: "código fuente público",
     sourceTransparencyAfter: " para comprobar qué datos se envían y cuándo.",
-    aiPriceNote: "El coste de usar la IA depende del servicio que elijas.",
-    connectionTitle: "Conectar con IA",
-    privacyTitle: "Privacidad",
+    aiPriceNote: "La aplicación Tsuzuki es gratuita. El coste de usar la IA depende del servicio que elijas.",
+    demoCaption: "Cuando dejas de escribir, la IA sugiere cómo continuar. Pulsa Tab para insertar la sugerencia.",
+    memoryDemoHelp: "Añade notas sobre tu estilo, tus preferencias y tu contexto a la memoria de IA para recibir sugerencias que suenen más a ti.",
+    connectionTitle: "Elige la IA que prefieras",
+    privacyTitle: "¿Adónde va lo que escribes?",
+    privacyDestinationTitle: "Destino de los datos",
+    privacyMaskingTitle: "Información sensible",
+    privacySourceTitle: "Código abierto",
     sensitiveDataMasking: "Cuando Tsuzuki detecta información sensible en tu dispositivo, la oculta en el texto o cubre con negro la parte correspondiente de la imagen. Es posible que no detecte toda la información sensible.",
     getTsuzuki: "Descargar Tsuzuki",
     youtubeDemo: "Demostración en YouTube",
@@ -397,18 +441,18 @@ const copy = {
     feedback: "Informar de un problema o enviar comentarios",
     share: "Compartir:",
     title: "El futuro del autocompletado de texto.",
-    lead: "Tsuzuki te sugiere cómo seguir escribiendo en tus aplicaciones a partir de tu borrador, el contexto de la pantalla y la memoria de IA que hayas importado.",
+    lead: "La IA te sugiere cómo seguir escribiendo justo donde escribes, sin cambiar de aplicación.",
     download: "Descargar para Windows",
     macDownload: "Descargar para Mac",
-    downloadIntro: "Al configurar Tsuzuki, elige cómo quieres conectar la IA que usará el autocompletado. Según la opción que elijas, puede haber costes adicionales.",
-    chatgptTitle: "Usa tu plan de ChatGPT Plus o Pro",
-    chatgptBody: "Inicia sesión con ChatGPT Plus o Pro para usar el autocompletado dentro de los límites de tu suscripción. ChatGPT Free no es compatible.",
-    freeTitle: "Prueba Gemini u OpenRouter gratis",
-    freeBody: "Consigue una clave de API y elige un modelo disponible en el plan gratuito. La calidad de las sugerencias y el número de solicitudes son limitados.",
-    usageTitle: "Paga según el uso de la API",
-    usageBody: "Conéctate mediante OpenRouter o directamente a la API de OpenAI, Gemini o Claude. El precio depende del modelo y de cuánto lo uses.",
-    localTitle: "Conecta un modelo de IA local",
-    localBody: "Puedes conectar un servicio local con una API compatible con OpenAI, como Ollama. Aún no hemos probado los modelos locales.",
+    downloadIntro: "Al configurar Tsuzuki por primera vez, elige cómo conectar la IA para el autocompletado.",
+    chatgptTitle: "Ya tengo ChatGPT Plus o Pro",
+    chatgptBody: "Inicia sesión con ChatGPT para usar la cuota de tu plan. No necesitas una clave de API. ChatGPT Free no es compatible.",
+    freeTitle: "Quiero probarlo gratis",
+    freeBody: "Usa el nivel gratuito de Gemini u OpenRouter. Necesitas una clave de API. Los modelos disponibles y el número de solicitudes son limitados.",
+    usageTitle: "Ya sé qué servicio de IA quiero usar",
+    usageBody: "Conéctate con una clave de API de un servicio compatible, como OpenAI, Gemini, Claude u OpenRouter. El coste depende del servicio, el modelo y el uso.",
+    localTitle: "Quiero ejecutar la IA en mi ordenador",
+    localBody: "Puedes conectarte a un servicio local compatible con la API de OpenAI, como Ollama. Los modelos locales aún no se han probado.",
     noDeveloperData: "Los datos del autocompletado se envían al servicio de IA que elijas, no a los desarrolladores de Tsuzuki. Tsuzuki no guarda en tu dispositivo el texto alrededor del cursor ni las capturas de ventanas.",
     windowsRequirements: "Funciona en Windows 10 o posterior de 64 bits.",
     macRequirements: "Funciona en equipos Mac con chip de Apple y macOS 14 o posterior. Requiere permisos de administrador.",
@@ -417,9 +461,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki est open source. Des tiers indépendants peuvent consulter le ",
     sourceCodeInline: "code source public",
     sourceTransparencyAfter: " pour vérifier quelles données sont envoyées et quand.",
-    aiPriceNote: "Le coût d’utilisation de l’IA dépend du service choisi.",
-    connectionTitle: "Connexion à l’IA",
-    privacyTitle: "Confidentialité",
+    aiPriceNote: "L’application Tsuzuki est gratuite. Le coût d’utilisation de l’IA dépend du service choisi.",
+    demoCaption: "Faites une pause en tapant : l’IA propose une suite. Appuyez sur Tab pour insérer la suggestion.",
+    memoryDemoHelp: "Ajoutez des notes sur votre style, vos préférences et votre contexte à la mémoire IA pour obtenir des suggestions qui vous ressemblent.",
+    connectionTitle: "Choisissez l’IA qui vous convient",
+    privacyTitle: "Où va le texte que vous écrivez ?",
+    privacyDestinationTitle: "Destination des données",
+    privacyMaskingTitle: "Informations sensibles",
+    privacySourceTitle: "Code source public",
     sensitiveDataMasking: "Lorsque Tsuzuki détecte des informations sensibles sur votre appareil, il masque le texte ou noircit les zones concernées dans les images. Il peut ne pas tout détecter.",
     getTsuzuki: "Télécharger Tsuzuki",
     youtubeDemo: "Démo sur YouTube",
@@ -428,18 +477,18 @@ const copy = {
     feedback: "Signaler un problème ou donner votre avis",
     share: "Partager :",
     title: "La complétion de texte réinventée.",
-    lead: "Tsuzuki vous suggère la suite de votre texte dans vos applications, à partir de votre brouillon, du contexte à l’écran et de la mémoire d’IA que vous avez importée.",
+    lead: "L’IA vous suggère la suite de votre texte là où vous écrivez, sans changer d’application.",
     download: "Télécharger pour Windows",
     macDownload: "Télécharger pour Mac",
-    downloadIntro: "Lors de la première configuration, choisissez comment connecter l’IA qui vous aidera à compléter vos textes. Selon l’option choisie, des frais supplémentaires peuvent s’appliquer.",
-    chatgptTitle: "Utilisez votre abonnement ChatGPT Plus ou Pro",
-    chatgptBody: "Connectez-vous avec ChatGPT Plus ou Pro pour recevoir des suggestions dans les limites de votre abonnement. ChatGPT Free n’est pas pris en charge.",
-    freeTitle: "Essayez Gemini ou OpenRouter gratuitement",
-    freeBody: "Obtenez une clé d’API et choisissez un modèle disponible dans l’offre gratuite. La qualité des suggestions et le nombre de requêtes sont limités.",
-    usageTitle: "Payez selon votre utilisation de l’API",
-    usageBody: "Passez par OpenRouter ou connectez-vous directement à l’API d’OpenAI, de Gemini ou de Claude. Le coût dépend du modèle et de votre utilisation.",
-    localTitle: "Connectez un modèle d’IA local",
-    localBody: "Vous pouvez vous connecter à un service local doté d’une API compatible avec OpenAI, comme Ollama. Nous n’avons pas encore testé les modèles locaux.",
+    downloadIntro: "Lors de la première configuration de Tsuzuki, choisissez comment connecter l’IA qui complétera vos textes.",
+    chatgptTitle: "J’ai déjà un abonnement ChatGPT Plus ou Pro",
+    chatgptBody: "Connectez-vous avec ChatGPT pour utiliser le quota de votre abonnement. Aucune clé API n’est nécessaire. ChatGPT Free n’est pas pris en charge.",
+    freeTitle: "Je veux essayer gratuitement",
+    freeBody: "Utilisez l’offre gratuite de Gemini ou d’OpenRouter. Une clé API est nécessaire. Le choix des modèles et le nombre de requêtes sont limités.",
+    usageTitle: "J’ai déjà choisi mon service d’IA",
+    usageBody: "Connectez-vous avec la clé API d’un service compatible, comme OpenAI, Gemini, Claude ou OpenRouter. Le coût dépend du service, du modèle et de votre utilisation.",
+    localTitle: "Je veux faire tourner l’IA sur mon ordinateur",
+    localBody: "Vous pouvez connecter un service local compatible avec l’API d’OpenAI, comme Ollama. Les modèles locaux n’ont pas encore été testés.",
     noDeveloperData: "Les données utilisées pour la complétion sont envoyées au service d’IA de votre choix, pas aux développeurs de Tsuzuki. Tsuzuki n’enregistre pas sur votre appareil le texte autour du curseur ni les captures de fenêtres.",
     windowsRequirements: "Fonctionne sous Windows 10 ou version ultérieure, 64 bits.",
     macRequirements: "Fonctionne sur les Mac avec puce Apple et macOS 14 ou version ultérieure. Nécessite des droits d’administrateur.",
@@ -448,9 +497,14 @@ const copy = {
     sourceTransparencyBefore: "Tsuzuki ist Open Source. Unabhängige Dritte können im ",
     sourceCodeInline: "öffentlichen Quellcode",
     sourceTransparencyAfter: " nachprüfen, welche Daten wann gesendet werden.",
-    aiPriceNote: "Die KI-Nutzungskosten hängen vom gewählten Dienst ab.",
-    connectionTitle: "KI verbinden",
-    privacyTitle: "Datenschutz",
+    aiPriceNote: "Die Tsuzuki-App ist kostenlos. Die Kosten für die KI-Nutzung hängen vom gewählten Dienst ab.",
+    demoCaption: "Wenn Sie beim Tippen kurz innehalten, schlägt die KI eine Fortsetzung vor. Mit der Tabulatortaste fügen Sie den Vorschlag ein.",
+    memoryDemoHelp: "Hinterlegen Sie im KI-Gedächtnis Notizen zu Ihrem Schreibstil, Ihren Vorlieben und Ihrem Hintergrund. So passen die Vorschläge besser zu Ihnen.",
+    connectionTitle: "Wählen Sie die KI, die zu Ihnen passt",
+    privacyTitle: "Wohin gelangt Ihr Text?",
+    privacyDestinationTitle: "Empfänger der Daten",
+    privacyMaskingTitle: "Sensible Informationen",
+    privacySourceTitle: "Offener Quellcode",
     sensitiveDataMasking: "Wenn Tsuzuki auf Ihrem Gerät sensible Informationen erkennt, maskiert es diese im Text oder schwärzt die betroffenen Bildbereiche. Dabei kann es sensible Angaben übersehen.",
     getTsuzuki: "Tsuzuki herunterladen",
     youtubeDemo: "Demo auf YouTube",
@@ -459,18 +513,18 @@ const copy = {
     feedback: "Problem melden oder Feedback senden",
     share: "Teilen:",
     title: "Textvervollständigung neu gedacht.",
-    lead: "Tsuzuki schlägt in Ihren Apps vor, wie Ihr Text weitergeht – auf Basis Ihres Entwurfs, des Bildschirmkontexts und Ihres importierten KI-Gedächtnisses.",
+    lead: "Die KI schlägt Ihnen direkt beim Schreiben eine Fortsetzung vor, ohne dass Sie die App wechseln müssen.",
     download: "Für Windows herunterladen",
     macDownload: "Für Mac herunterladen",
-    downloadIntro: "Wählen Sie bei der Einrichtung, wie Sie den KI-Dienst für die Textvervollständigung verbinden möchten. Je nach gewählter Option können zusätzliche Kosten anfallen.",
-    chatgptTitle: "ChatGPT Plus oder Pro nutzen",
-    chatgptBody: "Melden Sie sich mit ChatGPT Plus oder Pro an. Die Textvervollständigung nutzt das Kontingent Ihres Abos. ChatGPT Free wird nicht unterstützt.",
-    freeTitle: "Gemini oder OpenRouter kostenlos ausprobieren",
-    freeBody: "Erstellen Sie einen API-Schlüssel und wählen Sie ein Modell, das im kostenlosen Kontingent verfügbar ist. Die Qualität der Vorschläge und die Anzahl der Anfragen sind begrenzt.",
-    usageTitle: "API-Nutzung nach Verbrauch bezahlen",
-    usageBody: "Nutzen Sie OpenRouter oder verbinden Sie Tsuzuki direkt mit der API von OpenAI, Gemini oder Claude. Die Kosten hängen vom Modell und von der Nutzung ab.",
-    localTitle: "Ein lokales KI-Modell verbinden",
-    localBody: "Sie können auch einen lokalen Dienst mit OpenAI-kompatibler API verbinden, etwa Ollama. Lokale Modelle haben wir noch nicht getestet.",
+    downloadIntro: "Wählen Sie bei der ersten Einrichtung von Tsuzuki, wie Sie die KI für die Textvervollständigung verbinden möchten.",
+    chatgptTitle: "Ich habe bereits ChatGPT Plus oder Pro",
+    chatgptBody: "Melden Sie sich mit ChatGPT an und nutzen Sie das Kontingent Ihres Tarifs. Ein API-Schlüssel ist nicht nötig. ChatGPT Free wird nicht unterstützt.",
+    freeTitle: "Ich möchte es kostenlos ausprobieren",
+    freeBody: "Nutzen Sie das kostenlose Kontingent von Gemini oder OpenRouter. Sie brauchen einen API-Schlüssel. Modellauswahl und Anzahl der Anfragen sind begrenzt.",
+    usageTitle: "Ich weiß schon, welchen KI-Dienst ich nutzen möchte",
+    usageBody: "Verbinden Sie einen unterstützten Dienst wie OpenAI, Gemini, Claude oder OpenRouter mit Ihrem API-Schlüssel. Die Kosten hängen von Dienst, Modell und Nutzung ab.",
+    localTitle: "Ich möchte KI auf meinem Computer ausführen",
+    localBody: "Sie können einen lokalen Dienst mit OpenAI-kompatibler API anbinden, etwa Ollama. Lokale Modelle wurden noch nicht getestet.",
     noDeveloperData: "Die Daten für die Textvervollständigung werden an den von Ihnen gewählten KI-Dienst gesendet, nicht an die Entwickler von Tsuzuki. Tsuzuki speichert weder den Text rund um den Cursor noch Fensteraufnahmen auf Ihrem Gerät.",
     windowsRequirements: "Läuft unter Windows 10 oder neuer (64 Bit).",
     macRequirements: "Läuft auf Macs mit Apple Chip und macOS 14 oder neuer. Erfordert Administratorrechte.",
@@ -661,7 +715,6 @@ if (analyticsEnabled) {
   let fullDraft, graphemes, typingStart, typed, remaining, tickMs;
   const write = (selector, value) => { el.querySelector(selector).textContent = value; };
   el.setAttribute("aria-label", figureLabel);
-  write(".ad-label", figureLabel);
   function drawDraft(draft) {
     // Keep the dots with the end of the draft, rather than on a line by themselves.
     const tail = /^(ja|zh)/.test(locale)
