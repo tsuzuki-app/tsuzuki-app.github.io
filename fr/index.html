@@ -111,8 +111,10 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 .ad-feedback{display:flex;align-items:center;justify-content:space-between;gap:3px 12px;flex-wrap:wrap;margin-top:12px;min-height:1.6em}
 .ad-status{display:block;font-size:.875rem;color:#485977}
 .autodemo[data-phase=inserted] .ad-status{visibility:hidden;max-width:1px;overflow:hidden;white-space:nowrap}
-.ad-tab-hint{display:inline-flex;align-items:center;gap:4px;margin-inline-start:auto;color:#485977;font-size:.75rem;white-space:nowrap}
+.ad-shortcuts{display:flex;flex:0 0 auto;max-width:100%;align-items:center;justify-content:flex-end;flex-wrap:wrap;column-gap:clamp(6px,2vw,12px);row-gap:3px;margin-inline-start:auto}
+.ad-tab-hint{display:inline-flex;align-items:center;gap:4px;color:#485977;font-size:.75rem;white-space:nowrap}
 .ad-tab-hint kbd{font:inherit;font-weight:650;line-height:1.3;background:#f4f6fa;border:1px solid #cbd6e6;border-bottom-width:2px;border-radius:4px;padding:1px 5px}
+@media(max-width:350px){.ad-shortcuts{column-gap:5px}.ad-tab-hint{font-size:.7rem}.ad-tab-hint kbd{padding-inline:3px}}
 .ad-case-caption{margin:.7em 0 0;color:#354760;font-size:.875rem;line-height:1.45}
 .ad-sr,.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:420px){.ad-controls{gap:4px}.ad-controls button{padding-inline:9px}.ad-paper{min-height:185px}}
@@ -237,13 +239,13 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <div class="ad-bar"><svg class="ad-app-icon ad-icon-mail" viewBox="0 0 24 24" fill="none"><path d="M3 19V6l9 7 9-7v13" stroke="#d93025" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 13v6" stroke="#4285f4" stroke-width="3" stroke-linecap="round"/><path d="M21 13v6" stroke="#188038" stroke-width="3" stroke-linecap="round"/></svg><svg class="ad-app-icon ad-icon-chat" viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round"><path d="M3 15h6M9 19v2" stroke="#e75384"/><path d="M9 3v6M3 9h2" stroke="#48c9ed"/><path d="M15 3v2m0 4h6" stroke="#42d8aa"/><path d="M15 15v6m4-6h2" stroke="#ffc24c"/></svg><span class="ad-logo-notion">N</span><span class="ad-app-name"></span><span class="ad-channel"># demo</span></div>
 <div class="ad-paper">
 <div class="ad-source" hidden><h3 class="ad-source-subject"></h3><div class="ad-message"><div class="ad-avatar"></div><div><div class="ad-message-meta"><strong class="ad-sender"></strong><span class="ad-address"></span><span class="ad-clock"></span></div><p class="ad-source-text"></p></div></div></div>
-<div class="ad-compose"><strong class="ad-subject"></strong><p class="ad-line"><span class="ad-draft"></span><span class="ad-anchor"><span class="ad-tail"></span><span class="ad-caret"></span><span class="ad-dots"><i></i><i></i><i></i></span></span><span class="ad-candidate"></span></p><div class="ad-prompt-tools"><span>+</span><span>↑</span></div><div class="ad-feedback"><span class="ad-status"></span><span class="ad-tab-hint"><kbd>Tab</kbd><span data-copy="demoTabInsert">pour insérer</span></span></div></div>
+<div class="ad-compose"><strong class="ad-subject"></strong><p class="ad-line"><span class="ad-draft"></span><span class="ad-anchor"><span class="ad-tail"></span><span class="ad-caret"></span><span class="ad-dots"><i></i><i></i><i></i></span></span><span class="ad-candidate"></span></p><div class="ad-prompt-tools"><span>+</span><span>↑</span></div><div class="ad-feedback"><span class="ad-status"></span><span class="ad-shortcuts" aria-hidden="true"><span class="ad-tab-hint"><kbd>Tab</kbd><span data-copy="demoTabInsert">pour insérer</span></span><span class="ad-tab-hint"><kbd>Esc</kbd><span data-copy="demoEscCancel">pour ignorer</span></span></span></div></div>
 </div></div>
 <p class="ad-case-caption" data-copy="demoEmailContext">À partir d’une image de la fenêtre dans laquelle vous écrivez, Tsuzuki suggère une réponse qui tient compte de l’horaire proposé et de la réunion de 30 minutes en ligne.</p>
 <div class="ad-controls">
 <button type="button" data-case="0" aria-pressed="true">Email</button><button type="button" data-case="1" aria-pressed="false">Chat</button><button type="button" data-case="2" aria-pressed="false">Notes</button><button type="button" data-case="3" aria-pressed="false">Prompt</button><button type="button" data-pause>Pause</button>
 </div>
-<p class="visually-hidden" id="demo-tab-instruction"><kbd>Tab</kbd> <span data-copy="demoTabInsert">pour insérer</span></p><p class="ad-sr" aria-live="polite"></p>
+<p class="visually-hidden" id="demo-tab-instruction"><kbd>Tab</kbd> <span data-copy="demoTabInsert">pour insérer</span>; <kbd>Esc</kbd> <span data-copy="demoEscCancel">pour ignorer</span></p><p class="ad-sr" aria-live="polite"></p>
 </section>
 </section>
 <div class="setup-guide" id="setup-guide">
@@ -262,7 +264,7 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <div class="privacy-card"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 7H3m0 0 4-4M3 7l4 4M3 17h18m0 0-4-4m4 4-4 4"/></svg><h3 data-copy="privacyDestinationTitle">Destination des données</h3>
 <p data-copy="noDeveloperData">Le texte autour du curseur, les captures de la fenêtre dans laquelle vous écrivez et la mémoire que vous avez ajoutée sont envoyés au service d’IA de votre choix, pas aux développeurs de Tsuzuki.</p></div>
 <div class="privacy-card"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-3.5 7-9.5V6l-7-4-7 4v6.5c0 6 7 9.5 7 9.5Z"/><path d="m9.5 12 1.8 1.8 3.4-4"/></svg><h3 data-copy="privacyMaskingTitle">Masquage sur l’appareil</h3>
-<p><span data-copy="sensitiveDataMaskingBefore">Lorsque Tsuzuki détecte des informations sensibles sur votre appareil, il </span><a href="#faq-sensitive-information" data-copy="sensitiveFaqLink">masque le texte ou noircit les zones concernées dans les images</a><span data-copy="sensitiveDataMaskingAfter">. Il peut ne pas tout détecter.</span></p></div>
+<p><a href="#faq-sensitive-information" data-copy="sensitiveFaqLink">Lorsque Tsuzuki détecte des informations sensibles sur votre appareil</a><span data-copy="sensitiveDataMaskingAfter">, il bloque l’envoi, masque les informations dans le texte ou noircit les zones concernées de l’image. Il peut ne pas tout détecter.</span></p></div>
 <div class="privacy-card privacy-source"><svg class="privacy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-10-4 12"/></svg><h3 data-copy="privacySourceTitle">Transparence du code ouvert</h3>
 <p><span data-copy="sourceTransparencyBefore">Tsuzuki est open source. Des tiers indépendants peuvent consulter le </span><a href="https://github.com/tsuzuki-app/tsuzuki" data-copy="sourceCodeInline">code source public</a><span data-copy="sourceTransparencyAfter"> pour vérifier quelles données sont envoyées et quand.</span></p></div>
 </div>
@@ -270,25 +272,29 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 <section class="site-faq" aria-labelledby="faq-title">
 <h2 id="faq-title" data-copy="faqTitle">Questions fréquentes</h2>
 <details><summary data-copy="faqApps">Dans quelles applications Tsuzuki fonctionne-t-il ?</summary>
-<div class="faq-answer"><dl class="faq-app-examples"><dt data-copy="faqAppsWebTitle">Sites web (Chrome et Edge sous Windows ; Chrome et Safari sur Mac)</dt><dd data-copy="faqAppsWeb">Gmail, ChatGPT, Gemini, Claude, Notion, Slack et Discord. Google Docs est pour l’instant hors du périmètre des tests.</dd>
-<dt data-copy="faqAppsThirdTitle">Applications de bureau tierces pour Windows et Mac</dt><dd data-copy="faqAppsThird">Notion, Slack et Discord.</dd>
-<dt data-copy="faqAppsWindowsTitle">Applications Microsoft pour Windows</dt><dd data-copy="faqAppsWindows">Outlook, Word, PowerPoint, Bloc-notes et Microsoft Teams.</dd>
-<dt data-copy="faqAppsMacTitle">Applications Apple pour Mac</dt><dd data-copy="faqAppsMac">Mail, Pages, Keynote, TextEdit et Notes.</dd></dl>
-<p data-copy="faqAppsCaveat">Certains champs de texte peuvent ne pas afficher de suggestions.</p></div></details>
+<div class="faq-answer"><dl class="faq-app-examples"><dt data-copy="faqAppsWebTitle">Sites web (Chrome et Edge sous Windows ; Chrome et Safari sur Mac)</dt><dd><span data-copy="faqAppsWeb">Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word et Teams (version personnelle). </span><a href="https://github.com/tsuzuki-app/tsuzuki/issues/9" data-copy="faqGoogleDocsLink">Google Docs</a><span data-copy="faqGoogleDocsStatus"> est pour l’instant hors du périmètre des tests.</span></dd>
+<dt data-copy="faqAppsThirdTitle">Applications de bureau tierces pour Windows et Mac</dt><dd data-copy="faqAppsThird">Notion, Slack, Discord et Obsidian.</dd>
+<dt data-copy="faqAppsWindowsTitle">Applications Microsoft pour Windows</dt><dd data-copy="faqAppsWindows">Outlook, Word, PowerPoint, OneNote, Bloc-notes, Microsoft Teams, Pense-bêtes, Microsoft To Do et Paint.</dd>
+<dt data-copy="faqAppsMacTitle">Applications Apple pour Mac</dt><dd data-copy="faqAppsMac">Mail, Pages, Keynote, TextEdit, Notes, Rappels, Aide-mémoire et Calendrier.</dd></dl>
+<p data-copy="faqAppsCaveat">Certains champs de texte peuvent ne pas afficher de suggestions.</p>
+<p data-copy="faqAppsExcluded">Tsuzuki ne propose pas de complétion dans les éditeurs de code, les terminaux ni les fenêtres de bureau à distance ou de machines virtuelles.</p></div></details>
 <details id="faq-ai-memory"><summary data-copy="faqMemory">Puis-je adapter les suggestions à mon style d’écriture et à mes préférences ?</summary>
 <div class="faq-answer">
 <p data-copy="faqMemoryDefinition">Oui. Ajoutez quelques informations sur vous et vos préférences d’écriture à la mémoire IA pour que Tsuzuki adapte ses suggestions à votre style. C’est facultatif.</p>
 <ol><li data-copy="faqMemoryAsk">Copiez la consigne d’importation depuis les réglages de la mémoire IA de Tsuzuki et collez-la dans l’assistant IA que vous utilisez habituellement.</li>
 <li data-copy="faqMemoryPaste">Relisez la réponse, puis collez-la dans la mémoire IA de Tsuzuki. Vous n’avez pas à la rédiger de zéro.</li></ol>
 </div></details>
+<details id="faq-window-image"><summary data-copy="faqWindowImage">Pourquoi Tsuzuki envoie-t-il une image de la fenêtre à l’IA ?</summary>
+<div class="faq-answer"><p data-copy="faqWindowImageAnswer">Pour que l’IA puisse tenir compte d’informations qui ne figurent pas dans votre brouillon. Par exemple, quand vous répondez à un e-mail, elle peut s’appuyer sur les horaires proposés ou un détail comme « 30 minutes en ligne » dans le message d’origine. Tsuzuki envoie au service d’IA que vous avez choisi une image de la fenêtre où vous écrivez, pas de tout l’écran.</p></div></details>
 <details id="faq-sensitive-information"><summary data-copy="faqSensitive">Comment Tsuzuki traite-t-il les informations sensibles ?</summary>
 <div class="faq-answer">
+<p data-copy="faqSensitiveDetection">Sur votre appareil, Tsuzuki vérifie dans quelle application et quel type de champ vous écrivez, et recherche dans le texte des formats caractéristiques de données sensibles. Il utilise aussi la reconnaissance de caractères (OCR) sur l’appareil pour examiner le texte dans les images de fenêtres.</p>
 <ul><li><strong data-copy="faqSensitiveSkipTitle">Non envoyé :</strong> <span data-copy="faqSensitiveSkip">Tsuzuki n’envoie aucune requête de complétion dans un champ de mot de passe ou dans la barre d’adresse du navigateur, ni lorsqu’il détecte un gestionnaire de mots de passe ou la navigation privée. Dans les navigateurs pris en charge, l’image est recadrée sur la page où vous écrivez, sans la barre d’adresse ni les titres des autres onglets.</span></li>
-<li><strong data-copy="faqSensitiveMaskTitle">Masqué avant l’envoi :</strong> <span data-copy="faqSensitiveMask">Sur votre appareil, Tsuzuki masque les adresses e-mail, numéros de téléphone, numéros de carte et clés API qu’il détecte dans le texte, ou noircit la zone correspondante sur l’image de la fenêtre.</span></li></ul>
+<li><strong data-copy="faqSensitiveMaskTitle">Masqué avant l’envoi :</strong> <span data-copy="faqSensitiveMask">Tsuzuki masque les adresses e-mail, les numéros de téléphone, les numéros de carte et les clés API dans le texte et noircit les zones correspondantes dans les images de fenêtres.</span></li></ul>
 <p data-copy="faqSensitiveCaveat">Le filtre peut manquer certaines informations sensibles. Mettez les suggestions en pause quand vous manipulez des données confidentielles.</p>
 </div></details>
-<details><summary data-copy="faqSkip">Puis-je ignorer une suggestion ?</summary>
-<div class="faq-answer"><p data-copy="faqSkipAnswer">Oui. Continuez à écrire ou appuyez sur Échap pour la fermer. Appuyez sur Tab uniquement si vous souhaitez l’insérer.</p></div></details>
+<details id="faq-name"><summary data-copy="faqName">D’où vient le nom Tsuzuki ?</summary>
+<div class="faq-answer"><p data-copy="faqNameAnswer">Tsuzuki vient de 続き, le mot japonais pour « suite ». Le nom évoque la fonction de l’application : suggérer la suite de votre texte.</p></div></details>
 
 </section>
 <section class="end-download" id="download" aria-labelledby="end-download-title">
@@ -308,28 +314,34 @@ html[lang="ko"] body{font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo"
 const copy = {
   ja: {
     faqTitle: "よくある質問",
+    faqWindowImage: "なぜウィンドウ画像をAIに送るのですか？",
+    faqWindowImageAnswer: "書きかけの文章だけでは分からない情報も、補完に使うためです。たとえばメールの返信では、画面に表示されている相手のメールから、候補の日時や「オンラインで30分」といった条件を読み取り、返信の続きを提案できます。そのため、画面全体ではなく、入力中のウィンドウの画像を、選んだAIサービスに送ります。",
     faqSensitive: "機密情報はどう扱われますか？",
+    faqSensitiveDetection: "Tsuzukiは端末上で、入力先のアプリや入力欄の種類を確認し、テキストから機密情報のパターンを探します。ウィンドウ画像の中の文字も、端末上で文字認識（OCR）して調べます。",
     faqSensitiveSkipTitle: "送らない：",
     faqSensitiveSkip: "パスワード欄やブラウザのアドレスバーでは、補完リクエストを送りません。パスワード管理アプリやシークレットモードを検出した場合も同様です。対応ブラウザでは、画像を入力中のページ部分だけに切り抜くため、アドレスバーや他のタブのタイトルは写りません。",
     faqSensitiveMaskTitle: "隠して送る：",
-    faqSensitiveMask: "端末上で検出したメールアドレス、電話番号、カード番号、APIキーは、文章では伏せ字にし、ウィンドウ画像では該当箇所を黒塗りします。",
+    faqSensitiveMask: "メールアドレス、電話番号、カード番号、APIキーは、文章では伏せ字にし、ウィンドウ画像では該当箇所を黒塗りします。",
     faqSensitiveCaveat: "検出には限界があります。機密情報を扱うときは補完を一時停止してください。",
     faqMemory: "自分の文体や好みに合わせられますか？",
     faqMemoryDefinition: "はい。プロフィールや文体の好みを「AIメモリ」に入れると、あなたらしい続きを提案します。登録は任意です。",
     faqMemoryAsk: "Tsuzukiの「AIメモリ」から取り込み用のプロンプトをコピーし、普段使っているAIに貼り付けます。",
     faqMemoryPaste: "返ってきた文章を確認し、Tsuzukiの「AIメモリ」に貼り付けます。一から書く必要はありません。",
-    faqSkip: "補完候補を使わずに書き続けられますか？",
-    faqSkipAnswer: "はい。そのまま入力を続けるか、Escキーで候補を閉じられます。候補を挿入したいときだけTabキーを押します。",
+    faqName: "Tsuzukiの名前の由来は？",
+    faqNameAnswer: "「Tsuzuki」は、日本語の「続き」をヘボン式ローマ字で表記した名前です。書きかけの文章の続きを提案する機能にちなんでいます。",
     faqApps: "どのアプリで使えますか？",
     faqAppsWebTitle: "Webサイト（WindowsのChrome・Edge、MacのChrome・Safari）",
-    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack、Discord。Googleドキュメントは現在対象外です。",
+    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack、Discord、Outlook.com、GitHub、Word、Teams（個人向け）。",
+    faqGoogleDocsLink: "Googleドキュメント",
+    faqGoogleDocsStatus: "は現在対象外です。",
     faqAppsThirdTitle: "サードパーティ製Windows・Macアプリ",
-    faqAppsThird: "Notion、Slack、Discordのデスクトップ版。",
+    faqAppsThird: "Notion、Slack、Discord、Obsidianのデスクトップ版。",
     faqAppsWindowsTitle: "Microsoft製Windowsアプリ",
-    faqAppsWindows: "Outlook、Word、PowerPoint、メモ帳、Microsoft Teams。",
+    faqAppsWindows: "Outlook、Word、PowerPoint、OneNote、メモ帳、Microsoft Teams、付箋、Microsoft To Do、ペイント。",
     faqAppsMacTitle: "Apple製Macアプリ",
-    faqAppsMac: "メール、Pages、Keynote、テキストエディット、メモ。",
+    faqAppsMac: "メール、Pages、Keynote、テキストエディット、メモ、リマインダー、スティッキーズ、カレンダー。",
     faqAppsCaveat: "同じアプリでも、入力欄によっては補完が出ないことがあります。",
+    faqAppsExcluded: "コードエディタ、ターミナル、リモートデスクトップや仮想マシンのウィンドウは、補完の対象外です。",
     demoMemoryIntro: "書き手の文体や好みに合わせた補完例です。",
     demoMemoryLink: "設定方法を見る",
     sourceTransparencyBefore: "Tsuzukiはオープンソースです。どの情報をいつ送るのか、開発元とは独立した第三者が",
@@ -337,6 +349,7 @@ const copy = {
     sourceTransparencyAfter: "で検証できます。",
     aiPriceNote: "Tsuzuki本体は無料です。AIの利用料は、選んだサービスによって異なります。",
     demoTabInsert: "で挿入",
+    demoEscCancel: "で閉じる",
     mobileDownloadNotice: "TsuzukiはWindows・Mac向けです。スマートフォンでは使えません。",
     demoEmailContext: "入力中のウィンドウ画像をもとに、相手のメールにある候補日時や「オンラインで30分」という条件を踏まえて、返信の続きを提案します。",
     demoChatContext: "入力中のウィンドウ画像をもとに、会場のWi-Fiが不安定そうだという話を踏まえて、オフラインでも見られる録画を共有する返信を提案します。",
@@ -347,9 +360,8 @@ const copy = {
     privacyDestinationTitle: "データの送信先",
     privacyMaskingTitle: "端末でのマスキング",
     privacySourceTitle: "オープンソースと透明性",
-    sensitiveDataMaskingBefore: "機密情報を端末上で検出すると、",
-    sensitiveFaqLink: "伏字や黒塗りで隠します",
-    sensitiveDataMaskingAfter: "。必ず機密情報を保護できるとは限りません。",
+    sensitiveFaqLink: "機密情報を端末上で検出",
+    sensitiveDataMaskingAfter: "すると、送信を中止したり伏せ字や黒塗りで隠します。必ず機密情報を保護できるとは限りません。",
     getTsuzuki: "ダウンロード",
     youtubeDemo: "実機デモ（YouTube）",
     analytics: "アクセス解析",
@@ -373,28 +385,34 @@ const copy = {
   },
   en: {
     faqTitle: "Frequently asked questions",
+    faqWindowImage: "Why does Tsuzuki send an image of my window to the AI?",
+    faqWindowImageAnswer: "It gives the AI context that isn’t in your draft. For example, when you reply to an email, the AI can use details from the original message, such as proposed times or “30 minutes online,” to suggest what to write next. Tsuzuki sends an image of the window you’re typing in, not your entire screen, to the AI service you chose.",
     faqSensitive: "How does Tsuzuki handle sensitive information?",
+    faqSensitiveDetection: "On your device, Tsuzuki checks which app and field you’re typing in and looks for patterns that match sensitive information in text. It also uses on-device text recognition (OCR) to check text in window images.",
     faqSensitiveSkipTitle: "Not sent:",
     faqSensitiveSkip: "Tsuzuki sends no autocomplete request in password fields or browser address bars, or when it detects a password manager or private browsing. In supported browsers, images are cropped to the page you’re typing in, excluding the address bar and other tab titles.",
     faqSensitiveMaskTitle: "Masked before sending:",
-    faqSensitiveMask: "On your device, Tsuzuki redacts detected email addresses, phone numbers, card numbers, and API keys in text or blacks them out in window images.",
+    faqSensitiveMask: "Tsuzuki masks email addresses, phone numbers, card numbers, and API keys in text and blacks out the corresponding areas in window images.",
     faqSensitiveCaveat: "The filter can miss sensitive information. Pause suggestions when working with confidential material.",
     faqMemory: "Can I tailor suggestions to my writing style and preferences?",
     faqMemoryDefinition: "Yes. Add a little about yourself and how you like to write to AI memory, and Tsuzuki will use it to tailor its suggestions. This is optional.",
     faqMemoryAsk: "Copy the import prompt from Tsuzuki’s AI memory settings and paste it into an AI assistant you already use.",
     faqMemoryPaste: "Review the reply and paste it into Tsuzuki’s AI memory. You don’t have to start from scratch.",
-    faqSkip: "Can I skip a suggestion?",
-    faqSkipAnswer: "Yes. Keep typing to ignore it, or press Esc to dismiss it. Press Tab only when you want to insert it.",
+    faqName: "Where does the name Tsuzuki come from?",
+    faqNameAnswer: "Tsuzuki comes from the Japanese word 続き, meaning “continuation.” It’s named for what the app does: suggest what to write next.",
     faqApps: "Which apps does Tsuzuki work with?",
     faqAppsWebTitle: "Websites (Chrome and Edge on Windows; Chrome and Safari on Mac)",
-    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, and Discord. Google Docs is currently out of scope.",
+    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word, and Teams (personal). ",
+    faqGoogleDocsLink: "Google Docs",
+    faqGoogleDocsStatus: " is currently out of scope.",
     faqAppsThirdTitle: "Third-party desktop apps for Windows and Mac",
-    faqAppsThird: "Notion, Slack, and Discord.",
+    faqAppsThird: "Notion, Slack, Discord, and Obsidian.",
     faqAppsWindowsTitle: "Microsoft apps for Windows",
-    faqAppsWindows: "Outlook, Word, PowerPoint, Notepad, and Microsoft Teams.",
+    faqAppsWindows: "Outlook, Word, PowerPoint, OneNote, Notepad, Microsoft Teams, Sticky Notes, Microsoft To Do, and Paint.",
     faqAppsMacTitle: "Apple apps for Mac",
-    faqAppsMac: "Mail, Pages, Keynote, TextEdit, and Notes.",
+    faqAppsMac: "Mail, Pages, Keynote, TextEdit, Notes, Reminders, Stickies, and Calendar.",
     faqAppsCaveat: "Suggestions may not appear in every text field.",
+    faqAppsExcluded: "Tsuzuki doesn’t offer suggestions in code editors, terminals, or remote desktop or virtual machine windows.",
     demoMemoryIntro: "An example of autocomplete tailored to the writer’s style and preferences.",
     demoMemoryLink: "See how to set it up",
     sourceTransparencyBefore: "Tsuzuki is open source. Independent reviewers can inspect the ",
@@ -402,6 +420,7 @@ const copy = {
     sourceTransparencyAfter: " to verify what data is sent and when.",
     aiPriceNote: "Tsuzuki is free. AI usage costs depend on the service you choose.",
     demoTabInsert: "to insert",
+    demoEscCancel: "to cancel",
     mobileDownloadNotice: "Tsuzuki is for Windows and Mac. It doesn’t run on smartphones.",
     demoEmailContext: "Using an image of the window you’re typing in, Tsuzuki suggests a reply that takes into account the proposed time and the 30-minute online meeting.",
     demoChatContext: "Using an image of the window you’re typing in, Tsuzuki picks up on the unreliable Wi-Fi and suggests sharing a recording that can be played offline.",
@@ -412,9 +431,8 @@ const copy = {
     privacyDestinationTitle: "Where data goes",
     privacyMaskingTitle: "On-device masking",
     privacySourceTitle: "Open-source transparency",
-    sensitiveDataMaskingBefore: "When Tsuzuki detects sensitive information on your device, it ",
-    sensitiveFaqLink: "masks it in text or blacks it out in images",
-    sensitiveDataMaskingAfter: ". It may not catch everything.",
+    sensitiveFaqLink: "When Tsuzuki detects sensitive information on your device",
+    sensitiveDataMaskingAfter: ", it stops the request or masks the information in text or blacks it out in images. It may not catch everything.",
     getTsuzuki: "Download Tsuzuki",
     youtubeDemo: "Product demo (YouTube)",
     analytics: "Analytics",
@@ -438,28 +456,34 @@ const copy = {
   },
   "zh-Hans": {
     faqTitle: "常见问题",
+    faqWindowImage: "为什么要把窗口图像发送给 AI？",
+    faqWindowImageAnswer: "这样，AI 就能利用草稿之外的信息来补全内容。例如，回复邮件时，AI 可以参考窗口中显示的原邮件里的建议时间或“线上聊 30 分钟”等细节。Tsuzuki 发送给你所选 AI 服务的是你正在输入的窗口的图像，而不是整个屏幕。",
     faqSensitive: "Tsuzuki 如何处理敏感信息？",
+    faqSensitiveDetection: "Tsuzuki 在你的设备上检查正在输入的应用和输入框类型，并在文字中查找符合敏感信息特征的内容。它也会在设备上识别并检查窗口图像中的文字（OCR）。",
     faqSensitiveSkipTitle: "不发送：",
     faqSensitiveSkip: "在密码输入框、浏览器地址栏中，或检测到密码管理器或无痕模式时，Tsuzuki 不会发送补全请求。在受支持的浏览器中，图像只截取正在输入的网页区域，不包含地址栏或其他标签页的标题。",
     faqSensitiveMaskTitle: "遮盖后发送：",
-    faqSensitiveMask: "Tsuzuki 会在设备上遮盖检测到的 电子邮箱地址、电话号码、银行卡号和 API 密钥：遮盖文字中的内容，或将窗口图像中的相应区域涂黑。",
+    faqSensitiveMask: "电子邮箱地址、电话号码、银行卡号和 API 密钥会在文字中被遮盖，窗口图像中的对应区域会被涂黑。",
     faqSensitiveCaveat: "过滤可能有遗漏。处理机密内容时，请暂停补全。",
     faqMemory: "建议能贴合我的写作风格和偏好吗？",
     faqMemoryDefinition: "可以。把你的背景和写作偏好添加到「AI 记忆」，Tsuzuki 就能给出更贴合你风格的建议。是否添加由你决定。",
     faqMemoryAsk: "从 Tsuzuki 的「AI 记忆」设置中复制导入提示词，粘贴到你平时使用的 AI 助手中。",
     faqMemoryPaste: "检查 AI 的回复，再粘贴到 Tsuzuki 的「AI 记忆」中。无需从头写起。",
-    faqSkip: "我可以不采用建议，继续输入吗？",
-    faqSkipAnswer: "可以。直接继续输入，或按 Esc 关闭建议。想插入建议时再按 Tab。",
+    faqName: "Tsuzuki 这个名字从何而来？",
+    faqNameAnswer: "Tsuzuki 这个名字来自日语「続き」，意思是“后续”或“接下来的内容”。这也正是应用的功能：为正在写的文字建议接下来的内容。",
     faqApps: "Tsuzuki 可以在哪些应用中使用？",
     faqAppsWebTitle: "网站（Windows 上的 Chrome 和 Edge，Mac 上的 Chrome 和 Safari）",
-    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack 和 Discord。Google 文档目前不在测试范围内。",
+    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack、Discord、Outlook.com、GitHub、Word 和 Teams（个人版）。",
+    faqGoogleDocsLink: "Google 文档",
+    faqGoogleDocsStatus: "目前不在测试范围内。",
     faqAppsThirdTitle: "Windows 和 Mac 第三方桌面应用",
-    faqAppsThird: "Notion、Slack 和 Discord。",
+    faqAppsThird: "Notion、Slack、Discord 和 Obsidian。",
     faqAppsWindowsTitle: "Microsoft 的 Windows 应用",
-    faqAppsWindows: "Outlook、Word、PowerPoint、记事本和 Microsoft Teams。",
+    faqAppsWindows: "Outlook、Word、PowerPoint、OneNote、记事本、Microsoft Teams、便笺、Microsoft To Do 和画图。",
     faqAppsMacTitle: "Apple 的 Mac 应用",
-    faqAppsMac: "邮件、Pages、Keynote、文本编辑和备忘录。",
+    faqAppsMac: "邮件、Pages、Keynote、文本编辑、备忘录、提醒事项、便笺和日历。",
     faqAppsCaveat: "同一应用中的部分输入框可能不显示补全建议。",
+    faqAppsExcluded: "代码编辑器、终端、远程桌面和虚拟机窗口不提供补全。",
     demoMemoryIntro: "这是根据写作者的文风和偏好生成的补全示例。",
     demoMemoryLink: "查看设置方法",
     sourceTransparencyBefore: "Tsuzuki 是开源软件。独立第三方可以通过查阅",
@@ -467,6 +491,7 @@ const copy = {
     sourceTransparencyAfter: "，核实它会在何时发送哪些数据。",
     aiPriceNote: "Tsuzuki 应用本身免费。AI 使用费用因您选择的服务而异。",
     demoTabInsert: "键插入",
+    demoEscCancel: "键取消",
     mobileDownloadNotice: "Tsuzuki 适用于 Windows 和 Mac，无法在手机上使用。",
     demoEmailContext: "Tsuzuki 根据当前输入窗口的图像，参考原邮件中提出的时间和线上会议为时 30 分钟的安排，给出回复建议。",
     demoChatContext: "Tsuzuki 根据当前输入窗口的图像，注意到现场 Wi-Fi 可能不稳定，便建议分享可离线播放的录像。",
@@ -477,9 +502,8 @@ const copy = {
     privacyDestinationTitle: "数据发送到哪里",
     privacyMaskingTitle: "在设备上遮盖敏感信息",
     privacySourceTitle: "开源透明度",
-    sensitiveDataMaskingBefore: "Tsuzuki 会在设备上检测敏感信息，并",
-    sensitiveFaqLink: "遮盖检测到的文字，或将图像中的相关区域涂黑",
-    sensitiveDataMaskingAfter: "。但不能保证识别并保护所有敏感信息。",
+    sensitiveFaqLink: "当 Tsuzuki 在设备上检测到敏感信息时",
+    sensitiveDataMaskingAfter: "，会停止发送、遮盖文字中的敏感内容，或将图像中的相关区域涂黑。但不能保证识别并保护所有敏感信息。",
     getTsuzuki: "下载 Tsuzuki",
     youtubeDemo: "实机演示（YouTube）",
     analytics: "访问统计",
@@ -505,28 +529,34 @@ const copy = {
   },
   "zh-Hant": {
     faqTitle: "常見問題",
+    faqWindowImage: "為什麼要將視窗影像傳送給 AI？",
+    faqWindowImageAnswer: "這樣 AI 就能運用草稿以外的資訊來補全文字。例如，回覆電子郵件時，AI 可以參考視窗裡顯示的原始郵件中的建議時間或「線上聊 30 分鐘」等細節。Tsuzuki 會將你目前輸入的視窗影像傳給你選擇的 AI 服務，而非整個螢幕。",
     faqSensitive: "Tsuzuki 如何處理敏感資訊？",
+    faqSensitiveDetection: "Tsuzuki 在你的裝置上檢查目前輸入的 App 和欄位類型，並在文字中尋找符合敏感資訊特徵的內容。它也會在裝置上辨識並檢查視窗影像中的文字（OCR）。",
     faqSensitiveSkipTitle: "不傳送：",
     faqSensitiveSkip: "在密碼欄位、瀏覽器網址列中，或偵測到密碼管理器或無痕模式時，Tsuzuki 不會送出補全請求。在支援的瀏覽器中，影像只擷取正在輸入的網頁區域，不會包含網址列或其他分頁的標題。",
     faqSensitiveMaskTitle: "遮蔽後再傳送：",
-    faqSensitiveMask: "Tsuzuki 會在裝置上遮蔽偵測到的 電子郵件地址、電話號碼、信用卡號和 API 金鑰：遮蔽文字中的內容，或將視窗影像中的對應區域塗黑。",
+    faqSensitiveMask: "電子郵件地址、電話號碼、信用卡號和 API 金鑰會在文字中被遮蔽，視窗影像中的對應區域會被塗黑。",
     faqSensitiveCaveat: "篩檢可能會有遺漏。處理機密內容時，請暫停補全。",
     faqMemory: "建議能配合我的寫作風格和偏好嗎？",
     faqMemoryDefinition: "可以。把你的背景和寫作偏好加入「AI 記憶」，Tsuzuki 就能提供更符合你風格的建議。你可以自行選擇是否加入。",
     faqMemoryAsk: "從 Tsuzuki 的「AI 記憶」設定複製匯入提示詞，貼到你平常使用的 AI 助理。",
     faqMemoryPaste: "確認 AI 的回覆後，貼到 Tsuzuki 的「AI 記憶」。不必從頭撰寫。",
-    faqSkip: "我可以不採用建議，直接繼續輸入嗎？",
-    faqSkipAnswer: "可以。直接繼續輸入，或按 Esc 關閉建議。想插入建議時再按 Tab。",
+    faqName: "Tsuzuki 這個名字從何而來？",
+    faqNameAnswer: "Tsuzuki 這個名字來自日文「続き」，意思是「後續」或「接下來的內容」。這也正是 App 的功能：為正在寫的文字建議接下來的內容。",
     faqApps: "Tsuzuki 可以在哪些應用程式中使用？",
     faqAppsWebTitle: "網站（Windows 上的 Chrome 和 Edge、Mac 上的 Chrome 和 Safari）",
-    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack 和 Discord。Google 文件目前不在測試範圍內。",
+    faqAppsWeb: "Gmail、ChatGPT、Gemini、Claude、Notion、Slack、Discord、Outlook.com、GitHub、Word 和 Teams（個人版）。",
+    faqGoogleDocsLink: "Google 文件",
+    faqGoogleDocsStatus: "目前不在測試範圍內。",
     faqAppsThirdTitle: "Windows 和 Mac 第三方桌面應用程式",
-    faqAppsThird: "Notion、Slack 和 Discord。",
+    faqAppsThird: "Notion、Slack、Discord 和 Obsidian。",
     faqAppsWindowsTitle: "Microsoft 的 Windows 應用程式",
-    faqAppsWindows: "Outlook、Word、PowerPoint、記事本和 Microsoft Teams。",
+    faqAppsWindows: "Outlook、Word、PowerPoint、OneNote、記事本、Microsoft Teams、自黏便箋、Microsoft To Do 和小畫家。",
     faqAppsMacTitle: "Apple 的 Mac 應用程式",
-    faqAppsMac: "郵件、Pages、Keynote、文字編輯和備忘錄。",
+    faqAppsMac: "郵件、Pages、Keynote、文字編輯、備忘錄、提醒事項、便條紙和行事曆。",
     faqAppsCaveat: "同一個應用程式的部分輸入欄可能不顯示補全建議。",
+    faqAppsExcluded: "程式碼編輯器、終端機、遠端桌面和虛擬機器視窗不提供補全。",
     demoMemoryIntro: "這是依照寫作者的文風和偏好產生的補全範例。",
     demoMemoryLink: "查看設定方式",
     sourceTransparencyBefore: "Tsuzuki 是開放原始碼軟體。獨立第三方可查閱",
@@ -534,6 +564,7 @@ const copy = {
     sourceTransparencyAfter: "，確認它會在何時傳送哪些資料。",
     aiPriceNote: "Tsuzuki 應用程式本身免費。AI 使用費用因您選擇的服務而異。",
     demoTabInsert: "鍵插入",
+    demoEscCancel: "鍵取消",
     mobileDownloadNotice: "Tsuzuki 適用於 Windows 和 Mac，無法在手機上使用。",
     demoEmailContext: "Tsuzuki 根據目前輸入視窗的影像，參考原郵件中的候選時間和線上會議為時 30 分鐘的安排，提出回覆建議。",
     demoChatContext: "Tsuzuki 根據目前輸入視窗的影像，考量到現場 Wi-Fi 可能不穩，建議分享可離線播放的影片。",
@@ -544,9 +575,8 @@ const copy = {
     privacyDestinationTitle: "資料傳送到哪裡",
     privacyMaskingTitle: "在裝置上遮蔽敏感資訊",
     privacySourceTitle: "開放原始碼的透明度",
-    sensitiveDataMaskingBefore: "Tsuzuki 會在裝置上偵測敏感資訊，",
-    sensitiveFaqLink: "遮蔽偵測到的文字，或將圖片中的相關區域塗黑",
-    sensitiveDataMaskingAfter: "。但無法保證偵測並保護所有敏感資訊。",
+    sensitiveFaqLink: "當 Tsuzuki 在裝置上偵測到敏感資訊時",
+    sensitiveDataMaskingAfter: "，會停止傳送、遮蔽文字中的敏感內容，或將影像中的相關區域塗黑。但無法保證偵測並保護所有敏感資訊。",
     getTsuzuki: "下載 Tsuzuki",
     youtubeDemo: "實機示範（YouTube）",
     analytics: "訪問統計",
@@ -572,28 +602,34 @@ const copy = {
   },
   ko: {
     faqTitle: "자주 묻는 질문",
+    faqWindowImage: "왜 창 이미지를 AI에 보내나요?",
+    faqWindowImageAnswer: "작성 중인 글만으로는 알 수 없는 정보도 자동 완성에 활용하기 위해서입니다. 예를 들어 이메일에 답장할 때, AI는 원래 이메일에서 제안된 시간이나 ‘온라인으로 30분’ 같은 조건을 답장에 반영할 수 있습니다. Tsuzuki는 전체 화면이 아니라 입력 중인 창의 이미지를 선택한 AI 서비스로 보냅니다.",
     faqSensitive: "Tsuzuki는 민감한 정보를 어떻게 처리하나요?",
+    faqSensitiveDetection: "Tsuzuki는 기기에서 입력 중인 앱과 입력란 유형을 확인하고, 텍스트에서 민감한 정보의 패턴을 찾습니다. 창 이미지 속 글자도 기기에서 문자 인식(OCR)으로 확인합니다.",
     faqSensitiveSkipTitle: "전송하지 않음:",
     faqSensitiveSkip: "비밀번호 입력란이나 브라우저 주소 표시줄에서는 자동 완성 요청을 보내지 않습니다. 비밀번호 관리자나 시크릿 모드가 감지된 경우도 마찬가지입니다. 지원되는 브라우저에서는 입력 중인 페이지 영역만 이미지에 담으므로 주소 표시줄이나 다른 탭의 제목은 포함되지 않습니다.",
     faqSensitiveMaskTitle: "가린 뒤 전송:",
-    faqSensitiveMask: "기기에서 이메일 주소, 전화번호, 카드 번호 또는 API 키를 감지하면 텍스트에서는 해당 내용을 가리고, 창 이미지에서는 해당 부분을 검게 칠합니다.",
+    faqSensitiveMask: "이메일 주소, 전화번호, 카드 번호, API 키는 텍스트에서 가리고 창 이미지에서는 해당 부분을 검게 칠합니다.",
     faqSensitiveCaveat: "필터가 민감한 정보를 놓칠 수 있습니다. 기밀 정보를 다룰 때는 자동 완성을 일시 중지하세요.",
     faqMemory: "제안을 내 문체와 취향에 맞출 수 있나요?",
     faqMemoryDefinition: "네. AI 메모리에 내 배경과 글쓰기 취향을 추가하면 Tsuzuki가 내 문체에 맞는 문장을 제안합니다. 등록은 선택 사항입니다.",
     faqMemoryAsk: "Tsuzuki의 AI 메모리 설정에서 가져오기용 프롬프트를 복사해 평소 쓰는 AI 도우미에 붙여 넣으세요.",
     faqMemoryPaste: "답변을 확인한 뒤 Tsuzuki의 AI 메모리에 붙여 넣으세요. 처음부터 직접 쓸 필요는 없어요.",
-    faqSkip: "제안을 무시하고 계속 입력할 수 있나요?",
-    faqSkipAnswer: "네. 그대로 입력을 이어 가거나 Esc 키로 제안을 닫으세요. 제안을 삽입하고 싶을 때만 Tab 키를 누르세요.",
+    faqName: "Tsuzuki라는 이름은 어디서 유래했나요?",
+    faqNameAnswer: "Tsuzuki라는 이름은 ‘이어지는 내용’을 뜻하는 일본어 ‘続き’에서 왔습니다. 쓰던 글의 다음 내용을 제안하는 기능에서 따왔습니다.",
     faqApps: "어떤 앱에서 Tsuzuki를 쓸 수 있나요?",
     faqAppsWebTitle: "웹사이트(Windows: Chrome·Edge, Mac: Chrome·Safari)",
-    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord. Google 문서는 현재 확인 대상이 아닙니다.",
+    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word, Teams(개인용). ",
+    faqGoogleDocsLink: "Google 문서",
+    faqGoogleDocsStatus: "는 현재 확인 대상이 아닙니다.",
     faqAppsThirdTitle: "Windows 및 Mac용 타사 데스크톱 앱",
-    faqAppsThird: "Notion, Slack, Discord.",
+    faqAppsThird: "Notion, Slack, Discord, Obsidian.",
     faqAppsWindowsTitle: "Microsoft의 Windows 앱",
-    faqAppsWindows: "Outlook, Word, PowerPoint, 메모장, Microsoft Teams.",
+    faqAppsWindows: "Outlook, Word, PowerPoint, OneNote, 메모장, Microsoft Teams, 스티커 메모, Microsoft To Do, 그림판.",
     faqAppsMacTitle: "Apple의 Mac 앱",
-    faqAppsMac: "Mail, Pages, Keynote, 텍스트 편집기, 메모.",
+    faqAppsMac: "Mail, Pages, Keynote, 텍스트 편집기, 메모, 미리 알림, 스티커, 캘린더.",
     faqAppsCaveat: "같은 앱에서도 일부 입력란에는 제안이 표시되지 않을 수 있습니다.",
+    faqAppsExcluded: "코드 편집기, 터미널, 원격 데스크톱이나 가상 머신 창에서는 자동 완성이 제공되지 않습니다.",
     demoMemoryIntro: "글쓴이의 문체와 취향을 반영한 자동 완성 예시입니다.",
     demoMemoryLink: "설정 방법 보기",
     sourceTransparencyBefore: "Tsuzuki는 오픈 소스입니다. 독립적인 제3자가 ",
@@ -601,6 +637,7 @@ const copy = {
     sourceTransparencyAfter: "를 살펴보고 어떤 데이터가 언제 전송되는지 검증할 수 있습니다.",
     aiPriceNote: "Tsuzuki 앱 자체는 무료입니다. AI 이용 요금은 선택한 서비스에 따라 달라집니다.",
     demoTabInsert: "으로 삽입",
+    demoEscCancel: "로 닫기",
     mobileDownloadNotice: "Tsuzuki는 Windows와 Mac용 앱입니다. 스마트폰에서는 사용할 수 없습니다.",
     demoEmailContext: "Tsuzuki는 입력 중인 창의 이미지를 바탕으로, 상대가 제안한 시간과 30분 온라인 회의 일정을 반영한 답장을 제안합니다.",
     demoChatContext: "Tsuzuki는 입력 중인 창의 이미지를 바탕으로, 와이파이가 불안정할 수 있다는 메시지를 보고 오프라인에서도 볼 수 있는 녹화본을 공유하자고 제안합니다.",
@@ -611,9 +648,8 @@ const copy = {
     privacyDestinationTitle: "데이터 전송 대상",
     privacyMaskingTitle: "기기에서 민감한 정보 가리기",
     privacySourceTitle: "오픈소스의 투명성",
-    sensitiveDataMaskingBefore: "Tsuzuki는 기기에서 민감한 정보를 감지하면 ",
-    sensitiveFaqLink: "텍스트를 가리거나 이미지의 해당 부분을 검게 처리합니다",
-    sensitiveDataMaskingAfter: ". 모든 민감한 정보를 감지하고 보호할 수 있는 것은 아닙니다.",
+    sensitiveFaqLink: "Tsuzuki가 기기에서 민감한 정보를 감지하면",
+    sensitiveDataMaskingAfter: " 전송을 중단하거나, 텍스트에서 해당 내용을 가리거나 이미지의 해당 부분을 검게 처리합니다. 모든 민감한 정보를 감지하고 보호할 수 있는 것은 아닙니다.",
     getTsuzuki: "Tsuzuki 다운로드",
     youtubeDemo: "실제 사용 영상 (YouTube)",
     analytics: "방문 분석",
@@ -639,28 +675,34 @@ const copy = {
   },
   es: {
     faqTitle: "Preguntas frecuentes",
+    faqWindowImage: "¿Por qué Tsuzuki envía una imagen de la ventana a la IA?",
+    faqWindowImageAnswer: "Para que la IA pueda usar información que no está en el borrador. Por ejemplo, al responder a un correo, puede tener en cuenta las horas propuestas o un detalle como «30 minutos en línea» del mensaje original. Tsuzuki envía al servicio de IA que elijas una imagen de la ventana en la que escribes, no de toda la pantalla.",
     faqSensitive: "¿Cómo maneja Tsuzuki la información confidencial?",
+    faqSensitiveDetection: "En tu dispositivo, Tsuzuki comprueba en qué aplicación y tipo de campo escribes y busca patrones de información confidencial en el texto. También usa reconocimiento de texto (OCR) en el dispositivo para revisar el texto de las imágenes de las ventanas.",
     faqSensitiveSkipTitle: "No se envía:",
     faqSensitiveSkip: "Tsuzuki no envía solicitudes de autocompletado en campos de contraseña ni en la barra de direcciones del navegador, ni cuando detecta un gestor de contraseñas o navegación privada. En los navegadores compatibles, la imagen se recorta a la página en la que estás escribiendo, sin incluir la barra de direcciones ni los títulos de otras pestañas.",
     faqSensitiveMaskTitle: "Se oculta antes de enviar:",
-    faqSensitiveMask: "En tu dispositivo, Tsuzuki oculta las direcciones de correo electrónico, los números de teléfono, los números de tarjeta y las claves de API que detecta en el texto, o cubre en negro la zona correspondiente en la imagen de la ventana.",
+    faqSensitiveMask: "Tsuzuki oculta las direcciones de correo electrónico, los números de teléfono, los números de tarjeta y las claves de API en el texto y cubre en negro las zonas correspondientes en las imágenes de las ventanas.",
     faqSensitiveCaveat: "El filtro puede pasar por alto información confidencial. Pausa las sugerencias cuando trabajes con ella.",
     faqMemory: "¿Puedo adaptar las sugerencias a mi estilo y mis preferencias?",
     faqMemoryDefinition: "Sí. Añade información sobre ti y tus preferencias de escritura a la memoria de IA para que Tsuzuki adapte sus sugerencias a tu estilo. Es opcional.",
     faqMemoryAsk: "Copia el texto de importación desde los ajustes de memoria de IA de Tsuzuki y pégalo en el asistente de IA que sueles usar.",
     faqMemoryPaste: "Revisa la respuesta y pégala en la memoria de IA de Tsuzuki. No tienes que escribirla desde cero.",
-    faqSkip: "¿Puedo ignorar una sugerencia?",
-    faqSkipAnswer: "Sí. Sigue escribiendo para ignorarla o pulsa Esc para cerrarla. Pulsa Tab solo si quieres insertarla.",
+    faqName: "¿De dónde viene el nombre Tsuzuki?",
+    faqNameAnswer: "Tsuzuki viene de 続き, que en japonés significa «continuación». El nombre alude a lo que hace la aplicación: sugerir cómo seguir escribiendo.",
     faqApps: "¿En qué aplicaciones funciona Tsuzuki?",
     faqAppsWebTitle: "Sitios web (Chrome y Edge en Windows; Chrome y Safari en Mac)",
-    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack y Discord. Por ahora, Google Docs queda fuera de estas pruebas.",
+    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word y Teams (uso personal). Por ahora, ",
+    faqGoogleDocsLink: "Google Docs",
+    faqGoogleDocsStatus: " queda fuera de estas pruebas.",
     faqAppsThirdTitle: "Aplicaciones de escritorio de terceros para Windows y Mac",
-    faqAppsThird: "Notion, Slack y Discord.",
+    faqAppsThird: "Notion, Slack, Discord y Obsidian.",
     faqAppsWindowsTitle: "Aplicaciones de Microsoft para Windows",
-    faqAppsWindows: "Outlook, Word, PowerPoint, Bloc de notas y Microsoft Teams.",
+    faqAppsWindows: "Outlook, Word, PowerPoint, OneNote, Bloc de notas, Microsoft Teams, Notas rápidas, Microsoft To Do y Paint.",
     faqAppsMacTitle: "Aplicaciones de Apple para Mac",
-    faqAppsMac: "Mail, Pages, Keynote, TextEdit y Notas.",
+    faqAppsMac: "Mail, Pages, Keynote, TextEdit, Notas, Recordatorios, Notas Adhesivas y Calendario.",
     faqAppsCaveat: "Puede que algunos campos de texto no muestren sugerencias.",
+    faqAppsExcluded: "Tsuzuki no ofrece autocompletado en editores de código, terminales ni ventanas de escritorio remoto o de máquinas virtuales.",
     demoMemoryIntro: "Un ejemplo de autocompletado adaptado al estilo y las preferencias de quien escribe.",
     demoMemoryLink: "Cómo configurarlo",
     sourceTransparencyBefore: "Tsuzuki es de código abierto. Cualquier persona ajena al proyecto puede revisar el ",
@@ -668,6 +710,7 @@ const copy = {
     sourceTransparencyAfter: " para comprobar qué datos se envían y cuándo.",
     aiPriceNote: "La aplicación Tsuzuki es gratuita. El coste de usar la IA depende del servicio que elijas.",
     demoTabInsert: "para insertar",
+    demoEscCancel: "para cerrar",
     mobileDownloadNotice: "Tsuzuki es para Windows y Mac. No funciona en teléfonos móviles.",
     demoEmailContext: "A partir de una imagen de la ventana en la que escribes, Tsuzuki sugiere una respuesta que tiene en cuenta la hora propuesta y la reunión en línea de 30 minutos.",
     demoChatContext: "A partir de una imagen de la ventana en la que escribes, Tsuzuki detecta que el wifi podría fallar y sugiere compartir una grabación que se pueda ver sin conexión.",
@@ -678,9 +721,8 @@ const copy = {
     privacyDestinationTitle: "Destino de los datos",
     privacyMaskingTitle: "Ocultación en el dispositivo",
     privacySourceTitle: "Transparencia del código abierto",
-    sensitiveDataMaskingBefore: "Cuando Tsuzuki detecta información sensible en tu dispositivo, ",
-    sensitiveFaqLink: "la oculta en el texto o cubre con negro la parte correspondiente de la imagen",
-    sensitiveDataMaskingAfter: ". Es posible que no detecte toda la información sensible.",
+    sensitiveFaqLink: "Cuando Tsuzuki detecta información sensible en tu dispositivo",
+    sensitiveDataMaskingAfter: ", detiene el envío u oculta la información en el texto o cubre en negro la zona correspondiente de la imagen. Es posible que no detecte toda la información sensible.",
     getTsuzuki: "Descargar Tsuzuki",
     youtubeDemo: "Demostración en YouTube",
     analytics: "Analítica",
@@ -706,28 +748,34 @@ const copy = {
   },
   fr: {
     faqTitle: "Questions fréquentes",
+    faqWindowImage: "Pourquoi Tsuzuki envoie-t-il une image de la fenêtre à l’IA ?",
+    faqWindowImageAnswer: "Pour que l’IA puisse tenir compte d’informations qui ne figurent pas dans votre brouillon. Par exemple, quand vous répondez à un e-mail, elle peut s’appuyer sur les horaires proposés ou un détail comme « 30 minutes en ligne » dans le message d’origine. Tsuzuki envoie au service d’IA que vous avez choisi une image de la fenêtre où vous écrivez, pas de tout l’écran.",
     faqSensitive: "Comment Tsuzuki traite-t-il les informations sensibles ?",
+    faqSensitiveDetection: "Sur votre appareil, Tsuzuki vérifie dans quelle application et quel type de champ vous écrivez, et recherche dans le texte des formats caractéristiques de données sensibles. Il utilise aussi la reconnaissance de caractères (OCR) sur l’appareil pour examiner le texte dans les images de fenêtres.",
     faqSensitiveSkipTitle: "Non envoyé :",
     faqSensitiveSkip: "Tsuzuki n’envoie aucune requête de complétion dans un champ de mot de passe ou dans la barre d’adresse du navigateur, ni lorsqu’il détecte un gestionnaire de mots de passe ou la navigation privée. Dans les navigateurs pris en charge, l’image est recadrée sur la page où vous écrivez, sans la barre d’adresse ni les titres des autres onglets.",
     faqSensitiveMaskTitle: "Masqué avant l’envoi :",
-    faqSensitiveMask: "Sur votre appareil, Tsuzuki masque les adresses e-mail, numéros de téléphone, numéros de carte et clés API qu’il détecte dans le texte, ou noircit la zone correspondante sur l’image de la fenêtre.",
+    faqSensitiveMask: "Tsuzuki masque les adresses e-mail, les numéros de téléphone, les numéros de carte et les clés API dans le texte et noircit les zones correspondantes dans les images de fenêtres.",
     faqSensitiveCaveat: "Le filtre peut manquer certaines informations sensibles. Mettez les suggestions en pause quand vous manipulez des données confidentielles.",
     faqMemory: "Puis-je adapter les suggestions à mon style d’écriture et à mes préférences ?",
     faqMemoryDefinition: "Oui. Ajoutez quelques informations sur vous et vos préférences d’écriture à la mémoire IA pour que Tsuzuki adapte ses suggestions à votre style. C’est facultatif.",
     faqMemoryAsk: "Copiez la consigne d’importation depuis les réglages de la mémoire IA de Tsuzuki et collez-la dans l’assistant IA que vous utilisez habituellement.",
     faqMemoryPaste: "Relisez la réponse, puis collez-la dans la mémoire IA de Tsuzuki. Vous n’avez pas à la rédiger de zéro.",
-    faqSkip: "Puis-je ignorer une suggestion ?",
-    faqSkipAnswer: "Oui. Continuez à écrire ou appuyez sur Échap pour la fermer. Appuyez sur Tab uniquement si vous souhaitez l’insérer.",
+    faqName: "D’où vient le nom Tsuzuki ?",
+    faqNameAnswer: "Tsuzuki vient de 続き, le mot japonais pour « suite ». Le nom évoque la fonction de l’application : suggérer la suite de votre texte.",
     faqApps: "Dans quelles applications Tsuzuki fonctionne-t-il ?",
     faqAppsWebTitle: "Sites web (Chrome et Edge sous Windows ; Chrome et Safari sur Mac)",
-    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack et Discord. Google Docs est pour l’instant hors du périmètre des tests.",
+    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word et Teams (version personnelle). ",
+    faqGoogleDocsLink: "Google Docs",
+    faqGoogleDocsStatus: " est pour l’instant hors du périmètre des tests.",
     faqAppsThirdTitle: "Applications de bureau tierces pour Windows et Mac",
-    faqAppsThird: "Notion, Slack et Discord.",
+    faqAppsThird: "Notion, Slack, Discord et Obsidian.",
     faqAppsWindowsTitle: "Applications Microsoft pour Windows",
-    faqAppsWindows: "Outlook, Word, PowerPoint, Bloc-notes et Microsoft Teams.",
+    faqAppsWindows: "Outlook, Word, PowerPoint, OneNote, Bloc-notes, Microsoft Teams, Pense-bêtes, Microsoft To Do et Paint.",
     faqAppsMacTitle: "Applications Apple pour Mac",
-    faqAppsMac: "Mail, Pages, Keynote, TextEdit et Notes.",
+    faqAppsMac: "Mail, Pages, Keynote, TextEdit, Notes, Rappels, Aide-mémoire et Calendrier.",
     faqAppsCaveat: "Certains champs de texte peuvent ne pas afficher de suggestions.",
+    faqAppsExcluded: "Tsuzuki ne propose pas de complétion dans les éditeurs de code, les terminaux ni les fenêtres de bureau à distance ou de machines virtuelles.",
     demoMemoryIntro: "Un exemple de complétion adaptée au style et aux préférences de la personne qui écrit.",
     demoMemoryLink: "Voir comment les personnaliser",
     sourceTransparencyBefore: "Tsuzuki est open source. Des tiers indépendants peuvent consulter le ",
@@ -735,6 +783,7 @@ const copy = {
     sourceTransparencyAfter: " pour vérifier quelles données sont envoyées et quand.",
     aiPriceNote: "L’application Tsuzuki est gratuite. Le coût d’utilisation de l’IA dépend du service choisi.",
     demoTabInsert: "pour insérer",
+    demoEscCancel: "pour ignorer",
     mobileDownloadNotice: "Tsuzuki est conçu pour Windows et Mac. Il ne fonctionne pas sur smartphone.",
     demoEmailContext: "À partir d’une image de la fenêtre dans laquelle vous écrivez, Tsuzuki suggère une réponse qui tient compte de l’horaire proposé et de la réunion de 30 minutes en ligne.",
     demoChatContext: "À partir d’une image de la fenêtre dans laquelle vous écrivez, Tsuzuki tient compte du Wi-Fi instable et suggère de partager un enregistrement lisible hors ligne.",
@@ -745,9 +794,8 @@ const copy = {
     privacyDestinationTitle: "Destination des données",
     privacyMaskingTitle: "Masquage sur l’appareil",
     privacySourceTitle: "Transparence du code ouvert",
-    sensitiveDataMaskingBefore: "Lorsque Tsuzuki détecte des informations sensibles sur votre appareil, il ",
-    sensitiveFaqLink: "masque le texte ou noircit les zones concernées dans les images",
-    sensitiveDataMaskingAfter: ". Il peut ne pas tout détecter.",
+    sensitiveFaqLink: "Lorsque Tsuzuki détecte des informations sensibles sur votre appareil",
+    sensitiveDataMaskingAfter: ", il bloque l’envoi, masque les informations dans le texte ou noircit les zones concernées de l’image. Il peut ne pas tout détecter.",
     getTsuzuki: "Télécharger Tsuzuki",
     youtubeDemo: "Démo sur YouTube",
     analytics: "Statistiques de visite",
@@ -773,28 +821,34 @@ const copy = {
   },
   de: {
     faqTitle: "Häufig gestellte Fragen",
+    faqWindowImage: "Warum sendet Tsuzuki ein Bild meines Fensters an die KI?",
+    faqWindowImageAnswer: "So kann die KI Informationen berücksichtigen, die nicht in Ihrem Entwurf stehen. Wenn Sie auf eine E-Mail antworten, kann sie zum Beispiel vorgeschlagene Termine oder eine Angabe wie „30 Minuten online“ aus der ursprünglichen Nachricht aufgreifen. Tsuzuki sendet ein Bild des Fensters, in dem Sie gerade schreiben, an den gewählten KI-Dienst, nicht den gesamten Bildschirm.",
     faqSensitive: "Wie geht Tsuzuki mit vertraulichen Informationen um?",
+    faqSensitiveDetection: "Tsuzuki prüft auf Ihrem Gerät, in welcher App und in welchem Eingabefeld Sie schreiben, und sucht im Text nach typischen Mustern für vertrauliche Informationen. Text in Fensterbildern wird ebenfalls auf Ihrem Gerät per Texterkennung (OCR) geprüft.",
     faqSensitiveSkipTitle: "Wird nicht gesendet:",
     faqSensitiveSkip: "Tsuzuki sendet keine Anfrage zur Textvervollständigung in Passwortfeldern, in der Adressleiste des Browsers oder wenn ein Passwortmanager oder ein privates Browserfenster erkannt wird. In unterstützten Browsern wird das Bild auf die Seite zugeschnitten, auf der Sie schreiben. Die Adressleiste und die Titel anderer Tabs sind nicht im Bild.",
     faqSensitiveMaskTitle: "Vor dem Senden unkenntlich gemacht:",
-    faqSensitiveMask: "Erkannte E-Mail-Adressen, Telefonnummern, Kartennummern und API-Schlüssel macht Tsuzuki auf Ihrem Gerät im Text unkenntlich oder schwärzt die Stelle im Fensterbild.",
+    faqSensitiveMask: "Tsuzuki macht E-Mail-Adressen, Telefonnummern, Kartennummern und API-Schlüssel im Text unkenntlich und schwärzt die entsprechenden Bereiche in Fensterbildern.",
     faqSensitiveCaveat: "Der Filter kann vertrauliche Informationen übersehen. Pausiere die Vorschläge, wenn du mit vertraulichen Daten arbeitest.",
     faqMemory: "Kann ich die Vorschläge an meinen Schreibstil und meine Vorlieben anpassen?",
     faqMemoryDefinition: "Ja. Wenn du im KI-Gedächtnis etwas über dich und deine Schreibvorlieben hinterlegst, passt Tsuzuki seine Vorschläge an. Das ist freiwillig.",
     faqMemoryAsk: "Kopiere den Import-Prompt aus den Einstellungen für das KI-Gedächtnis in Tsuzuki und füge ihn in deinen gewohnten KI-Assistenten ein.",
     faqMemoryPaste: "Prüfe die Antwort und füge sie in das KI-Gedächtnis von Tsuzuki ein. Du musst den Text nicht selbst von Grund auf schreiben.",
-    faqSkip: "Kann ich einen Vorschlag ignorieren?",
-    faqSkipAnswer: "Ja. Schreib einfach weiter oder drücke Esc, um den Vorschlag zu schließen. Drücke Tab nur, wenn du ihn einfügen möchtest.",
+    faqName: "Woher kommt der Name Tsuzuki?",
+    faqNameAnswer: "Der Name Tsuzuki kommt vom japanischen Wort 続き, das „Fortsetzung“ bedeutet. Der Name beschreibt, was die App tut: Sie schlägt vor, wie Ihr Text weitergehen könnte.",
     faqApps: "In welchen Apps funktioniert Tsuzuki?",
     faqAppsWebTitle: "Websites (Chrome und Edge unter Windows; Chrome und Safari auf dem Mac)",
-    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack und Discord. Google Docs ist derzeit nicht Teil der Tests.",
+    faqAppsWeb: "Gmail, ChatGPT, Gemini, Claude, Notion, Slack, Discord, Outlook.com, GitHub, Word und Teams (für den Privatgebrauch). ",
+    faqGoogleDocsLink: "Google Docs",
+    faqGoogleDocsStatus: " ist derzeit nicht Teil der Tests.",
     faqAppsThirdTitle: "Desktop-Apps von Drittanbietern für Windows und Mac",
-    faqAppsThird: "Notion, Slack und Discord.",
+    faqAppsThird: "Notion, Slack, Discord und Obsidian.",
     faqAppsWindowsTitle: "Microsoft-Apps für Windows",
-    faqAppsWindows: "Outlook, Word, PowerPoint, Editor (Notepad) und Microsoft Teams.",
+    faqAppsWindows: "Outlook, Word, PowerPoint, OneNote, Editor (Notepad), Microsoft Teams, Kurznotizen, Microsoft To Do und Paint.",
     faqAppsMacTitle: "Apple-Apps für den Mac",
-    faqAppsMac: "Mail, Pages, Keynote, TextEdit und Notizen.",
+    faqAppsMac: "Mail, Pages, Keynote, TextEdit, Notizen, Erinnerungen, Notizzettel und Kalender.",
     faqAppsCaveat: "Nicht in jedem Eingabefeld erscheinen Vorschläge.",
+    faqAppsExcluded: "Tsuzuki bietet keine Vervollständigung in Code-Editoren, Terminals sowie in Fenstern von Remotedesktops oder virtuellen Maschinen.",
     demoMemoryIntro: "Ein Beispiel für Textvervollständigung, die sich am Schreibstil und an den Vorlieben der schreibenden Person orientiert.",
     demoMemoryLink: "So stellst du es ein",
     sourceTransparencyBefore: "Tsuzuki ist Open Source. Unabhängige Dritte können im ",
@@ -802,6 +856,7 @@ const copy = {
     sourceTransparencyAfter: " nachprüfen, welche Daten wann gesendet werden.",
     aiPriceNote: "Die Tsuzuki-App ist kostenlos. Die Kosten für die KI-Nutzung hängen vom gewählten Dienst ab.",
     demoTabInsert: "zum Einfügen",
+    demoEscCancel: "zum Verwerfen",
     mobileDownloadNotice: "Tsuzuki ist für Windows und Mac verfügbar. Auf Smartphones läuft es nicht.",
     demoEmailContext: "Anhand eines Bildes des Fensters, in dem du schreibst, schlägt Tsuzuki eine Antwort vor, die den genannten Termin und das 30-minütige Online-Meeting berücksichtigt.",
     demoChatContext: "Anhand eines Bildes des Fensters, in dem du schreibst, greift Tsuzuki den Hinweis auf das instabile WLAN auf und schlägt vor, eine offline abspielbare Aufnahme zu teilen.",
@@ -812,9 +867,8 @@ const copy = {
     privacyDestinationTitle: "Empfänger der Daten",
     privacyMaskingTitle: "Maskierung auf dem Gerät",
     privacySourceTitle: "Transparenz durch offenen Quellcode",
-    sensitiveDataMaskingBefore: "Wenn Tsuzuki auf Ihrem Gerät sensible Informationen erkennt, ",
-    sensitiveFaqLink: "maskiert es diese im Text oder schwärzt die betroffenen Bildbereiche",
-    sensitiveDataMaskingAfter: ". Dabei kann es sensible Angaben übersehen.",
+    sensitiveFaqLink: "Wenn Tsuzuki auf Ihrem Gerät sensible Informationen erkennt",
+    sensitiveDataMaskingAfter: ", stoppt es den Versand, macht die Angaben im Text unkenntlich oder schwärzt die betroffenen Bildbereiche. Dabei kann es sensible Angaben übersehen.",
     getTsuzuki: "Tsuzuki herunterladen",
     youtubeDemo: "Demo auf YouTube",
     analytics: "Besucherstatistik",
@@ -916,7 +970,7 @@ languageSelect.addEventListener("change", () => {
 });
 // Each language has its own page. Only the English home page sends a first-time visitor to the
 // page for their browser language; search engines crawl without a browser language and stay here.
-const faqHashes = new Set(["#faq-ai-memory", "#faq-sensitive-information"]);
+const faqHashes = new Set(["#faq-ai-memory", "#faq-window-image", "#faq-sensitive-information", "#faq-name"]);
 if (pageLanguage === "en" && rootPath === "") {
   const preferred = initialLanguage();
   if (preferred !== "en") location.replace(languagePaths[preferred] + (faqHashes.has(location.hash) ? location.hash : ""));
