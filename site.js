@@ -80,6 +80,18 @@
   for (const link of document.querySelectorAll("[data-share]")) {
     clickAndMiddleClick(link, () => track("share_click", { service: link.dataset.share }));
   }
+  const latestRelease = document.querySelector("[data-latest-release]");
+  if (latestRelease) {
+    fetch("https://api.github.com/repos/tsuzuki-app/tsuzuki/releases/latest")
+      .then(response => response.ok ? response.json() : null)
+      .then(release => {
+        const version = release?.tag_name;
+        if (typeof version === "string" && /^v?\d+\.\d+\.\d+$/.test(version)) {
+          latestRelease.append(" · ", version);
+        }
+      })
+      .catch(() => {}); // Keep the existing release link if GitHub is unavailable.
+  }
   const websiteId = document.querySelector('meta[name="umami-website-id"]').content.trim();
   if (publicHost && websiteId) {
     const tracker = document.createElement("script");
