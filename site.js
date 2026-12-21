@@ -74,8 +74,15 @@
       clickAndMiddleClick(link, () => track(link.dataset.os === "mac" ? "mac_download_click" : "windows_download_click", { placement: group.dataset.downloadPlacement }));
     }
   }
-  for (const link of document.querySelectorAll('a[href^="https://www.youtube.com/watch?"]')) {
-    clickAndMiddleClick(link, () => track("youtube_demo_click", { language, os: os || "windows" }));
+  const demoVideos = {
+    windows: { ja: "Xr6vN71dZTA", en: "JYXFrpKWxng" },
+    mac: { ja: "RH78o4xRVYk", en: "ODTkrVWxIlU" }
+  };
+  const demoOs = os || "windows";
+  const demoId = demoVideos[demoOs][language === "ja" ? "ja" : "en"];
+  for (const link of document.querySelectorAll("[data-demo-video]")) {
+    link.href = "https://www.youtube.com/watch?v=" + demoId;
+    clickAndMiddleClick(link, () => track("youtube_demo_click", { language, os: demoOs }));
   }
   for (const link of document.querySelectorAll("[data-share]")) {
     clickAndMiddleClick(link, () => track("share_click", { service: link.dataset.share }));
@@ -88,6 +95,15 @@
         const version = release?.tag_name;
         if (typeof version === "string" && /^v?\d+\.\d+\.\d+$/.test(version)) {
           latestRelease.append(" · ", version);
+          if (typeof release.published_at === "string") {
+            const date = new Date(release.published_at);
+            if (Number.isFinite(date.getTime())) {
+              const time = document.createElement("time");
+              time.dateTime = release.published_at;
+              time.textContent = new Intl.DateTimeFormat(language, { dateStyle: "medium" }).format(date);
+              latestRelease.append(" · ", time);
+            }
+          }
         }
       })
       .catch(() => {}); // Keep the existing release link if GitHub is unavailable.
