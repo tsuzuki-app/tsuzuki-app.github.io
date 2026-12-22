@@ -4,7 +4,7 @@
   const language = document.documentElement.lang;
   const select = document.getElementById("language");
   const languageKey = "tsuzuki-site-language";
-  const faqHashes = new Set(["#faq-ai-memory", "#faq-window-image", "#faq-sensitive-information", "#faq-name"]);
+  const faqHashes = new Set(["#faq-ai-memory", "#faq-window-image", "#faq-status-icons", "#faq-sensitive-information", "#faq-name"]);
   const publicHost = location.hostname === "tsuzuki-app.github.io";
   const home = new URL(".", document.currentScript.src);
   const urlFor = path => new URL(path, home);
