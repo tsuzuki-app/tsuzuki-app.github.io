@@ -1,21 +1,35 @@
 (() => {
   const paths = { en: "", ja: "ja/", "zh-Hans": "zh-hans/", "zh-Hant": "zh-hant/", ko: "ko/", es: "es/", fr: "fr/", de: "de/" };
-  const choices = new Set(Object.values(paths));
   const language = document.documentElement.lang;
-  const select = document.getElementById("language");
+  const menu = document.getElementById("language");
   const languageKey = "tsuzuki-site-language";
-  const faqHashes = new Set(["#faq-ai-memory", "#faq-window-image", "#faq-status-icons", "#faq-sensitive-information", "#faq-name"]);
+  const faqHashes = new Set(["#faq-chatgpt-usage", "#faq-ai-memory", "#faq-window-image", "#faq-status-icons", "#faq-sensitive-information", "#faq-name"]);
   const publicHost = location.hostname === "tsuzuki-app.github.io";
   const home = new URL(".", document.currentScript.src);
-  const urlFor = path => new URL(path, home);
-  select.addEventListener("change", () => {
-    if (!choices.has(select.value)) return;
-    const next = Object.keys(paths).find(key => paths[key] === select.value);
-    try { localStorage.setItem(languageKey, next); } catch {}
-    const url = urlFor(select.value);
+  const languageLinks = [...menu.querySelectorAll("a[data-language]")];
+  const languageUrl = key => {
+    const url = new URL(paths[key], home);
     url.search = location.search;
     if (faqHashes.has(location.hash)) url.hash = location.hash;
-    location.href = url;
+    return url;
+  };
+  function updateLanguageLinks() {
+    for (const link of languageLinks) link.href = languageUrl(link.dataset.language);
+  }
+  function rememberLanguage(key) {
+    try { localStorage.setItem(languageKey, key); } catch {}
+  }
+  for (const link of languageLinks) {
+    link.addEventListener("click", () => rememberLanguage(link.dataset.language));
+  }
+  document.addEventListener("click", event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
   });
   if (publicHost && location.pathname === "/") {
     let preferred;
@@ -39,6 +53,8 @@
       return;
     }
   }
+  updateLanguageLinks();
+  window.addEventListener("hashchange", updateLanguageLinks);
   function reveal() {
     if (!faqHashes.has(location.hash)) return;
     const item = document.getElementById(location.hash.slice(1));
