@@ -46,7 +46,7 @@
       if (Object.hasOwn(paths, lang)) { preferred = lang; break; }
     }
     if (preferred && preferred !== "en") {
-      const url = urlFor(paths[preferred]);
+      const url = new URL(paths[preferred], home);
       url.search = location.search;
       url.hash = location.hash;
       location.replace(url);
@@ -110,6 +110,19 @@
       .then(release => {
         const version = release?.tag_name;
         if (typeof version === "string" && /^v?\d+\.\d+\.\d+$/.test(version)) {
+          const number = version.replace(/^v/, "");
+          const filenames = {
+            windows: `Tsuzuki-Setup-${number}-x64.exe`,
+            mac: `Tsuzuki-${number}-macos.dmg`
+          };
+          const assetBase = `https://github.com/tsuzuki-app/tsuzuki/releases/download/${version}/`;
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          for (const link of document.querySelectorAll("[data-download-placement] [data-os]")) {
+            const filename = filenames[link.dataset.os];
+            const asset = assets.find(candidate => candidate?.name === filename &&
+              candidate.state === "uploaded" && candidate.browser_download_url === assetBase + filename);
+            if (asset) link.href = asset.browser_download_url;
+          }
           latestRelease.append(" · ", version);
           if (typeof release.published_at === "string") {
             const date = new Date(release.published_at);
@@ -122,7 +135,7 @@
           }
         }
       })
-      .catch(() => {}); // Keep the existing release link if GitHub is unavailable.
+      .catch(() => {}); // Keep the static download and release links if GitHub is unavailable.
   }
   const websiteId = document.querySelector('meta[name="umami-website-id"]').content.trim();
   if (publicHost && websiteId) {
